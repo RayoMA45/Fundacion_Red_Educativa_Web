@@ -1,85 +1,60 @@
-.hero-nosotros {
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-    color: white;
-    padding: 80px 20px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-}
+/* =========================================================
+   ESTILOS ESPECÍFICOS DE LA PÁGINA "NOSOTROS" (nosotros.css)
+   ========================================================= */
 
-.hero-content {
-    position: relative;
-    z-index: 1;
-    max-width: 1150px;
-    margin: 0 auto;
-}
-
-/* Banner de color dorado y linea debajo del parrafo*/
-.hero-content h1 span {
-    color: var(--color-gold);
-}
-
-.hero-content h1 {
-    font-size: 2.6rem;
-    font-weight: 800;
-    margin-bottom: 1rem;
-    line-height: 1.2;
-    color: #ffffff;
-}
-
-.hero-content p {
-    max-width: 650px;
-    margin: 0 auto;
-    font-size: 1.05rem;
-    color: rgba(255, 255, 255, 0.88);
-}
-
-/* Sección fundación */
+/* ========== SECCIÓN FUNDACIÓN ========== */
 .fundacion-section {
-    padding: 80px 20px;
-    background: white;
+    padding: 4.5rem 1.5rem;
+    background: #ffffff;
 }
 
 .fundacion-grid {
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 50px;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3rem;
     align-items: center;
 }
 
-.fundacion-texto h2 {
-    font-size: 2.5rem;
-    font-weight: 800;
-    color: var(--color-primary);
-    margin-bottom: 20px;
-    position: relative;
-    padding-bottom: 15px;
+.fundacion-texto {
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
 }
 
-.fundacion-texto h2 span {
-    position: absolute;
-    bottom: 0;
-    left: 0;
+.fundacion-texto h2 {
+    font-size: clamp(1.9rem, 4vw, 2.4rem);
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.fundacion-texto h2::after {
+    content: '';
+    display: block;
     width: 80px;
     height: 4px;
     background: var(--color-gold);
+    margin: 0.75rem auto 0;
     border-radius: 4px;
 }
 
-.fundacion-texto p {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    color: #374151;
-    margin-bottom: 20px;
+.fundacion-texto h2 span {
+    display: none;
 }
 
+.fundacion-texto p {
+    padding: 0 0.5rem;
+}
+
+/* Tarjeta Contador */
 .stats-card {
     background: linear-gradient(145deg, #5A0C28, #8c1d40);
     border-radius: 30px;
-    padding: 40px 30px;
-    color: white;
+    padding: 2.5rem 2rem;
+    color: #ffffff;
     text-align: center;
     box-shadow: 0 25px 40px rgba(90, 12, 40, 0.25);
     transition: transform 0.35s ease, box-shadow 0.35s ease;
@@ -93,29 +68,29 @@
 }
 
 .stats-icon {
-    font-size: 4rem;
+    font-size: 3.8rem;
     color: var(--color-gold);
-    margin-bottom: 20px;
+    margin-bottom: 1.2rem;
 }
 
 .stats-number {
-    font-size: 3.5rem;
+    font-size: 3.4rem;
     font-weight: 800;
-    margin-bottom: 10px;
+    margin-bottom: 0.6rem;
     line-height: 1;
     color: #e8fbfa;
 }
 
 .stats-label {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     opacity: 0.95;
-    margin-bottom: 25px;
+    margin-bottom: 1.5rem;
 }
 
 .stats-badges {
     display: flex;
     justify-content: center;
-    gap: 15px;
+    gap: 12px;
     flex-wrap: wrap;
 }
 
@@ -123,102 +98,303 @@
     background: rgba(212, 175, 55, 0.18);
     border: 1px solid var(--color-gold);
     border-radius: 40px;
-    padding: 8px 20px;
+    padding: 8px 18px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 600;
 }
 
-/* Misión y valores */
+/* ========== ANIMACIÓN REVERSIBLE AL HACER SCROLL ========== */
+.reveal-sheet {
+    opacity: 0;
+    transform: translateY(55px) scale(0.985);
+    transition: opacity 0.45s ease-out,
+                transform 0.45s ease-out;
+    will-change: opacity, transform;
+}
+
+.reveal-sheet.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ========== SECCIÓN MISIÓN Y VALORES ========== */
 .mision-valores {
-    padding: 80px 20px;
-    background: #fafafc;
+    padding: 4.5rem 1.5rem;
+    background: var(--color-gray-bg);
+    overflow: hidden;
 }
 
-.mv-container {
+.mv-wrapper {
     max-width: 1200px;
-    margin: 0 auto;
+    margin: 0 auto 4.5rem;
+}
+
+/* Tarjeta de Misión: Texto izquierda + Imagen derecha */
+.mision-banner-card {
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 2.5rem;
+    border: 1px solid var(--color-border);
+    border-left: 8px solid var(--color-primary);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    margin-bottom: 70px;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2.5rem;
+    align-items: center;
+    margin-bottom: 3.5rem;
 }
 
-.mv-card {
-    background: white;
-    border-radius: 24px;
-    padding: 40px 35px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.mv-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 25px 45px rgba(140, 29, 64, 0.1);
-}
-
-.mv-card.mision {
-    border-left: 8px solid #8c1d40;
-}
-
-.mv-card.valores {
-    border-left: 8px solid var(--color-gold);
-}
-
-.mv-header {
+.mision-header-inline {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 20px;
+    gap: 1.1rem;
+    margin-bottom: 1.1rem;
 }
 
-.mv-header i {
-    font-size: 2.2rem;
-    background: rgba(212, 175, 55, 0.1);
-    padding: 15px;
-    border-radius: 16px;
+.mision-banner-icon {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--color-primary), #8c1d40);
+    color: var(--color-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    box-shadow: 0 8px 18px rgba(90, 12, 40, 0.18);
 }
 
-.mv-header h2 {
-    font-size: 2rem;
+.mision-tag {
+    display: block;
+    font-size: 0.78rem;
     font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-gold-dark);
+    margin-bottom: 0.2rem;
+}
+
+.mision-banner-content h2 {
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    font-weight: 800;
     color: var(--color-primary);
     margin: 0;
-    position: relative;
-    padding-bottom: 10px;
 }
 
-.mv-header h2 span {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 50px;
+.mision-banner-content p {
+    margin-bottom: 0;
+}
+
+.mision-banner-media {
+    width: 100%;
+    height: 260px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid rgba(212, 175, 55, 0.35);
+    box-shadow: 0 12px 26px rgba(90, 12, 40, 0.12);
+}
+
+.mision-banner-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.mision-banner-card:hover .mision-banner-media img {
+    transform: scale(1.04);
+}
+
+/* Encabezado centrado de Valores */
+.valores-header-center {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.valores-header-center h2 {
+    font-size: clamp(1.8rem, 4vw, 2.2rem);
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
+.valores-header-center h2::after {
+    content: '';
+    display: block;
+    width: 70px;
     height: 4px;
     background: var(--color-gold);
+    margin: 0.7rem auto 1rem;
     border-radius: 4px;
 }
 
-.valores-lista {
-    list-style: none;
+/* Grid de Valores (3 arriba y 2 centradas abajo en escritorio) */
+.valores-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5rem;
+}
+
+.valor-card {
+    grid-column: span 2;
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 2rem 1.75rem;
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--color-gold);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.035);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-.valores-lista li {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
+.valor-card:nth-child(4) {
+    grid-column: 2 / span 2;
 }
 
-.valores-lista li i {
-    color: #8c1d40;
-    font-size: 1.3rem;
-    margin-top: 2px;
+.valor-card:nth-child(5) {
+    grid-column: 4 / span 2;
 }
 
-.valores-lista li strong {
+.valor-card:hover {
+    transform: translateY(-6px);
+    border-top-color: var(--color-primary);
+    box-shadow: 0 18px 36px rgba(90, 12, 40, 0.09);
+}
+
+.valor-card-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: #FEF5E8;
     color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    margin: 0 auto 1.1rem;
+}
+
+.valor-card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 0.55rem;
+}
+
+.valor-card p {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: #4B5563;
+    margin-bottom: 0;
+}
+
+/* ========== RESPONSIVO TABLET Y MÓVIL ========== */
+@media (max-width: 960px) {
+    .fundacion-grid {
+        grid-template-columns: 1fr;
+        gap: 2.2rem;
+    }
+
+    .fundacion-texto {
+        max-width: 100%;
+    }
+
+    .fundacion-texto p {
+        padding: 0;
+    }
+
+    .stats-card {
+        width: 100%;
+        max-width: 460px;
+        margin: 0 auto;
+    }
+
+    .mision-banner-card {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+    }
+
+    .mision-banner-media {
+        height: 230px;
+    }
+
+    .valores-bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .valor-card,
+    .valor-card:nth-child(4),
+    .valor-card:nth-child(5) {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 680px) {
+    .fundacion-section,
+    .mision-valores {
+        padding: 3rem 1.25rem;
+    }
+
+    .mv-wrapper {
+        padding: 0 0.25rem;
+        margin-bottom: 3rem;
+    }
+
+    .stats-card {
+        padding: 2.2rem 1.5rem;
+    }
+
+    .stats-number {
+        font-size: 2.8rem;
+    }
+
+    .mision-banner-card {
+        padding: 1.75rem 1.35rem;
+        border-left: 1px solid var(--color-border);
+        border-top: 6px solid var(--color-primary);
+    }
+
+    .mision-header-inline {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+    }
+
+    .mision-banner-content p {
+        text-align: center;
+    }
+
+    .mision-banner-media {
+        height: 200px;
+    }
+
+    .valores-bento-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .valor-card {
+        padding: 1.75rem 1.4rem;
+    }
+}
+
+.fundacion-texto p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #374151;
+    margin-bottom: 1.25rem;
+    padding: 0 0.5rem;
+}
+
+.fundacion-texto p:last-child {
+    margin-bottom: 0;
 }

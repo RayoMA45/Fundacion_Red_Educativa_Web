@@ -5,6 +5,162 @@
     font-family: 'Inter', sans-serif;
 }
 
+/* =========================================================
+   ENCABEZADO GLOBAL DE PÁGINAS INTERNAS (.page-header)
+   ========================================================= */
+
+.page-header {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: #ffffff;
+    padding: 3rem 1.5rem 3.4rem; /* Altura compacta y equilibrada */
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid var(--color-gold);
+}
+
+/* Textura geométrica muy sutil para quitar lo plano */
+.page-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+}
+
+/* Brillo dorado ambiental en esquina superior derecha */
+.page-header::after {
+    content: '';
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, transparent 70%);
+    top: -140px;
+    right: -80px;
+    pointer-events: none;
+}
+
+.page-header-container {
+    max-width: 820px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* Rastro de navegación (Breadcrumb) */
+.page-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 1rem;
+}
+
+.page-breadcrumb a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.page-breadcrumb a:hover {
+    color: var(--color-gold);
+}
+
+.page-breadcrumb span {
+    color: var(--color-gold);
+    font-weight: 600;
+}
+
+/* Etiqueta superior (Badge) */
+.page-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    color: var(--color-gold);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.38rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 0.9rem;
+}
+
+/* Estilo independiente para el Título */
+.page-title {
+    font-size: clamp(1.9rem, 4.5vw, 2.55rem);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 0.85rem;
+    letter-spacing: -0.01em;
+}
+
+.page-title span {
+    color: var(--color-gold);
+}
+
+/* Estilo independiente para el Párrafo */
+.page-subtitle {
+    font-size: clamp(0.95rem, 2vw, 1.05rem);
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 780px;
+    margin: 0 auto;
+    font-weight: 400;
+}
+
+/* Opcional: Cierre curvo suave en lugar de borde recto */
+.page-header-wave {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    margin-top: -1px;
+    background-color: var(--color-primary-dark);
+}
+
+.page-header-wave svg {
+    display: block;
+    width: 100%;
+    height: 36px;
+}
+
+.page-header-wave path {
+    fill: #ffffff; /* Cambia a #F9F8FC si la sección siguiente tiene fondo gris */
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        padding: 2.3rem 1.2rem 2.6rem;
+    }
+}
+
+/* Icono en forma de boton */
+.beca-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    color: var(--color-gold);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+}
+
+.hero-title {
+    font-size: 1rem;
+    font-weight: 100;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
 p.parrafos {
     font-size: 1.15rem;         /* Nota: 2rem son 32px (muy grande para párrafo); 1rem = 16px */
     line-height: 1.7;
@@ -236,7 +392,7 @@ body {
 }
 
 .section-title {
-    font-size: 3.2rem;
+    font-size: 1.2rem;
     font-weight: 800;
     text-align: center;
     margin-bottom: 2.5rem;
@@ -386,6 +542,27 @@ body {
     background: var(--color-primary-dark);
     color: #ffffff;
     padding: 3rem 1.5rem 1.5rem;
+}
+
+.fundacion-texto {
+    max-width: 500px; /* Hace el bloque de texto más compacto y evita líneas estiradas */
+    width: 100%;
+    margin: 0 auto;   /* Mantiene centrado todo el bloque dentro de su columna */
+}
+
+.fundacion-texto p {
+    padding: 0 0.5rem;
+}
+
+/* En celular y tablet recupera el ancho completo para que no se aplaste */
+@media (max-width: 900px) {
+    .fundacion-texto {
+        max-width: 100%;
+    }
+
+    .fundacion-texto p {
+        padding: 0;
+    }
 }
 
 .footer-grid {
@@ -568,7 +745,7 @@ body {
 }
 
 .section-wave-layered .wave-front {
-    fill: #ffffff; /* Color de la sección de abajo */
+    fill: #fafafc; /* Color de la sección de abajo */
 }
 
 .section-wave {

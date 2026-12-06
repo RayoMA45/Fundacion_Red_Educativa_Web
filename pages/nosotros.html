@@ -5,6 +5,7 @@
     <meta charset='utf-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
     <title>Fundacion Red Educativa México - Educación con Validez Oficial</title> <!-- Font Awesome 6 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap"
@@ -18,13 +19,24 @@
     <div id="header-container"></div>
     <main>
         <!-- Hero con blobs -->
-        <section class="hero-nosotros">
-            <div class="hero-content section-title">
-                <h1>Fundación Red <span> Educativa México</span></h1>
-                <p class="hero-title">Somos una organización con enfoque social y educativo que conecta a las personas
-                    con oportunidades
+        <section class="page-header">
+            <div class="page-header-container">
+                <!-- Etiqueta temática -->
+                <span class="page-badge">
+                    <i class="fas fa-landmark"></i>
+                    Quiénes Somos
+                    <i class="fas fa-landmark"></i>
+                </span>
+
+                <!-- Título principal con palabra resaltada en dorado -->
+                <h1 class="page-title">Fundación Red <span>Educativa México</span></h1>
+
+                <!-- Párrafo descriptivo independiente -->
+                <p class="page-subtitle">
+                    Somos una organización con enfoque social y educativo que conecta a las personas con oportunidades
                     reales de profesionalización. Trabajamos de la mano con instituciones educativas y organismos
-                    evaluadores para facilitar el acceso a programas académicos con validez oficial.</p>
+                    evaluadores para facilitar el acceso a programas académicos con validez oficial.
+                </p>
             </div>
         </section>
 
@@ -32,18 +44,20 @@
         <section class="fundacion-section">
             <div class="fundacion-grid">
                 <div class="fundacion-texto">
-                    <h2>Nuestra Fundación<span></span></h2>
-                    <p class="text-justify parrafos"><strong>Fundación Red Educativa México</strong> es el primer
-                        contacto para miles de personas que
+                    <h2 class="text-justify">Nuestra Fundación<span></span></h2>
+                    <p class="text-justify ">
+                        <strong>Fundación Red Educativa México</strong> es el primer contacto para miles de personas que
                         buscan retomar sus estudios o profesionalizarse. Nuestra función principal es la
                         <strong>difusión, vinculación y acompañamiento</strong>: promovemos programas educativos,
                         generamos alianzas estratégicas y damos seguimiento personalizado a cada interesado.
                     </p>
-                    <p class="text-justify parrafos">Gracias a este modelo, hemos logrado impactar positivamente en la
-                        vida de miles de mexicanos,
+                    <p class="text-justify">
+                        Gracias a este modelo, hemos logrado impactar positivamente en la vida de miles de mexicanos,
                         brindándoles una segunda oportunidad educativa y contribuyendo a su desarrollo personal y
-                        profesional.</p>
+                        profesional.
+                    </p>
                 </div>
+
                 <div class="stats-card" id="statsCard">
                     <div class="stats-icon"><i class="fas fa-graduation-cap"></i></div>
                     <div class="stats-number" id="contadorEstudiantes">0</div>
@@ -57,60 +71,83 @@
         </section>
 
         <div class="section-wave-layered" aria-hidden="true">
-    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
-        <!-- Capa trasera dorada -->
-        <path class="wave-back" d="M0,45 C420,95 980,5 1440,50 L1440,80 L0,80 Z"></path>
-        <!-- Capa delantera blanca -->
-        <path class="wave-front" d="M0,55 C480,15 1020,85 1440,35 L1440,80 L0,80 Z"></path>
-    </svg>
-</div>
+            <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+                <!-- Capa trasera dorada -->
+                <path class="wave-back" d="M0,45 C420,95 980,5 1440,50 L1440,80 L0,80 Z"></path>
+                <!-- Capa delantera blanca -->
+                <path class="wave-front" d="M0,55 C480,15 1020,85 1440,35 L1440,80 L0,80 Z"></path>
+            </svg>
+        </div>
 
         <!-- Misión y Valores -->
-        <section class="mision-valores">
-            <div class="mv-container">
-                <!-- Misión -->
-                <div class="mv-card mision">
-                    <div class="mv-header">
-                        <i class="fas fa-bullseye" style="color: #D4AF37;"></i>
-                        <h2>Nuestra Misión <span></span></h2>
+        <div class="mv-wrapper reveal-sheet">
+            <!-- Bloque superior: Misión con texto a la izquierda e imagen a la derecha -->
+            <div class="mision-banner-card">
+                <div class="mision-banner-content">
+                    <div class="mision-header-inline">
+                        <div class="mision-banner-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div>
+                            <span class="mision-tag">Propósito Institucional</span>
+                            <h2>Nuestra Misión</h2>
+                        </div>
                     </div>
-                    <p class="text-justify-center parrafos">Promover la educación y la
-                        profesionalización de las personas, formando individuos íntegros capaces de desarrollarse en los
-                        ámbitos personal, social y profesional, a través de oportunidades educativas, apoyos y programas
-                        que contribuyan a mejorar sus condiciones de vida.</p>
+
+                    <p class="parrafos">
+                        Promover la educación y la profesionalización de las personas, formando individuos íntegros
+                        capaces de desarrollarse en los ámbitos personal, social y profesional, a través de
+                        oportunidades educativas, apoyos y programas que contribuyan a mejorar sus condiciones de vida.
+                    </p>
                 </div>
-                <!-- Valores -->
-                <div class="mv-card valores">
-                    <div class="mv-header">
-                        <i class="fas fa-heart" style="color: #8c1d40;"></i>
-                        <h2>Nuestros Valores <span></span></h2>
-                    </div>
-                    <ul class="valores-lista text-justify-center parrafos">
-                        <li><i class="fas fa-check-circle"></i>
-                            <div><strong>Compromiso Social:</strong> Trabajamos para generar un impacto positivo en la
-                                sociedad, acercando la educación a quienes más lo necesitan.</div>
-                        </li>
-                        <li><i class="fas fa-check-circle"></i>
-                            <div><strong>Vinculación Estratégica:</strong> Colaboramos con instituciones educativas y
-                                organismos evaluadores para ofrecer opciones con validez oficial.</div>
-                        </li>
-                        <li><i class="fas fa-check-circle"></i>
-                            <div><strong>Acompañamiento Personalizado:</strong> Brindamos seguimiento cercano a cada
-                                persona, desde el primer contacto hasta la culminación de su proceso.</div>
-                        </li>
-                        <li><i class="fas fa-check-circle"></i>
-                            <div><strong>Excelencia:</strong> Buscamos la mejora continua en la calidad de nuestros
-                                servicios y en la atención a nuestros beneficiarios.</div>
-                        </li>
-                        <li><i class="fas fa-check-circle"></i>
-                            <div><strong>Equidad:</strong> Promovemos el acceso equitativo a la educación, sin
-                                distinción de origen, edad o condición.</div>
-                        </li>
-                    </ul>
+
+                <div class="mision-banner-media">
+                    <img src="../assets/img/img5.JPG" alt="Estudiantes Red Educativa México">
                 </div>
             </div>
 
-        </section>
+            <!-- Encabezado de Valores -->
+            <div class="valores-header-center">
+                <h2>Nuestros Valores</h2>               
+            </div>
+
+            <!-- Cuadrícula de 5 tarjetas totalmente centradas -->
+            <div class="valores-bento-grid">
+                <div class="valor-card">
+                    <div class="valor-card-icon"><i class="fas fa-hands-helping"></i></div>
+                    <h3>Compromiso Social</h3>
+                    <p>Trabajamos para generar un impacto positivo en la sociedad, acercando la educación a quienes más
+                        lo necesitan.</p>
+                </div>
+
+                <div class="valor-card">
+                    <div class="valor-card-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Vinculación Estratégica</h3>
+                    <p>Colaboramos con instituciones educativas y organismos evaluadores para ofrecer opciones con
+                        validez oficial.</p>
+                </div>
+
+                <div class="valor-card">
+                    <div class="valor-card-icon"><i class="fas fa-user-check"></i></div>
+                    <h3>Acompañamiento Personalizado</h3>
+                    <p>Brindamos seguimiento cercano a cada persona, desde el primer contacto hasta la culminación de su
+                        proceso.</p>
+                </div>
+
+                <div class="valor-card">
+                    <div class="valor-card-icon"><i class="fas fa-award"></i></div>
+                    <h3>Excelencia</h3>
+                    <p>Buscamos la mejora continua en la calidad de nuestros servicios y en la atención a nuestros
+                        beneficiarios.</p>
+                </div>
+
+                <div class="valor-card">
+                    <div class="valor-card-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h3>Equidad</h3>
+                    <p>Promovemos el acceso equitativo a la educación, sin distinción de origen, edad o condición.</p>
+                </div>
+            </div>
+        </div>
     </main>
     <div id="footer-container"></div>
     <script src="/assets/js/main.js"></script>
