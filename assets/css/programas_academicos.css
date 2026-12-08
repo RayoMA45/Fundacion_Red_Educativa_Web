@@ -1,0 +1,518 @@
+/* Contenedor de dos columnas */
+.routes-cards-grid {
+    max-width: 1200px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+/* Base de ambas tarjetas */
+.route-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 26px;
+    padding: 2.25rem 2.4rem;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.route-card:hover {
+    transform: translateY(-6px);
+}
+
+/* Fila superior: Píldora + Icono derecho */
+.route-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.route-card__badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.42rem 1.05rem;
+    border-radius: 999px;
+}
+
+.route-card__icon {
+    font-size: 1.65rem;
+    line-height: 1;
+}
+
+/* Título y descripción */
+.route-card__title {
+    font-size: clamp(1.3rem, 2.5vw, 1.95rem);
+    font-weight: 800;
+    margin: 0 0 0.85rem;
+    line-height: 1.2;
+}
+
+.route-card__desc {
+    font-size: 1.02rem;
+    line-height: 1.6;
+    margin: 0 0 1.85rem;
+}
+
+/* Pie de tarjeta con línea divisoria */
+.route-card__footer {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.route-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+    transition: transform 0.25s ease;
+}
+
+.route-card:hover .route-card__link {
+    transform: translateX(3px);
+}
+
+/* ========== VARIANTE 1: RUTA 286 (GUINDA) ========== */
+.route-card--primary {
+    background: linear-gradient(145deg, #6E1130 0%, #5A0C28 100%);
+    color: #ffffff;
+    box-shadow: 0 18px 38px rgba(90, 12, 40, 0.22);
+}
+
+.route-card--primary:hover {
+    box-shadow: 0 24px 46px rgba(90, 12, 40, 0.3);
+}
+
+.route-card--primary .route-card__badge {
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.65);
+    color: #E5C158;
+}
+
+.route-card--primary .route-card__icon {
+    color: #D4AF37;
+}
+
+.route-card--primary .route-card__title {
+    color: #ffffff;
+}
+
+.route-card--primary .route-card__desc {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.route-card--primary .route-card__footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    color: #E5C158;
+}
+
+/* ========== VARIANTE 2: PROGRAMAS FORMATIVOS (BLANCA + BORDE DORADO) ========== */
+.route-card--light {
+    background: #ffffff;
+    color: #374151;
+    border: 1px solid #EAE6E1;
+    border-top: 5px solid #D4AF37;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.05);
+}
+
+.route-card--light:hover {
+    box-shadow: 0 22px 44px rgba(90, 12, 40, 0.1);
+}
+
+.route-card--light .route-card__badge {
+    background: #FDF7E7;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    color: #8A6D1C;
+}
+
+.route-card--light .route-card__icon {
+    color: #5A0C28;
+}
+
+.route-card--light .route-card__title {
+    color: #5A0C28;
+}
+
+.route-card--light .route-card__desc {
+    color: #4B5563;
+}
+
+.route-card--light .route-card__footer {
+    border-top: 1px solid #F1ECE6;
+    color: #5A0C28;
+}
+
+/* ========== RESPONSIVO MÓVIL Y TABLET ========== */
+@media (max-width: 860px) {
+    .routes-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .route-card {
+        padding: 1.85rem 1.65rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .route-card__footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.65rem;
+    }
+}
+
+/* =========================================================
+   SECCIONES SPLIT: ACUERDO 286 Y PROGRAMAS FORMATIVOS
+   ========================================================= */
+.oferta-split-section {
+    padding: 4.5rem 1.5rem;
+    background: #ffffff;
+}
+
+.oferta-split-section--alt {
+    background: #FAF8F5;
+}
+
+.oferta-split-grid {
+    max-width: 1260px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+/* ========== PANEL LATERAL GUINDA (STICKY) ========== */
+.oferta-sidebar-card {
+    background: linear-gradient(155deg, #6E1130 0%, #5A0C28 100%);
+    color: #ffffff;
+    border-radius: 28px;
+    padding: 2.5rem 2.15rem;
+    box-shadow: 0 22px 45px rgba(90, 12, 40, 0.22);
+    position: sticky;
+    top: 2rem;
+}
+
+.oferta-sidebar__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #E5C158;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    padding: 0.42rem 0.95rem;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+}
+
+.oferta-sidebar__title {
+    font-size: clamp(2.1rem, 3vw, 2.65rem);
+    font-weight: 800;
+    line-height: 1.12;
+    color: #ffffff;
+    margin: 0 0 1.25rem;
+}
+
+.oferta-sidebar__desc {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+}
+
+.oferta-sidebar__divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.16);
+    margin: 1.75rem 0;
+}
+
+.oferta-sidebar__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+}
+
+.oferta-sidebar__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.oferta-sidebar__list-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #E5C158;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+}
+
+/* ========== ENCABEZADOS DE LA COLUMNA DERECHA ========== */
+.oferta-main-header {
+    margin-bottom: 1.75rem;
+}
+
+.oferta-main-header--spaced {
+    margin-top: 3rem;
+}
+
+.oferta-main-eyebrow {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9A7B1C;
+    margin-bottom: 0.3rem;
+}
+
+.oferta-main-title {
+    font-size: clamp(1.75rem, 3vw, 2.2rem);
+    font-weight: 800;
+    color: #5A0C28;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.oferta-main-line {
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: #D4AF37;
+    border-radius: 4px;
+    margin-top: 0.7rem;
+}
+
+/* ========== TARJETAS DE PROGRAMAS (IGUAL A LA IMAGEN) ========== */
+.programas-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.programa-detail-card {
+    background: #ffffff;
+    border: 1px solid #EAE6E1;
+    border-top: 5px solid #D4AF37;
+    border-radius: 24px;
+    padding: 2rem 2.15rem;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.045);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.programa-detail-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 42px rgba(90, 12, 40, 0.09);
+}
+
+.programa-detail__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.programa-detail__identity {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.programa-detail__icon {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: #FDF7EC;
+    color: #5A0C28;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.programa-detail__level {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #9A7B1C;
+    margin-bottom: 0.15rem;
+}
+
+.programa-detail__title {
+    font-size: clamp(1.3rem, 2.2vw, 1.55rem);
+    font-weight: 800;
+    color: #5A0C28;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.programa-detail__badge {
+    background: #5A0C28;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.42rem 1rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.programa-detail__desc {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: #374151;
+    margin: 0 0 1.5rem;
+}
+
+/* 3 Mini cajas de características */
+.programa-detail__features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.9rem;
+    margin-bottom: 1.65rem;
+}
+
+.feature-mini-box {
+    background: #F9FAFB;
+    border: 1px solid #EDF0F3;
+    border-radius: 14px;
+    padding: 0.95rem 1.05rem;
+}
+
+.feature-mini-box strong {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #5A0C28;
+    margin-bottom: 0.25rem;
+}
+
+.feature-mini-box span {
+    display: block;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: #6B7280;
+}
+
+/* Botón píldora guinda */
+.programa-detail__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: #5A0C28;
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 0.82rem 1.65rem;
+    border-radius: 999px;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.programa-detail__btn:hover {
+    background: #7A1438;
+    transform: translateX(3px);
+}
+
+/* ========== RESPONSIVO TABLET Y MÓVIL ========== */
+@media (max-width: 1024px) {
+    .oferta-split-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+    }
+
+    .oferta-sidebar-card {
+        position: static;
+    }
+}
+
+@media (max-width: 680px) {
+    .oferta-split-section {
+        padding: 3rem 1.15rem;
+    }
+
+    .oferta-sidebar-card,
+    .programa-detail-card {
+        padding: 1.65rem 1.4rem;
+    }
+
+    .proceso-grid,
+    .programa-detail__features {
+        grid-template-columns: 1fr;
+    }
+
+    .route-card__title {
+        text-align: center;
+    }
+
+    .route-card__desc{
+        text-align: center;
+    }
+
+    .oferta-sidebar__title{
+        text-align: center;
+    }
+
+    .oferta-sidebar__desc{
+        text-align: center;
+    }
+
+    .programa-detail__badge {
+        margin: 0 auto;
+    }
+
+    .programa-detail-card {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .programa-detail__btn {
+        align-self: flex-end; /* Manda el botón pegado a la derecha */
+    }
+
+    .programa-detail__desc{
+        text-align: center;
+    }
+}
+
+@media (max-width: 400px) {
+    .route-card__title {
+        text-align: center;
+    }
+
+    .route-card__desc{
+        text-align: center;
+    }
+}
