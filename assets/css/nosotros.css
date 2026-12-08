@@ -4,23 +4,25 @@
 
 /* ========== SECCIÓN FUNDACIÓN ========== */
 .fundacion-section {
-    padding: 4.5rem 1.5rem;
+    padding: 4.5rem 2rem;
     background: #ffffff;
 }
 
 .fundacion-grid {
-    max-width: 1200px;
-    margin: 0 auto;
+    max-width: 1240px; /* Mismo ancho estándar que tus otras secciones */
+    width: 100%;
+    margin: 0 auto;    /* Centra el bloque completo de forma simétrica */
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 3rem;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 3.5rem;
     align-items: center;
 }
 
 .fundacion-texto {
-    max-width: 500px;
-    width: 100%;
-    margin: 0 auto;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;      /* Elimina cualquier margen izquierdo que lo empuje */
+    padding: 0 !important;
 }
 
 .fundacion-texto h2 {
@@ -28,7 +30,8 @@
     font-weight: 800;
     color: var(--color-primary);
     margin-bottom: 1.5rem;
-    text-align: center;
+    text-align: left; /* Asegura que el texto también quede a la izquierda */
+    padding: 0 0.5rem;
 }
 
 .fundacion-texto h2::after {
@@ -37,7 +40,7 @@
     width: 80px;
     height: 4px;
     background: var(--color-gold);
-    margin: 0.75rem auto 0;
+    margin: 0.75rem 0 0; /* 0 a izquierda y derecha para alinearla a la izquierda */
     border-radius: 4px;
 }
 
@@ -175,7 +178,7 @@
 
 .mision-tag {
     display: block;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;

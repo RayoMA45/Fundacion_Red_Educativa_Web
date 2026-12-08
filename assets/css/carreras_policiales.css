@@ -1,5 +1,5 @@
 .mision-banner-card {
-    max-width: 1050px;
+    max-width: 1250px;
     /* Más compacta en pantallas grandes */
     width: calc(100% - 3rem);
     /* Siempre deja 1.5rem de aire a cada lado */
@@ -28,8 +28,9 @@
 .mision-header-inline {
     display: flex;
     align-items: center;
+    justify-content: center; /* Centra el bloque del título */
     gap: 1rem;
-    margin-bottom: 0.9rem;
+    margin-bottom: 1.1rem;
 }
 
 .mision-banner-icon {
@@ -48,23 +49,28 @@
 
 .mision-tag {
     display: block;
-    font-size: 0.75rem;
-    font-weight: 800;
+    font-size: 0.85rem;
+    font-weight: 500;        /* Delgado (antes estaba en 800) */
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.1em;
     color: var(--color-gold-dark);
-    margin-bottom: 0.15rem;
+    margin-bottom: 0.3rem;
 }
 
 .mision-banner-content h2 {
-    font-size: clamp(1.5rem, 3vw, 1.85rem);
-    font-weight: 700;
+    font-size: clamp(2.1rem, 4vw, 2.8rem); /* Título bastante más grande */
+    font-weight: 800;
+    line-height: 1.15;
     color: var(--color-primary);
     margin: 0;
 }
 
 .mision-banner-content p {
-    margin-bottom: 0;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #374151;
+    margin-bottom: 1.25rem;
+    padding: 0 0.5rem;
 }
 
 /* Imagen derecha más proporcionada */
