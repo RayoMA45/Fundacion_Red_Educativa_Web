@@ -532,7 +532,7 @@
 }
 
 .ventajas-interactive-section {
-    background-color: var(--color-gray-bg);
+    background-color: #FBF8EE;
     border-top: 1px solid var(--color-border);
     border-bottom: 1px solid var(--color-border);
 }
@@ -804,7 +804,7 @@
     }
 
     .ventajas-panel-container {
-        padding: 2rem 1.5rem;
+        padding: 2rem 1.5rem;        
     }
 }
 
