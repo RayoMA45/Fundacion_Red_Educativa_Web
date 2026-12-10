@@ -892,6 +892,24 @@
         font-size: 1.5rem;
     }
 
+    .panel-highlights li {
+        font-size: 0.80rem;
+        font-weight: 300;
+    }
+
+    .panel-top-tag {
+        font-weight: 300;
+        font-size: 0.7rem;
+    }
+
+    .panel-desc {
+        font-size: 0.80rem;
+        color: #2D3748;
+        line-height: 1.7;
+        margin-bottom: 1.8rem;
+        text-align: center;
+    }
+
     .btn-ventaja-cta {
         width: 100%;
         justify-content: center;
@@ -980,45 +998,5 @@
         width: 50px;
         height: 50px;
         font-size: 0.95rem;
-    }
-}
-
-@media (max-width: 680px) {
-    .oferta-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.75rem;
-    }
-
-    .oferta-card {
-        padding: 1.25rem 0.65rem;
-        border-radius: 20px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-    }
-
-    .oferta-icon {
-        width: 52px;
-        height: 52px;
-        font-size: 1.4rem;
-        margin-bottom: 0.75rem;
-    }
-
-    .oferta-card h3 {
-        font-size: 0.98rem;
-        line-height: 1.25;
-        margin-bottom: 0.4rem;
-    }
-
-    .oferta-card p {
-        font-size: 0.8rem;
-        line-height: 1.35;
-    }
-
-    .btn-oferta {
-        padding: 0.4rem 0.95rem;
-        font-size: 0.8rem;
-        margin-top: 0.85rem;
-        align-self: center;
     }
 }
