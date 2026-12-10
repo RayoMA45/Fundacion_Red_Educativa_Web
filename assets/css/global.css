@@ -5,6 +5,10 @@
     font-family: 'Inter', sans-serif;
 }
 
+.color-background-low {
+    background-color: #FBF8EE;
+}
+
 /* =========================================================
    ENCABEZADO GLOBAL DE PÁGINAS INTERNAS (.page-header)
    ========================================================= */
@@ -763,7 +767,7 @@ body {
 }
 
 .section-wave path {
-    fill: #ffffff; /* Color de la sección de abajo (cámbialo a #F9F8FC si sigue gris) */
+    fill: #FBF8EE; /* Color de la sección de abajo (cámbialo a #F9F8FC si sigue gris) */
 }
 
 .whatsapp-float {
