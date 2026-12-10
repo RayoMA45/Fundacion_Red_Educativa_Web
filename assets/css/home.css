@@ -37,7 +37,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.55);
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.68) 100%);
     z-index: 3;
     display: flex;
     align-items: center;
@@ -48,33 +48,44 @@
 
 .hero-content {
     max-width: 800px;
-    padding: 1.5rem;
+    padding: 1.5rem 4.5rem;
     color: white;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
 .hero-title {
-    font-size: 3rem;
+    font-size: clamp(1.85rem, 4vw, 3rem);
     font-weight: 800;
+    line-height: 1.18;
     margin-bottom: 1rem;
     letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+    font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+    line-height: 1.55;
+    max-width: 650px;
+    margin: 0 auto;
 }
 
 .carousel-btn-full {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: rgba(90, 12, 40, 0.7);
+    background: rgba(90, 12, 40, 0.75);
     backdrop-filter: blur(6px);
     border: none;
     color: white;
-    font-size: 1.8rem;
-    width: 50px;
-    height: 50px;
-    border-radius: 60px;
+    font-size: 1.5rem;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
     cursor: pointer;
     z-index: 20;
-    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
 }
 
 .carousel-btn-full:hover {
@@ -83,37 +94,36 @@
 }
 
 .carousel-prev-full {
-    left: 25px;
+    left: 20px;
 }
 
 .carousel-next-full {
-    right: 25px;
+    right: 20px;
 }
 
 .carousel-dots {
     position: absolute;
-    bottom: 25px;
+    bottom: 22px;
     left: 0;
     right: 0;
     display: flex;
     justify-content: center;
-    gap: 14px;
+    gap: 12px;
     z-index: 20;
 }
 
 .dot-full {
-    width: 14px;
-    height: 14px;
+    width: 12px;
+    height: 12px;
     background: rgba(255, 255, 255, 0.6);
     border: none;
     border-radius: 50%;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.2s ease;
 }
 
 .dot-full.active {
     background: var(--color-gold);
-    transform: scale(1.2);
     width: 28px;
     border-radius: 20px;
 }
@@ -124,18 +134,22 @@
         min-height: 450px;
     }
 
-    .hero-title {
-        font-size: 2rem;
-    }
-
-    .hero-subtitle {
-        font-size: 1rem;
+    .hero-content {
+        padding: 1rem 3.25rem;
     }
 
     .carousel-btn-full {
-        width: 38px;
-        height: 38px;
-        font-size: 1.2rem;
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+    }
+
+    .carousel-prev-full {
+        left: 10px;
+    }
+
+    .carousel-next-full {
+        right: 10px;
     }
 }
 
@@ -351,7 +365,6 @@
     color: var(--color-gold);
 }
 
-/* Adaptación a móvil y tablet */
 @media (max-width: 860px) {
     .beca-container {
         flex-direction: column;
@@ -782,43 +795,6 @@
     transform: translateY(-2px);
 }
 
-@media (max-width: 992px) {
-    .ventajas-tabs-wrapper {
-        grid-template-columns: 1fr;
-    }
-
-    .ventajas-tab-list {
-        flex-direction: row;
-        overflow-x: auto;
-        padding-bottom: 0.5rem;
-        scrollbar-width: thin;
-    }
-
-    .ventaja-tab-btn {
-        min-width: 240px;
-        flex-shrink: 0;
-    }
-
-    .ventaja-tab-btn:hover {
-        transform: translateY(-3px);
-    }
-
-    .ventajas-panel-container {
-        padding: 2rem 1.5rem;        
-    }
-}
-
-@media (max-width: 600px) {
-    .ventaja-panel h3 {
-        font-size: 1.5rem;
-    }
-
-    .btn-ventaja-cta {
-        width: 100%;
-        justify-content: center;
-    }
-}
-
 .ventajas-mobile-controls {
     display: none;
 }
@@ -911,6 +887,17 @@
     }
 }
 
+@media (max-width: 600px) {
+    .ventaja-panel h3 {
+        font-size: 1.5rem;
+    }
+
+    .btn-ventaja-cta {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
 .alianzas-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -993,5 +980,45 @@
         width: 50px;
         height: 50px;
         font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 680px) {
+    .oferta-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    .oferta-card {
+        padding: 1.25rem 0.65rem;
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .oferta-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 1.4rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .oferta-card h3 {
+        font-size: 0.98rem;
+        line-height: 1.25;
+        margin-bottom: 0.4rem;
+    }
+
+    .oferta-card p {
+        font-size: 0.8rem;
+        line-height: 1.35;
+    }
+
+    .btn-oferta {
+        padding: 0.4rem 0.95rem;
+        font-size: 0.8rem;
+        margin-top: 0.85rem;
+        align-self: center;
     }
 }
