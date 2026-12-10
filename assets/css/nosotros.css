@@ -328,6 +328,7 @@
         grid-template-columns: 1fr;
         gap: 1.8rem;
         width: 100%;
+        box-sizing: border-box;
     }
 
     .mision-banner-media {
@@ -335,16 +336,18 @@
     }
 
     .valores-bento-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        box-sizing: border-box;
     }
 
     .valor-card,
     .valor-card:nth-child(4),
     .valor-card:nth-child(5) {
         grid-column: span 1;
+        box-sizing: border-box;
     }
 
-    /* Centra la 5ta tarjeta debajo de las otras 4 */
     .valor-card:last-child:nth-child(odd) {
         grid-column: 1 / -1;
         max-width: 340px;
@@ -356,7 +359,8 @@
 @media (max-width: 680px) {
     .fundacion-section,
     .mision-valores {
-        padding: 3rem 1.15rem;
+        padding: 3rem 1.25rem;
+        box-sizing: border-box;
     }
 
     .fundacion-texto h2 {
@@ -368,24 +372,32 @@
     }
 
     .mv-wrapper {
+        width: 100%;
         padding: 0;
-        margin-bottom: 3rem;
+        margin: 0 auto 3rem;
+        box-sizing: border-box;
     }
 
     .stats-card {
-        padding: 2.2rem 1.5rem;
+        width: calc(100% - 1rem);
+        margin: 0 auto;
+        padding: 2.2rem 1.4rem;
+        box-sizing: border-box;
     }
 
     .stats-number {
         font-size: 2.8rem;
     }
 
+    /* Fuerza espacio lateral limpio alrededor de Nuestra Misión */
     .mision-banner-card {
-        width: 100%;
+        width: calc(100% - 1.5rem);
+        max-width: 100%;
         margin: 1.5rem auto 2.5rem;
-        padding: 1.75rem 1.35rem;
+        padding: 1.75rem 1.25rem;
         border-left: 1px solid var(--color-border);
         border-top: 6px solid var(--color-primary);
+        box-sizing: border-box;
     }
 
     .mision-header-inline {
@@ -399,19 +411,24 @@
     }
 
     .mision-banner-media {
-        height: 200px;
+        height: 190px;
     }
 
-    /* Grid de 2 columnas en móvil para Valores */
+    /* Fuerza espacio lateral limpio alrededor de Nuestros Valores */
     .valores-bento-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.9rem;
-        padding: 0 0.35rem;
+        width: calc(100% - 1.5rem);
+        margin: 0 auto;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+        padding: 0;
+        box-sizing: border-box;
     }
 
     .valor-card {
         padding: 1.35rem 0.9rem;
         border-radius: 18px;
+        min-width: 0;
+        box-sizing: border-box;
     }
 
     .valor-card-icon {
@@ -433,7 +450,6 @@
         line-height: 1.45;
     }
 
-    /* La 5ta tarjeta queda centrada y con buen ancho */
     .valor-card:last-child:nth-child(odd) {
         grid-column: 1 / -1;
         max-width: 260px;
@@ -441,26 +457,26 @@
     }
 }
 
-/* En teléfonos muy angostos (<= 380px), vuelve a 1 columna para que el texto no se apriete */
 @media (max-width: 380px) {
+
+    .fundacion-section,
+    .mision-valores {
+        padding: 2.5rem 1rem;
+    }
+
+    .mision-banner-card,
+    .valores-bento-grid {
+        width: calc(100% - 1.5rem);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
     .valores-bento-grid {
         grid-template-columns: 1fr;
-        gap: 1rem;
+        gap: 1.15rem;
     }
 
     .valor-card:last-child:nth-child(odd) {
         max-width: 100%;
     }
-}
-
-.fundacion-texto p {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    color: #374151;
-    margin-bottom: 1.25rem;
-    padding: 0 0.5rem;
-}
-
-.fundacion-texto p:last-child {
-    margin-bottom: 0;
 }
