@@ -327,6 +327,7 @@
     .mision-banner-card {
         grid-template-columns: 1fr;
         gap: 1.8rem;
+        width: 100%;
     }
 
     .mision-banner-media {
@@ -342,16 +343,32 @@
     .valor-card:nth-child(5) {
         grid-column: span 1;
     }
+
+    /* Centra la 5ta tarjeta debajo de las otras 4 */
+    .valor-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        max-width: 340px;
+        margin: 0 auto;
+        width: 100%;
+    }
 }
 
 @media (max-width: 680px) {
     .fundacion-section,
     .mision-valores {
-        padding: 3rem 1.25rem;
+        padding: 3rem 1.15rem;
+    }
+
+    .fundacion-texto h2 {
+        text-align: center;
+    }
+
+    .fundacion-texto h2::after {
+        margin: 0.75rem auto 0;
     }
 
     .mv-wrapper {
-        padding: 0 0.25rem;
+        padding: 0;
         margin-bottom: 3rem;
     }
 
@@ -364,6 +381,8 @@
     }
 
     .mision-banner-card {
+        width: 100%;
+        margin: 1.5rem auto 2.5rem;
         padding: 1.75rem 1.35rem;
         border-left: 1px solid var(--color-border);
         border-top: 6px solid var(--color-primary);
@@ -383,13 +402,54 @@
         height: 200px;
     }
 
+    /* Grid de 2 columnas en móvil para Valores */
     .valores-bento-grid {
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.9rem;
+        padding: 0 0.35rem;
     }
 
     .valor-card {
-        padding: 1.75rem 1.4rem;
+        padding: 1.35rem 0.9rem;
+        border-radius: 18px;
+    }
+
+    .valor-card-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.15rem;
+        border-radius: 12px;
+        margin-bottom: 0.8rem;
+    }
+
+    .valor-card h3 {
+        font-size: 0.98rem;
+        line-height: 1.25;
+        margin-bottom: 0.4rem;
+    }
+
+    .valor-card p {
+        font-size: 0.82rem;
+        line-height: 1.45;
+    }
+
+    /* La 5ta tarjeta queda centrada y con buen ancho */
+    .valor-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        max-width: 260px;
+        margin: 0 auto;
+    }
+}
+
+/* En teléfonos muy angostos (<= 380px), vuelve a 1 columna para que el texto no se apriete */
+@media (max-width: 380px) {
+    .valores-bento-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .valor-card:last-child:nth-child(odd) {
+        max-width: 100%;
     }
 }
 

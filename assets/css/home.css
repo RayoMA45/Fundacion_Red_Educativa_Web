@@ -365,7 +365,7 @@
     color: var(--color-gold);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 360px) {
     .beca-container {
         flex-direction: column;
         text-align: center;
@@ -898,7 +898,7 @@
     }
 
     .panel-top-tag {
-        font-weight: 300;
+        font-weight: 400;
         font-size: 0.55rem;
     }
 
