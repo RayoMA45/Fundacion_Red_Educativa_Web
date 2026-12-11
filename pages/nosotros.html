@@ -42,46 +42,97 @@
 
         <!-- Fundación + tarjeta contador -->
         <section class="fundacion-section">
-            <div class="fundacion-grid">
-                <div class="fundacion-texto">
-                    <h2>Nuestra Fundación<span></span></h2>
-                    <p class="text-justify ">
-                        <strong>Fundación Red Educativa México</strong> es el primer contacto para miles de personas que
-                        buscan retomar sus estudios o profesionalizarse. Nuestra función principal es la
-                        <strong>difusión, vinculación y acompañamiento</strong>: promovemos programas educativos,
-                        generamos alianzas estratégicas y damos seguimiento personalizado a cada interesado.
-                    </p>
-                    <p class="text-justify">
-                        Gracias a este modelo, hemos logrado impactar positivamente en la vida de miles de mexicanos,
-                        brindándoles una segunda oportunidad educativa y contribuyendo a su desarrollo personal y
-                        profesional.
-                    </p>
-                </div>
+            <div class="fundacion-container">
 
-                <div class="stats-card" id="statsCard">
-                    <div class="stats-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <div class="stats-number" id="contadorEstudiantes">0</div>
-                    <div class="stats-label">estudiantes han confiado en nuestro acompañamiento</div>
-                    <div class="stats-badges">
-                        <span class="stats-badge"><i class="fas fa-map-marker-alt"></i> 26 estados</span>
-                        <span class="stats-badge"><i class="fas fa-calendar-alt"></i> 15+ años</span>
+                <!-- Columna Izquierda: Historia + 3 Pilares Visuales -->
+                <div class="fundacion-texto">
+                    <h2 class="section-title">Nuestra Fundación</h2>
+
+                    <p>
+                        <strong>Fundación Red Educativa México</strong> es el primer contacto para miles de personas que
+                        buscan retomar sus estudios o profesionalizarse.
+                    </p>
+                    <p>
+                        A través de alianzas estratégicas con instituciones evaluadoras y educativas, brindamos una
+                        segunda oportunidad académica con seguimiento cercano en cada etapa del proceso.
+                    </p>
+
+                    <!-- 3 Tarjetas de Pilares -->
+                    <div class="pilares-grid">
+                        <div class="pilar-item">
+                            <div class="pilar-icon"><i class="fas fa-bullhorn"></i></div>
+                            <div>
+                                <h3>Difusión</h3>
+                                <p>Acercamos programas oficiales a todo el país.</p>
+                            </div>
+                        </div>
+
+                        <div class="pilar-item">
+                            <div class="pilar-icon"><i class="fas fa-handshake"></i></div>
+                            <div>
+                                <h3>Vinculación</h3>
+                                <p>Convenios con organismos evaluadores.</p>
+                            </div>
+                        </div>
+
+                        <div class="pilar-item">
+                            <div class="pilar-icon"><i class="fas fa-user-check"></i></div>
+                            <div>
+                                <h3>Acompañamiento</h3>
+                                <p>Seguimiento personalizado hasta tu meta.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
+
+                <!-- Columna Derecha: Bento Grid de Impacto -->
+                <div class="impact-bento">
+                    <div class="impact-hero-card">
+                        <div class="impact-top-row">
+                            <div class="impact-icon-badge">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <span class="impact-live-pill">
+                                <span class="impact-live-dot"></span> Impacto Nacional
+                            </span>
+                        </div>
+
+                        <div class="stats-number" data-target="46823">46,823</div>
+                        <p class="stats-label">
+                            Estudiantes han confiado en nuestro acompañamiento para transformar su futuro académico.
+                        </p>
+                    </div>
+
+                    <div class="impact-sub-card">
+                        <div class="sub-card-header">
+                            <div class="sub-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        </div>
+                        <div>
+                            <div class="sub-card-number">26 estados</div>
+                            <div class="sub-card-text">Presencia activa en la República Mexicana</div>
+                        </div>
+                    </div>
+
+                    <div class="impact-sub-card">
+                        <div class="sub-card-header">
+                            <div class="sub-card-icon"><i class="fas fa-award"></i></div>
+                        </div>
+                        <div>
+                            <div class="sub-card-number">15+ años</div>
+                            <div class="sub-card-text">Impulsando la educación y profesionalización</div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </section>
+        <!-- =========================================================
+         SECCIÓN 2: NUESTRA MISIÓN Y NUESTROS VALORES
+         ========================================================= -->
+    <section class="mision-valores">
+        <div class="mv-wrapper">
 
-        <div class="section-wave-layered" aria-hidden="true">
-            <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
-                <!-- Capa trasera dorada -->
-                <path class="wave-back" d="M0,45 C420,95 980,5 1440,50 L1440,80 L0,80 Z"></path>
-                <!-- Capa delantera blanca -->
-                <path class="wave-front" d="M0,55 C480,15 1020,85 1440,35 L1440,80 L0,80 Z"></path>
-            </svg>
-        </div>
-
-        <!-- Misión y Valores -->
-        <div class="mv-wrapper reveal-sheet">
-            <!-- Bloque superior: Misión con texto a la izquierda e imagen a la derecha -->
+            <!-- Tarjeta Banner: Nuestra Misión -->
             <div class="mision-banner-card">
                 <div class="mision-banner-content">
                     <div class="mision-header-inline">
@@ -93,7 +144,6 @@
                             <h2>Nuestra Misión</h2>
                         </div>
                     </div>
-
                     <p class="parrafos">
                         Promover la educación y la profesionalización de las personas, formando individuos íntegros
                         capaces de desarrollarse en los ámbitos personal, social y profesional, a través de
@@ -102,52 +152,96 @@
                 </div>
 
                 <div class="mision-banner-media">
-                    <img src="../assets/img/img5.JPG" alt="Estudiantes Red Educativa México">
+                    <img src="../assets/img/img5.JPG"
+                         onerror="this.src='https://placehold.co/800x600/5A0C28/D4AF37?text=Nuestra+Mision+REM'"
+                         alt="Graduados Fundación Red Educativa México">
                 </div>
             </div>
 
-            <!-- Encabezado de Valores -->
-            <div class="valores-header-center">
-                <h2>Nuestros Valores</h2>               
+            <!-- Nuevo Diseño Asimétrico: Nuestros Valores -->
+            <div class="valores-editorial-layout">
+
+                <!-- Columna Izquierda: Tarjeta Manifiesto Fija -->
+                <div class="valores-manifesto-card">
+                    <span class="valores-eyebrow">
+                        <i class="fas fa-compass"></i> Principios Institucionales
+                    </span>
+                    <h2>Nuestros <span>Valores</span></h2>
+                    <p>
+                        Cada decisión, alianza y asesoría que brindamos está guiada por cinco pilares éticos que aseguran una atención humana, transparente y de calidad para cada estudiante.
+                    </p>
+                    <div class="valores-quote-box">
+                        “La educación transforma realidades cuando se acompaña con cercanía, compromiso y excelencia.”
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Lista de 5 Tarjetas Horizontales Numeradas -->
+                <div class="valores-stack-list">
+                    <!-- Valor 1 -->
+                    <div class="valor-row-card">
+                        <div class="valor-row-icon"><i class="fas fa-hands-helping"></i></div>
+                        <div class="valor-row-body">
+                            <div class="valor-row-header">
+                                <h3>Compromiso Social</h3>
+                                <span class="valor-row-num">01</span>
+                            </div>
+                            <p>Trabajamos para generar un impacto positivo en la sociedad, acercando la educación a quienes más lo necesitan.</p>
+                        </div>
+                    </div>
+
+                    <!-- Valor 2 -->
+                    <div class="valor-row-card">
+                        <div class="valor-row-icon"><i class="fas fa-handshake"></i></div>
+                        <div class="valor-row-body">
+                            <div class="valor-row-header">
+                                <h3>Vinculación Estratégica</h3>
+                                <span class="valor-row-num">02</span>
+                            </div>
+                            <p>Colaboramos con instituciones educativas y organismos evaluadores para ofrecer opciones con validez oficial.</p>
+                        </div>
+                    </div>
+
+                    <!-- Valor 3 -->
+                    <div class="valor-row-card">
+                        <div class="valor-row-icon"><i class="fas fa-user-check"></i></div>
+                        <div class="valor-row-body">
+                            <div class="valor-row-header">
+                                <h3>Acompañamiento Personalizado</h3>
+                                <span class="valor-row-num">03</span>
+                            </div>
+                            <p>Brindamos seguimiento cercano a cada persona, desde el primer contacto hasta la culminación de su proceso.</p>
+                        </div>
+                    </div>
+
+                    <!-- Valor 4 -->
+                    <div class="valor-row-card">
+                        <div class="valor-row-icon"><i class="fas fa-award"></i></div>
+                        <div class="valor-row-body">
+                            <div class="valor-row-header">
+                                <h3>Excelencia</h3>
+                                <span class="valor-row-num">04</span>
+                            </div>
+                            <p>Buscamos la mejora continua en la calidad de nuestros servicios y en la atención a nuestros beneficiarios.</p>
+                        </div>
+                    </div>
+
+                    <!-- Valor 5 -->
+                    <div class="valor-row-card">
+                        <div class="valor-row-icon"><i class="fas fa-balance-scale"></i></div>
+                        <div class="valor-row-body">
+                            <div class="valor-row-header">
+                                <h3>Equidad</h3>
+                                <span class="valor-row-num">05</span>
+                            </div>
+                            <p>Promovemos el acceso equitativo a la educación, sin distinción de origen, edad o condición.</p>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
-            <!-- Cuadrícula de 5 tarjetas totalmente centradas -->
-            <div class="valores-bento-grid">
-                <div class="valor-card">
-                    <div class="valor-card-icon"><i class="fas fa-hands-helping"></i></div>
-                    <h3>Compromiso Social</h3>
-                    <p>Trabajamos para generar un impacto positivo en la sociedad, acercando la educación a quienes más
-                        lo necesitan.</p>
-                </div>
-
-                <div class="valor-card">
-                    <div class="valor-card-icon"><i class="fas fa-handshake"></i></div>
-                    <h3>Vinculación Estratégica</h3>
-                    <p>Colaboramos con instituciones educativas y organismos evaluadores para ofrecer opciones con
-                        validez oficial.</p>
-                </div>
-
-                <div class="valor-card">
-                    <div class="valor-card-icon"><i class="fas fa-user-check"></i></div>
-                    <h3>Acompañamiento Personalizado</h3>
-                    <p>Brindamos seguimiento cercano a cada persona, desde el primer contacto hasta la culminación de su
-                        proceso.</p>
-                </div>
-
-                <div class="valor-card">
-                    <div class="valor-card-icon"><i class="fas fa-award"></i></div>
-                    <h3>Excelencia</h3>
-                    <p>Buscamos la mejora continua en la calidad de nuestros servicios y en la atención a nuestros
-                        beneficiarios.</p>
-                </div>
-
-                <div class="valor-card">
-                    <div class="valor-card-icon"><i class="fas fa-balance-scale"></i></div>
-                    <h3>Equidad</h3>
-                    <p>Promovemos el acceso equitativo a la educación, sin distinción de origen, edad o condición.</p>
-                </div>
-            </div>
         </div>
+    </section>
     </main>
     <div id="footer-container"></div>
     <script src="/assets/js/main.js"></script>
