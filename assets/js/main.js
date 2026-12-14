@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
             })
             .catch(err => console.error('Error al cargar el footer:', err));
     }
-    
+
     // ---------------------------------------------------------
     // 2. INICIALIZAR EMAILJS
     // ---------------------------------------------------------
@@ -193,5 +193,29 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
         });
+    }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    const revealElements = document.querySelectorAll('.reveal-sheet');
+    const esMovil = window.innerWidth <= 768;
+
+    if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                } else {
+                    entry.target.classList.remove('is-visible');
+                }
+            });
+        }, {
+            threshold: esMovil ? 0.03 : 0.12,
+            rootMargin: esMovil ? "0px 0px -10px 0px" : "0px 0px -40px 0px"
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+        revealElements.forEach(el => el.classList.add('is-visible'));
     }
 });

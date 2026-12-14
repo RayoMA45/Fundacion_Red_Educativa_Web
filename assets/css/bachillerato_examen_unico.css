@@ -1,0 +1,450 @@
+/* =========================================================
+   ESTILOS DE BACHILLERATO ÚNICO (bachillerato_unico.css)
+   ========================================================= */
+
+.bu-container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* ========== 1. HERO SECTION ========== */
+.bu-hero {
+    background-color: var(--color-primary, #5A0C28);
+    border-bottom: 5px solid var(--color-gold, #D4AF37);
+    padding: 4rem 1.5rem 4.5rem;
+    position: relative;
+    color: #ffffff;
+}
+
+.bu-hero-container {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3.5rem;
+    align-items: center;
+}
+
+.bu-pill-badge {
+    display: inline-block;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    background: rgba(212, 175, 55, 0.08);
+    color: #E6C875;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.6rem 1.35rem;
+    border-radius: 50px;
+    margin-bottom: 1.6rem;
+}
+
+.bu-hero-title {
+    font-size: clamp(2.3rem, 4.5vw, 3.35rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #ffffff;
+    margin-bottom: 1.4rem;
+}
+
+.bu-hero-title span {
+    color: #E6C875;
+}
+
+.bu-hero-desc {
+    font-size: 1.08rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 520px;
+    margin-bottom: 2.2rem;
+}
+
+.bu-hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+    max-width: 460px;
+}
+
+.bu-btn-gold {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: #DFBD5E;
+    color: #2A0813;
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding: 1.05rem 2rem;
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.bu-btn-gold:hover {
+    background-color: #eccb6d;
+    transform: translateY(-3px);
+}
+
+.bu-link-orientacion {
+    align-self: center;
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration: none;
+    font-size: 0.98rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    transition: color 0.2s ease;
+}
+
+.bu-link-orientacion i {
+    color: #E6C875;
+}
+
+.bu-link-orientacion:hover {
+    color: #ffffff;
+}
+
+.bu-hero-media {
+    width: 100%;
+    height: 490px;
+    border-radius: 22px;
+    overflow: hidden;
+    background-color: #0e0e0e;
+    box-shadow: 0 22px 45px rgba(0, 0, 0, 0.35);
+}
+
+.bu-hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ========== 2. PERFIL DE INGRESO ========== */
+.bu-perfil-section {
+    padding: 5.5rem 0 4.5rem;
+    background-color: #FBF9F6;
+}
+
+.bu-eyebrow {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #A48238;
+    margin-bottom: 0.5rem;
+}
+
+.bu-section-header-left h2 {
+    font-size: clamp(1.9rem, 3.8vw, 2.5rem);
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 0.85rem;
+}
+
+.bu-section-header-left p {
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: #374151;
+    max-width: 780px;
+    margin-bottom: 2.5rem;
+}
+
+.bu-perfil-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.bu-card-guinda {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 2.6rem 2.4rem;
+    box-shadow: 0 16px 34px rgba(90, 12, 40, 0.16);
+}
+
+.bu-card-icon-gold {
+    font-size: 1.85rem;
+    color: #E6C875;
+    margin-bottom: 1.25rem;
+}
+
+.bu-card-guinda h3 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin-bottom: 1.6rem;
+    color: #ffffff;
+}
+
+.bu-list-gold {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.bu-list-gold li {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 1.06rem;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.bu-list-gold li i {
+    color: #E6C875;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.bu-card-white {
+    background-color: #ffffff;
+    border: 1px solid #EAE6E1;
+    border-radius: 20px;
+    padding: 2.6rem 2.4rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.03);
+}
+
+.bu-card-icon-guinda {
+    font-size: 1.85rem;
+    color: var(--color-primary);
+    margin-bottom: 1.25rem;
+}
+
+.bu-card-white h3 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 1.6rem;
+}
+
+.bu-list-white {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.bu-list-white li {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 1.06rem;
+    color: #1F2937;
+}
+
+.bu-list-white li i {
+    color: #C59B42;
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* ========== 3. TU RUTA EDUCATIVA ========== */
+.bu-ruta-section {
+    padding: 4.5rem 0 5rem;
+    background-color: #ffffff;
+}
+
+.bu-ruta-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.bu-ruta-header h2 {
+    font-size: clamp(1.9rem, 3.8vw, 2.45rem);
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
+.bu-gold-divider {
+    width: 72px;
+    height: 3.5px;
+    background-color: var(--color-gold);
+    margin: 0.85rem auto 0;
+    border-radius: 4px;
+}
+
+.bu-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    position: relative;
+}
+
+/* Línea punteada dorada conectora en escritorio */
+.bu-steps-grid::before {
+    content: '';
+    position: absolute;
+    top: 38px;
+    left: 12.5%;
+    right: 12.5%;
+    border-top: 2px dashed #DFBD5E;
+    z-index: 1;
+}
+
+.bu-step-item {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.bu-step-circle {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: 1.4rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+    box-shadow: 0 0 0 8px #ffffff, 0 10px 22px rgba(90, 12, 40, 0.22);
+    transition: transform 0.3s ease;
+}
+
+.bu-step-item:hover .bu-step-circle {
+    transform: scale(1.07);
+}
+
+.bu-step-item h3 {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 0.4rem;
+}
+
+.bu-step-item p {
+    font-size: 0.96rem;
+    color: #4B5563;
+    line-height: 1.45;
+    max-width: 170px;
+    margin: 0 auto;
+}
+
+/* ========== 4. MODELO ACADÉMICO ========== */
+.bu-modelo-section {
+    background-color: var(--color-primary);
+    padding: 4.5rem 0 5rem;
+    color: #ffffff;
+}
+
+.bu-eyebrow-light {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #E6C875;
+    margin-bottom: 0.5rem;
+}
+
+.bu-modelo-header h2 {
+    font-size: clamp(1.9rem, 3.8vw, 2.45rem);
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 0.9rem;
+}
+
+.bu-modelo-header p {
+    font-size: 1.06rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 820px;
+    margin-bottom: 2.6rem;
+}
+
+.bu-modelo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.bu-modelo-card {
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    padding: 2.2rem 1.5rem;
+    text-align: center;
+    transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.bu-modelo-card:hover {
+    transform: translateY(-5px);
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(230, 200, 117, 0.5);
+}
+
+.bu-modelo-card i {
+    font-size: 1.85rem;
+    color: #E6C875;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.bu-modelo-card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+}
+
+/* ========== RESPONSIVO TABLET Y MÓVIL ========== */
+@media (max-width: 960px) {
+    .bu-hero-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .bu-hero-media {
+        height: 380px;
+    }
+
+    .bu-perfil-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bu-steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem 1.5rem;
+    }
+
+    .bu-steps-grid::before {
+        display: none;
+    }
+
+    .bu-modelo-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .bu-hero {
+        padding: 3rem 1.25rem 3.8rem;
+    }
+
+    .bu-hero-actions {
+        max-width: 100%;
+    }
+
+    .bu-hero-media {
+        height: 310px;
+    }
+
+    .bu-card-guinda,
+    .bu-card-white {
+        padding: 2rem 1.5rem;
+    }
+
+    .bu-steps-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}

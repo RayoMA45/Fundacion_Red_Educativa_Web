@@ -802,3 +802,31 @@ p.parrafos {
 .btn-suggestion {
     transition: all 0.2s ease;
 }
+
+.reveal-sheet {
+    opacity: 0;
+    transform: translateY(55px) scale(0.985);
+    transition: opacity 0.45s ease-out,
+                transform 0.45s ease-out;
+    will-change: opacity, transform;
+}
+
+.reveal-sheet.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Ajuste más sutil y estable para teléfonos */
+@media (max-width: 768px) {
+    .reveal-sheet {
+        transform: translateY(25px);
+    }
+
+    .reveal-sheet.is-visible {
+        transform: translateY(0);
+        transition: opacity 0.6s ease-out,
+                    transform 0.6s ease-out;
+    }
+}
