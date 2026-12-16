@@ -166,6 +166,10 @@
     .route-card {
         padding: 1.85rem 1.65rem;
     }
+
+    .route-card__badge{
+        font-size: 0.62rem;
+    }
 }
 
 @media (max-width: 480px) {
@@ -514,5 +518,62 @@
 
     .route-card__desc{
         text-align: center;
+    }
+}
+
+.oferta-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1080px;
+    margin: 3.75rem auto;
+    padding: 0 1.25rem;
+}
+
+.oferta-divider::before,
+.oferta-divider::after {
+    content: '';
+    flex: 1;
+    height: 4px;
+    border-radius: 4px;
+}
+
+.oferta-divider::before {
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.08) 0%, var(--color-gold, #D4AF37) 75%);
+}
+
+.oferta-divider::after {
+    background: linear-gradient(90deg, var(--color-gold, #D4AF37) 25%, rgba(212, 175, 55, 0.08) 100%);
+}
+
+.oferta-divider span {
+    width: 16px;
+    height: 16px;
+    background-color: var(--color-primary, #5A0C28);
+    border: 3px solid var(--color-gold, #D4AF37);
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.22);
+    transform: rotate(45deg);
+    margin: 0 1.25rem;
+    flex-shrink: 0;
+    border-radius: 3px;
+}
+
+@media (max-width: 680px) {
+    .oferta-divider {
+        margin: 2.5rem auto;
+        padding: 0 1rem;
+    }
+
+    .oferta-divider::before,
+    .oferta-divider::after {
+        height: 3px;
+    }
+
+    .oferta-divider span {
+        width: 13px;
+        height: 13px;
+        border-width: 2.5px;
+        margin: 0 0.9rem;
     }
 }

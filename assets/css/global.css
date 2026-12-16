@@ -814,7 +814,6 @@ p.parrafos {
     transform: translateY(0);
 }
 
-/* Ajuste más sutil y estable para teléfonos */
 @media (max-width: 768px) {
     .reveal-sheet {
         transform: translateY(25px);
