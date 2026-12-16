@@ -205,15 +205,14 @@ document.addEventListener('DOMContentLoaded', () => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('is-visible');
-                } else {
+                } else if (entry.boundingClientRect.top > window.innerHeight) {
+                    // Solo se reinicia cuando subes y la tarjeta queda totalmente debajo de la pantalla
                     entry.target.classList.remove('is-visible');
                 }
             });
         }, {
-            threshold: esMovil ? 0.03 : 0.12,
-            rootMargin: esMovil ? "0px 0px -10px 0px" : "0px 0px -40px 0px"
+            threshold: 0.05
         });
-
         revealElements.forEach(el => revealObserver.observe(el));
     } else {
         revealElements.forEach(el => el.classList.add('is-visible'));
