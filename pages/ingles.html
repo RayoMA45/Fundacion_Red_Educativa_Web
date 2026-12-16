@@ -8,10 +8,6 @@
 
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-
     <!-- Estilos globales y específicos de noticias -->
     <link rel="stylesheet" href="../assets/css/global.css">
     <link rel="stylesheet" href="../assets/css/ingles.css">
@@ -35,6 +31,296 @@
             </p>
         </div>
     </section>
+
+    <section class="ingles-hero">
+        <div class="ingles-hero-container">
+
+            <!-- Columna Izquierda -->
+            <div class="ingles-hero-content">
+                <h1 class="ingles-hero-title">
+                    Certificación de <span>Inglés A1</span>
+                </h1>
+
+                <div class="ingles-title-bar"></div>
+
+                <p class="ingles-hero-desc">
+                    Desarrolla habilidades esenciales de comprensión auditiva, lectura y expresión oral para comunicarte
+                    con seguridad en situaciones cotidianas desde cero.
+                </p>
+                <p class="ingles-hero-desc">
+                    A través de clases dinámicas en vivo y acompañamiento docente personalizado, obtendrás una
+                    certificación oficial que respalda tu nivel inicial bajo estándares internacionales.
+                </p>
+
+                <!-- 3 Píldoras Estadísticas -->
+                <div class="ingles-stats-pills">
+                    <div class="stat-pill-item">
+                        <strong>20 semanas</strong>
+                        <span>Duración total</span>
+                    </div>
+                    <div class="stat-pill-item">
+                        <strong>Clases en vivo</strong>
+                        <span>Modalidad</span>
+                    </div>
+                    <div class="stat-pill-item">
+                        <strong>Nivel A1 MCER</strong>
+                        <span>Validez oficial</span>
+                    </div>
+                </div>
+
+                <!-- Botones CTA -->
+                <div class="ingles-hero-actions">
+                    <button type="button" class="btn-hero-primary" onclick="abrirModalInscripcion()">
+                        <span>Solicitar Información</span>
+                        <i class="fas fa-arrow-circle-right"></i>
+                    </button>
+                    <a href="#plan-estudios" class="btn-hero-secondary">
+                        <span>Ver Plan de Estudios</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Composición Fotográfica -->
+            <div class="ingles-hero-media">
+                <div class="ingles-media-frame-gold"></div>
+                <div class="ingles-media-photo-box">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
+                        onerror="this.src='https://placehold.co/800x840/5A0C28/D4AF37?text=Certificacion+Ingles+A1'"
+                        alt="Estudiantes aprendiendo inglés en clases interactivas">
+                </div>
+
+                <!-- Tarjeta Flotante Guinda / Dorado -->
+                <div class="ingles-floating-badge">
+                    <div class="floating-badge-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="floating-badge-text">
+                        <strong>Respaldo Internacional</strong>
+                        <span>Marco Común Europeo</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="plan-estudios" class="modulos-section">
+        <div class="section-wrapper">
+            <div class="section-header-center">
+                <span class="section-tag">Estructura Académica</span>
+                <h2 class="section-heading">Plan de Estudios por Módulos</h2>
+                <p class="section-lead">
+                    Un programa progresivo de 20 semanas dividido en 5 módulos prácticos de 4 semanas cada uno.
+                    Selecciona un módulo para conocer sus contenidos.
+                </p>
+            </div>
+
+            <div class="modulos-layout">
+                <!-- Columna Izquierda: Estrategias -->
+                <div class="estrategias-list">
+                    <div class="estrategia-card">
+                        <div class="estrategia-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div>
+                            <h3>Sesiones en vivo diarias</h3>
+                            <p>1 hora de clase interactiva de lunes a viernes con docentes especializados en enseñanza
+                                comunicativa.</p>
+                        </div>
+                    </div>
+
+                    <div class="estrategia-card">
+                        <div class="estrategia-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div>
+                            <h3>Plataforma LMS 24/7</h3>
+                            <p>Acceso permanente a presentaciones, ejercicios complementarios, videos de repaso y
+                                resolución directa de dudas.</p>
+                        </div>
+                    </div>
+
+                    <div class="estrategia-card">
+                        <div class="estrategia-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div>
+                            <h3>Evaluación y Certificación A1</h3>
+                            <p>Valoración continua de las 4 habilidades lingüísticas para acreditar tu dominio básico
+                                conforme al MCER.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Selector Interactivo -->
+                <div class="modulos-interactive-box">
+                    <div class="modulos-tabs" id="modulosTabs">
+                        <button type="button" class="modulo-tab-btn active" onclick="seleccionarModulo(1)">Módulo
+                            1</button>
+                        <button type="button" class="modulo-tab-btn" onclick="seleccionarModulo(2)">Módulo 2</button>
+                        <button type="button" class="modulo-tab-btn" onclick="seleccionarModulo(3)">Módulo 3</button>
+                        <button type="button" class="modulo-tab-btn" onclick="seleccionarModulo(4)">Módulo 4</button>
+                        <button type="button" class="modulo-tab-btn" onclick="seleccionarModulo(5)">Módulo 5</button>
+                    </div>
+
+                    <div class="modulo-detail-panel" id="moduloDetailPanel">
+                        <div class="modulo-meta-row">
+                            <span class="modulo-badge-duracion"><i class="far fa-clock"></i> Duración: 4 semanas
+                                (Semanas 1 – 4)</span>
+                        </div>
+                        <h3>Módulo 1: Primeros Pasos y Presentación Personal</h3>
+                        <ul class="modulo-topics-list">
+                            <li><i class="fas fa-check-circle"></i><span>Saludos formales e informales, alfabeto y
+                                    deletreo básico.</span></li>
+                            <li><i class="fas fa-check-circle"></i><span>Números, fechas, nacionalidades e intercambio
+                                    de datos personales.</span></li>
+                            <li><i class="fas fa-check-circle"></i><span>Uso fundamental del verbo <em>to be</em> y
+                                    artículos esenciales.</span></li>
+                        </ul>
+                        <div class="modulo-objetivo-box">
+                            <strong>Objetivo comunicativo:</strong> Presentarte con claridad, formular preguntas
+                            sencillas sobre identidad y comprender respuestas básicas.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="documentacion" class="requisitos-section">
+        <div class="section-wrapper">
+            <div class="requisitos-grid">
+
+                <!-- Columna Izquierda: Checklist -->
+                <div class="requisitos-checklist-card">
+                    <span class="section-tag">Trámite de Certificación</span>
+                    <h2>Documentación Requerida</h2>
+                    <p>Marca los documentos que ya tienes listos para verificar tu expediente de inscripción:</p>
+
+                    <div class="doc-items-list">
+                        <label class="doc-check-label" onchange="actualizarChecklist(this)">
+                            <input type="checkbox" class="doc-checkbox">
+                            <div class="doc-check-icon"><i class="fas fa-file-alt"></i></div>
+                            <div class="doc-check-info">
+                                <strong>Acta de nacimiento</strong>
+                                <span>Copia legible o formato digital actualizado</span>
+                            </div>
+                        </label>
+
+                        <label class="doc-check-label" onchange="actualizarChecklist(this)">
+                            <input type="checkbox" class="doc-checkbox">
+                            <div class="doc-check-icon"><i class="fas fa-id-badge"></i></div>
+                            <div class="doc-check-info">
+                                <strong>CURP</strong>
+                                <span>Formato reciente descargado de RENAPO</span>
+                            </div>
+                        </label>
+
+                        <label class="doc-check-label" onchange="actualizarChecklist(this)">
+                            <input type="checkbox" class="doc-checkbox">
+                            <div class="doc-check-icon"><i class="fas fa-id-card"></i></div>
+                            <div class="doc-check-info">
+                                <strong>Identificación oficial</strong>
+                                <span>INE vigente por ambos lados (o credencial escolar si eres menor)</span>
+                            </div>
+                        </label>
+
+                        <label class="doc-check-label" onchange="actualizarChecklist(this)">
+                            <input type="checkbox" class="doc-checkbox">
+                            <div class="doc-check-icon"><i class="fas fa-home"></i></div>
+                            <div class="doc-check-info">
+                                <strong>Comprobante de domicilio</strong>
+                                <span>Recibo de luz, agua o teléfono no mayor a 3 meses</span>
+                            </div>
+                        </label>
+
+                        <label class="doc-check-label" onchange="actualizarChecklist(this)">
+                            <input type="checkbox" class="doc-checkbox">
+                            <div class="doc-check-icon"><i class="fas fa-camera"></i></div>
+                            <div class="doc-check-info">
+                                <strong>Fotografía digital</strong>
+                                <span>De frente, fondo blanco y buena iluminación</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="doc-progress-feedback" id="docProgressFeedback">
+                        <i class="fas fa-info-circle"></i>
+                        <span>0 de 5 documentos marcados como listos.</span>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Orientación Personalizada -->
+                <div class="orientacion-callout-card">
+                    <div class="callout-icon-circle">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Orientación Personalizada</h3>
+                    <p>
+                        ¿Tienes dudas sobre los horarios de clase en vivo o el proceso de validación de tus documentos?
+                        Nuestro equipo académico te acompaña paso a paso hasta obtener tu certificado.
+                    </p>
+                    <button type="button" class="btn-gold-full" onclick="abrirModalInscripcion()">
+                        <span>Recibir Asesoría Gratuita</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         4. MODAL DE INSCRIPCIÓN (100% CSS PURO)
+         ========================================================= -->
+    <div class="modal-backdrop" id="modalInscripcion" onclick="cerrarModalPorFondo(event)">
+        <div class="modal-dialog">
+            <button type="button" class="modal-close-btn" aria-label="Cerrar" onclick="cerrarModalInscripcion()">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div id="modalFormWrapper">
+                <span class="section-tag">English For Life School</span>
+                <h3>Solicitar Información</h3>
+                <p>Déjanos tus datos y un asesor de Fundación Red Educativa México te contactará con los próximos
+                    inicios.</p>
+
+                <form onsubmit="enviarFormularioInscripcion(event)">
+                    <div class="modal-form-group">
+                        <label for="nombreAspirante">Nombre completo</label>
+                        <input type="text" id="nombreAspirante" required placeholder="Ej. Ana Sofía Martínez">
+                    </div>
+
+                    <div class="modal-form-group">
+                        <label for="telefonoAspirante">Teléfono / WhatsApp</label>
+                        <input type="tel" id="telefonoAspirante" required placeholder="Ej. 777 123 4567">
+                    </div>
+
+                    <div class="modal-form-group">
+                        <label for="correoAspirante">Correo electrónico</label>
+                        <input type="email" id="correoAspirante" required placeholder="correo@ejemplo.com">
+                    </div>
+
+                    <button type="submit" class="btn-hero-primary" style="width: 100%; margin-top: 0.5rem;">
+                        <span>Enviar Solicitud</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div class="modal-success-state" id="modalSuccessWrapper">
+                <div class="success-icon-box">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h3>¡Solicitud Enviada!</h3>
+                <p>Hemos recibido tus datos correctamente. Muy pronto nos pondremos en contacto contigo para iniciar tu
+                    Certificación de Inglés A1.</p>
+                <button type="button" class="btn-hero-primary" onclick="cerrarModalInscripcion()">
+                    <span>Entendido</span>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <div id="footer-container"></div>
 
