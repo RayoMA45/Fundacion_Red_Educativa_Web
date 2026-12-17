@@ -217,4 +217,53 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         revealElements.forEach(el => el.classList.add('is-visible'));
     }
+    const ofertaGrid = document.querySelector('.oferta-grid');
+    if (ofertaGrid && 'IntersectionObserver' in window) {
+        const ofertaCards = ofertaGrid.querySelectorAll('.stagger-drop');
+
+        const ofertaObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    ofertaCards.forEach(card => card.classList.add('is-visible'));
+                    observer.unobserve(ofertaGrid); // Solo se ejecuta una vez sin rebotes
+                }
+            });
+        }, {
+            threshold: 0.2
+        });
+
+        ofertaObserver.observe(ofertaGrid);
+    }
 });
+
+// Animación de escala en tiempo real según el scroll (.scroll-scale y .scroll-scale-in)
+const scaleEls = document.querySelectorAll('.scroll-scale, .scroll-scale-in');
+if (scaleEls.length > 0) {
+    const updateScrollScale = () => {
+        const vh = window.innerHeight;
+
+        scaleEls.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            const isScaleInOnly = el.classList.contains('scroll-scale-in');
+
+            const progressIn = Math.min(Math.max((vh - rect.top) / (vh * 0.75), 0), 1);
+            let factor = progressIn;
+
+            if (!isScaleInOnly) {
+                const progressOut = Math.min(Math.max(rect.bottom / (vh * 0.65), 0), 1);
+                factor = Math.min(progressIn, progressOut);
+            }
+            const minScale = isScaleInOnly ? 0.88 : 0.84;
+            const scale = minScale + (1 - minScale) * factor;
+
+            el.style.transform = `scale(${scale.toFixed(3)})`;
+            el.style.opacity = '1';
+            el.style.transform = `scale(${scale.toFixed(3)})`;
+            el.style.opacity = '1';
+        });
+    };
+
+    window.addEventListener('scroll', () => requestAnimationFrame(updateScrollScale), { passive: true });
+    window.addEventListener('resize', updateScrollScale, { passive: true });
+    updateScrollScale();
+}
