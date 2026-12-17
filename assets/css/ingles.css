@@ -12,15 +12,6 @@
     --transition: all 0.25s ease;
 }
 
-*,
-*::before,
-*::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Inter', sans-serif;
-}
-
 html {
     scroll-behavior: smooth;
     max-width: 100%;

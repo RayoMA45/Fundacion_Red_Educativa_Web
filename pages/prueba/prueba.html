@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Prueba Backend PHP</title>
+</head>
+<body>
+    <h2>Prueba de conexión PHP + MySQL</h2>
+    <input type="text" id="nombre" placeholder="Escribe un nombre">
+    <button onclick="enviarDato()">Guardar</button>
+
+    <p id="respuesta"></p>
+
+    <script>
+        async function enviarDato() {
+            const nombre = document.getElementById("nombre").value;
+            const respuestaEl = document.getElementById("respuesta");
+
+            try {
+                const res = await fetch("../../api/api.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ nombre: nombre })
+                });
+
+                const data = await res.json();
+                respuestaEl.textContent = data.mensaje;
+            } catch (error) {
+                respuestaEl.textContent = "Error al conectar con el servidor.";
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>
