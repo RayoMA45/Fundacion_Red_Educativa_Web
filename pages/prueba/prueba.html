@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Prueba Backend PHP</title>
+    <link rel="icon" href="data:,">
 </head>
 <body>
     <h2>Prueba de conexión PHP + MySQL</h2>
@@ -11,25 +12,64 @@
 
     <p id="respuesta"></p>
 
+    <h3>Registros guardados</h3>
+    <ul id="lista"></ul>
+
     <script>
+        const API_URL = "../../api/api.php";
+
+        // GET: obtener y mostrar los datos de la tabla
+        async function cargarDatos() {
+            const listaEl = document.getElementById("lista");
+
+            try {
+                const res = await fetch(API_URL);
+                const data = await res.json();
+
+                listaEl.innerHTML = ""; // Limpiar antes de pintar
+
+                if (data.ok && data.datos.length > 0) {
+                    data.datos.forEach(item => {
+                        const li = document.createElement("li");
+                        li.textContent = `${item.id} - ${item.nombre} (${item.fecha})`;
+                        listaEl.appendChild(li);
+                    });
+                } else {
+                    listaEl.innerHTML = "<li>No hay registros todavía.</li>";
+                }
+            } catch (error) {
+                listaEl.innerHTML = "<li>Error al cargar los datos.</li>";
+                console.error(error);
+            }
+        }
+
+        // POST: guardar un nuevo dato
         async function enviarDato() {
-            const nombre = document.getElementById("nombre").value;
+            const nombreInput = document.getElementById("nombre");
             const respuestaEl = document.getElementById("respuesta");
 
             try {
-                const res = await fetch("../../api/api.php", {
+                const res = await fetch(API_URL, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ nombre: nombre })
+                    body: JSON.stringify({ nombre: nombreInput.value })
                 });
 
                 const data = await res.json();
                 respuestaEl.textContent = data.mensaje;
+
+                if (data.ok) {
+                    nombreInput.value = "";
+                    cargarDatos(); // Recargar la lista automáticamente
+                }
             } catch (error) {
                 respuestaEl.textContent = "Error al conectar con el servidor.";
                 console.error(error);
             }
         }
+
+        // Cargar los registros apenas abra la página
+        cargarDatos();
     </script>
 </body>
 </html>

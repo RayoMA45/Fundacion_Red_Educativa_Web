@@ -36,35 +36,198 @@
         </div>
     </section>
 
-    <div class="mision-banner-card">
-        <div class="mision-banner-content">
-            <div class="mision-header-inline text-center">                
-                <div>
+    <section class="seguridad-editorial-section">
+        <div class="seguridad-editorial-container">
 
-                    <span class="mision-tag">Oferta Especializada</span>
+            <!-- COLUMNA IZQUIERDA: PANEL GUINDA (Sticky) -->
+            <div class="seguridad-left-col">
+                <aside class="seguridad-side-card">
+                    <span class="seguridad-side-badge">
+                        <i class="fas fa-shield-alt"></i> Oferta Especializada
+                    </span>
 
                     <h2>Profesionalización en Seguridad</h2>
+
+                    <p>
+                        Nuestras carreras policiales están diseñadas para formar profesionales altamente capacitados en
+                        el ámbito de la seguridad pública y la ciberseguridad. A través de un modelo educativo flexible
+                        y actualizado, podrás adquirir conocimientos teóricos y prácticos que responden a las
+                        necesidades reales del entorno actual.
+                    </p>
+                    <p>
+                        Prepárate para enfrentar los retos actuales en materia de seguridad, prevención del delito y
+                        protección digital, desarrollando habilidades clave como análisis, toma de decisiones y uso de
+                        tecnología aplicada a la seguridad.
+                    </p>
+
+                    <div class="seguridad-side-features">
+                        <div class="side-feature-item">
+                            <div class="side-feature-icon"><i class="far fa-clock"></i></div>
+                            <span>Clases solo los sábados, modalidad 100% virtual</span>
+                        </div>
+                        <div class="side-feature-item">
+                            <div class="side-feature-icon"><i class="fas fa-check-circle"></i></div>
+                            <span>Programas con RVOE oficial y validez nacional</span>
+                        </div>
+                        <div class="side-feature-item">
+                            <div class="side-feature-icon"><i class="fas fa-laptop-code"></i></div>
+                            <span>Flexibilidad para estudiar desde cualquier lugar</span>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Imagen independiente debajo del panel guinda -->
+                <div class="seguridad-left-media">
+                    <img src="../assets/img/img6.jpg"
+                        onerror="this.src='https://placehold.co/600x480/3E071B/D4AF37?text=Seguridad+Publica'"
+                        alt="Profesionalización en Seguridad Pública y Ciberseguridad">
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: LISTA DE PROGRAMAS DISPONIBLES -->
+            <div class="seguridad-programs-col">
+                <div class="programs-header">
+                    <span class="programs-eyebrow">Programas Seguridad Pública</span>
+                    <h2>Programas disponibles</h2>
+                    <div class="programs-title-bar"></div>
+                </div>
+
+                <div class="programs-cards-stack">
+
+                    <!-- Programa 1: TSU en Seguridad Pública -->
+                    <article class="program-row-card">
+                        <div class="program-card-top">
+                            <div class="program-icon-title">
+                                <div class="program-icon-box">
+                                    <i class="fas fa-user-shield"></i>
+                                </div>
+                                <div>
+                                    <span class="program-level">Técnico Superior Universitario</span>
+                                    <h3>TSU en Seguridad Pública</h3>
+                                </div>
+                            </div>
+                            <span class="program-duration-pill">Duración: 1 año</span>
+                        </div>
+
+                        <p class="program-desc">
+                            Formación técnica orientada a la operación, prevención del delito y atención ciudadana con
+                            bases jurídicas y tecnológicas.
+                        </p>
+
+                        <div class="program-mini-grid">
+                            <div class="mini-info-box">
+                                <strong>RVOE Oficial</strong>
+                                <span>20260718</span>
+                            </div>
+                            <div class="mini-info-box">
+                                <strong>Modalidad</strong>
+                                <span>Sábados, 100% virtual</span>
+                            </div>
+                            <div class="mini-info-box">
+                                <strong>Requisitos</strong>
+                                <span>Acta, Bachillerato, CURP, INE</span>
+                            </div>
+                        </div>
+
+                        <div class="program-card-actions">
+                            <button type="button" class="btn-program-primary" onclick="abrirModalInscripcion()">
+                                <span>Inscribirme</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Programa 2: Licenciatura en Seguridad Pública -->
+                    <article class="program-row-card">
+                        <div class="program-card-top">
+                            <div class="program-icon-title">
+                                <div class="program-icon-box">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div>
+                                    <span class="program-level">Nivel Superior</span>
+                                    <h3>Licenciatura en Seguridad Pública</h3>
+                                </div>
+                            </div>
+                            <span class="program-duration-pill">Duración: 2.5 años</span>
+                        </div>
+
+                        <p class="program-desc">
+                            Desarrolla liderazgo estratégico, análisis criminal y gestión de políticas de seguridad para
+                            entornos públicos y privados.
+                        </p>
+
+                        <div class="program-mini-grid">
+                            <div class="mini-info-box">
+                                <strong>RVOE Oficial</strong>
+                                <span>20260717</span>
+                            </div>
+                            <div class="mini-info-box">
+                                <strong>Modalidad</strong>
+                                <span>Sábados, 100% virtual</span>
+                            </div>
+                            <div class="mini-info-box">
+                                <strong>Requisitos</strong>
+                                <span>Acta, Bachillerato, CURP, INE</span>
+                            </div>
+                        </div>
+
+                        <div class="program-card-actions">
+                            <button type="button" class="btn-program-primary" onclick="abrirModalInscripcion()">
+                                <span>Inscribirme</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Programa 3: Licenciatura en Ciberseguridad -->
+                    <article class="program-row-card">
+                        <div class="program-card-top">
+                            <div class="program-icon-title">
+                                <div class="program-icon-box">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <div>
+                                    <span class="program-level">Nivel Superior</span>
+                                    <h3>Licenciatura en Ciberseguridad</h3>
+                                </div>
+                            </div>
+                            <span class="program-duration-pill">Duración: 2.5 años</span>
+                        </div>
+
+                        <p class="program-desc">
+                            Especialízate en protección digital, prevención de amenazas informáticas, gestión de riesgos
+                            y defensa de infraestructuras críticas.
+                        </p>
+
+                        <div class="program-mini-grid">
+                            <div class="mini-info-box">
+                                <strong>RVOE Oficial</strong>
+                                <span>20260716</span>
+                            </div>
+                            <div class="mini-info-box">
+                                <strong>Modalidad</strong>
+                                <span>Sábados, 100% virtual</span>
+                            </div>
+                            <div class="mini-info-box">
+                                <strong>Requisitos</strong>
+                                <span>Acta, Bachillerato, CURP, INE</span>
+                            </div>
+                        </div>
+
+                        <div class="program-card-actions">
+                            <button type="button" class="btn-program-primary" onclick="abrirModalInscripcion()">
+                                <span>Inscribirme</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
 
                 </div>
             </div>
 
-            <p class="parrafos text-center">
-                Nuestras carreras policiales están diseñadas para formar profesionales altamente capacitados en el
-                ámbito de la seguridad pública y la ciberseguridad. A través de un modelo educativo flexible y
-                actualizado, podrás adquirir conocimientos teóricos y prácticos que responden a las necesidades reales
-                del entorno actual.
-            </p>
-            <p class="parrafos text-center">
-                Prepárate para enfrentar los retos actuales en materia de seguridad, prevención del delito y protección
-                digital, desarrollando habilidades clave como análisis, toma de decisiones y uso de tecnología aplicada
-                a la seguridad.
-            </p>
         </div>
-
-        <div class="mision-banner-media">
-            <img src="../assets/img/img6.jpg" alt="Estudiantes Red Educativa México">
-        </div>
-    </div>
+    </section>
 
     <div id="footer-container"></div>
 
