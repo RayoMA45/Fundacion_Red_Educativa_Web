@@ -1,8 +1,8 @@
 <?php
 $host = "localhost"; // En Hostinger casi siempre es localhost
-$usuario = "admin2";
+$usuario = "u721459596_admin2";
 $password = "RayoBM95";
-$base_datos = "example_db";
+$base_datos = "u721459596_example_db";
 
 $conn = new mysqli($host, $usuario, $password, $base_datos);
 
