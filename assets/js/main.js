@@ -267,3 +267,60 @@ if (scaleEls.length > 0) {
     window.addEventListener('resize', updateScrollScale, { passive: true });
     updateScrollScale();
 }
+
+// Animación en escalera global (.stagger-drop)
+const staggerCards = document.querySelectorAll('.stagger-drop');
+if (staggerCards.length > 0) {
+    if ('IntersectionObserver' in window) {
+        const staggerObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        staggerCards.forEach(card => staggerObserver.observe(card));
+    } else {
+        staggerCards.forEach(card => card.classList.add('is-visible'));
+    }
+}
+
+// Scroll suave con duración personalizada para enlaces internos (#seccion)
+document.querySelectorAll('a[href^="#"]').forEach(enlace => {
+    enlace.addEventListener('click', (e) => {
+        const idDestino = enlace.getAttribute('href');
+        if (idDestino.length <= 1) return; // Ignora href="#"
+
+        const seccion = document.querySelector(idDestino);
+        if (!seccion) return;
+
+        e.preventDefault();
+
+        const offsetHeader = 90;
+        const posicionInicio = window.pageYOffset;
+        const posicionDestino = seccion.getBoundingClientRect().top + posicionInicio - offsetHeader;
+        const distancia = posicionDestino - posicionInicio;
+        const duracion = 1500;
+        let inicio = null;
+
+        const animarScroll = (tiempoActual) => {
+            if (inicio === null) inicio = tiempoActual;
+            const tiempoTranscurrido = tiempoActual - inicio;
+            const progreso = Math.min(tiempoTranscurrido / duracion, 1);
+
+            // Curva suave (easeOutCubic): arranca normal y frena despacio al llegar
+            const curva = 1 - Math.pow(1 - progreso, 3);
+            window.scrollTo(0, posicionInicio + distancia * curva);
+
+            if (tiempoTranscurrido < duracion) {
+                requestAnimationFrame(animarScroll);
+            }
+        };
+
+        requestAnimationFrame(animarScroll);
+    });
+});

@@ -847,14 +847,51 @@ p.parrafos {
 }
 
 /* Retraso en escalera más marcado */
-.oferta-card.stagger-drop:nth-child(1) { transition-delay: 1.00s; }
-.oferta-card.stagger-drop:nth-child(2) { transition-delay: 1.50s; }
-.oferta-card.stagger-drop:nth-child(3) { transition-delay: 2.00s; }
-.oferta-card.stagger-drop:nth-child(4) { transition-delay: 2.50s; }
+.oferta-card.stagger-drop:nth-child(1) { transition-delay: 0.50s; }
+.oferta-card.stagger-drop:nth-child(2) { transition-delay: 1.00s; }
+.oferta-card.stagger-drop:nth-child(3) { transition-delay: 1.50s; }
+.oferta-card.stagger-drop:nth-child(4) { transition-delay: 2.00s; }
 
 /* Hover rápido al pasar el mouse */
 .oferta-card.stagger-drop.is-visible:hover {
     transform: translateY(-6px);
     transition-delay: 0s;
+    transition-duration: 0.25s;
+}
+
+/* =========================================================
+   CAÍDA EN ESCALERA GLOBAL (.stagger-drop)
+   ========================================================= */
+.stagger-drop {
+    opacity: 0;
+    transform: translateY(-60px);
+    transition: opacity 0.95s ease-out,
+                transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.stagger-drop.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Escalera automática según el orden dentro de su contenedor */
+.stagger-drop:nth-child(1) { transition-delay: 0.08s; }
+.stagger-drop:nth-child(2) { transition-delay: 0.30s; }
+.stagger-drop:nth-child(3) { transition-delay: 0.52s; }
+.stagger-drop:nth-child(4) { transition-delay: 0.74s; }
+.stagger-drop:nth-child(5) { transition-delay: 0.96s; }
+
+/* Si usas un retraso manual en tarjetas en contenedores separados */
+.delay-1 { transition-delay: 0.08s !important; }
+.delay-2 { transition-delay: 0.30s !important; }
+.delay-3 { transition-delay: 0.52s !important; }
+.delay-4 { transition-delay: 0.74s !important; }
+.delay-5 { transition-delay: 0.96s !important; }
+
+.stagger-drop.is-visible:hover {
+    transform: translateY(-6px);
+    transition-delay: 0s !important;
     transition-duration: 0.25s;
 }
