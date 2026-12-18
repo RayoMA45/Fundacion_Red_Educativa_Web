@@ -40,7 +40,7 @@
                     <p style="color: var(--color-text-secondary);">Accede a tu plataforma educativa</p>
                 </div>
 
-                <form style="display: flex; flex-direction: column;">
+                <form id="formLogin" style="display: flex; flex-direction: column;">
                     <div class="form-group">
                         <label for="email">Correo Electrónico</label>
                         <input type="email" id="email" placeholder="tu@email.com" required>
@@ -56,7 +56,8 @@
                         <label for="remember" style="margin: 0; font-weight: 400;">Recuerda mi sesión</label>
                     </div>
 
-                    <button type="submit" class="login-button">Iniciar Sesión</button>
+                    <button type="submit" class="login-button" id="btnLogin">Iniciar Sesión</button>
+                    <p id="mensajeLogin" style="margin-top: 1rem; text-align: center; font-size: 0.9rem;"></p>
 
                     <div class="login-links">
                         <a href="contacto.html">¿Olvidaste tu contraseña?</a>
@@ -82,7 +83,7 @@
 
 
     <script src="/assets/js/main.js"></script>
-    <!-- <script src="/assets/js/login.js"></script> -->
+    <script src="/assets/js/login.js"></script>
 </body>
 
 </html>

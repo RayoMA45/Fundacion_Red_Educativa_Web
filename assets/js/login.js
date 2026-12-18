@@ -1,51 +1,45 @@
-const btnOferta = document.getElementById('btnOfertaDesktop');
-const submenu = document.getElementById('desktopSubmenu');
-if (btnOferta && submenu) {
-    btnOferta.addEventListener('click', (e) => { e.stopPropagation(); submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block'; });
-    document.addEventListener('click', (e) => { if (!btnOferta.contains(e.target) && !submenu.contains(e.target)) submenu.style.display = 'none'; });
-}
-const mobileToggle = document.getElementById('mobileMenuToggle');
-const mobilePanel = document.getElementById('mobileMenuPanel');
-if (mobileToggle) mobileToggle.addEventListener('click', () => { mobilePanel.style.display = mobilePanel.style.display === 'block' ? 'none' : 'block'; });
-const mobileOfertaBtn = document.getElementById('mobileOfertaBtn');
-const mobileSubmenuDiv = document.getElementById('mobileSubmenuList');
-const mobileChevron = document.getElementById('mobileChevron');
-if (mobileOfertaBtn && mobileSubmenuDiv) {
-    mobileOfertaBtn.addEventListener('click', () => {
-        const isVisible = mobileSubmenuDiv.style.display === 'block';
-        mobileSubmenuDiv.style.display = isVisible ? 'none' : 'block';
-        if (mobileChevron) mobileChevron.style.transform = isVisible ? 'rotate(0deg)' : 'rotate(180deg)';
-    });
-}
-window.addEventListener('resize', () => {
-    if (window.innerWidth > 992 && mobilePanel) mobilePanel.style.display = 'none';
-    if (submenu) submenu.style.display = 'none';
-});
+const formLogin = document.getElementById("formLogin");
+const mensajeEl = document.getElementById("mensajeLogin");
+const btnLogin = document.getElementById("btnLogin");
 
-// Contador animado con Intersection Observer
-const contadorElement = document.getElementById('contadorEstudiantes');
-const statsCard = document.getElementById('statsCard');
-let animado = false;
+if (formLogin) {
+    formLogin.addEventListener("submit", async (e) => {
+        e.preventDefault();
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting && !animado) {
-            animado = true;
-            let start = 0;
-            const end = 46823;
-            const duration = 2000;
-            const increment = end / (duration / 16);
-            const timer = setInterval(() => {
-                start += increment;
-                if (start >= end) {
-                    contadorElement.innerText = end.toLocaleString();
-                    clearInterval(timer);
-                } else {
-                    contadorElement.innerText = Math.floor(start).toLocaleString();
-                }
-            }, 16);
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        btnLogin.disabled = true;
+        btnLogin.textContent = "Verificando...";
+        mensajeEl.textContent = "";
+
+        try {
+            const res = await fetch("/api/usuarios/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password })
+            });
+
+            const data = await res.json();
+
+            if (data.ok) {
+                mensajeEl.style.color = "green";
+                mensajeEl.textContent = data.mensaje;
+                // Redirige al inicio o a tu panel cuando lo tengas listo
+                setTimeout(() => {
+                    window.location.href = "/index.html";
+                }, 800);
+            } else {
+                mensajeEl.style.color = "crimson";
+                mensajeEl.textContent = data.mensaje || "Correo o contraseña incorrectos.";
+            }
+        } catch (error) {
+            mensajeEl.style.color = "crimson";
+            mensajeEl.textContent = "Error al conectar con el servidor.";
+            console.error(error);
+        } finally {
+            btnLogin.disabled = false;
+            btnLogin.textContent = "Iniciar Sesión";
         }
     });
-}, { threshold: 0.5 });
-
-if (statsCard) observer.observe(statsCard);
+}
