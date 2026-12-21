@@ -27,7 +27,7 @@ if (formLogin) {
                 mensajeEl.textContent = data.mensaje;
                 // Redirige al inicio o a tu panel cuando lo tengas listo
                 setTimeout(() => {
-                    window.location.href = "/index.html";
+                    window.location.href = "/pages/admin/panel.html"; // Cambia esto a la ruta que desees
                 }, 800);
             } else {
                 mensajeEl.style.color = "crimson";
@@ -42,4 +42,13 @@ if (formLogin) {
             btnLogin.textContent = "Iniciar Sesión";
         }
     });
+}
+
+function togglePassword() {
+    const input = document.getElementById("password");
+    const icon = document.getElementById("eyeIcon");
+    const isPass = input.type === "password";
+    input.type = isPass ? "text" : "password";
+    icon.classList.toggle("fa-eye", !isPass);
+    icon.classList.toggle("fa-eye-slash", isPass);
 }
