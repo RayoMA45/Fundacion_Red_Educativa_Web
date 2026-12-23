@@ -4,7 +4,7 @@
 <head>
     <meta charset='utf-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <title>Fundación Red Educativa México</title>
+    <title>Bachillerato Examen Único | Fundación Red Educativa México</title>
 
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <!-- Estilos globales y específicos de noticias -->
+    <!-- Estilos globales y específicos -->
     <link rel="stylesheet" href="../assets/css/global.css">
     <link rel="stylesheet" href="../assets/css/bachillerato_examen_unico.css">
 </head>
@@ -20,6 +20,9 @@
 <body>
     <div id="header-container"></div>
 
+    <!-- =====================================================
+         1. HERO SECTION
+         ===================================================== -->
     <header class="page-hero">
         <div class="hero-container">
             <div class="hero-content">
@@ -40,74 +43,132 @@
 
             <div class="hero-media">
                 <div class="hero-image-card">
-                    <!-- Reemplaza el src por tu imagen real en assets/img/... -->
                     <img src="../assets/img/Reduccion/bachillerato_examen_unico.jpeg" alt="Bachillerato Examen Único">
                 </div>
             </div>
         </div>
     </header>
 
-    <main class="container">
-        <section class="perfil-grid">
-            <div class="info-card">
-                <h2 class="card-title">
-                    <span class="card-title-icon"><i class="fas fa-user-check"></i></span>
-                    Requisitos de ingreso
-                </h2>
-                <ul class="check-list">
-                    <li>
-                        <i class="fas fa-check-circle"></i>
-                        <span>Tener 18 años cumplidos o más.</span>
-                    </li>
-                    <li>
-                        <i class="fas fa-check-circle"></i>
-                        <span>Contar con secundaria concluida.</span>
-                    </li>
-                </ul>
-            </div>
+    <main>
+        <!-- =====================================================
+             2. PERFIL DE INGRESO, REQUISITOS Y DOCUMENTACIÓN
+             ===================================================== -->
+        <section id="perfil-ingreso" class="bu-requisitos-wrap reveal-sheet">
+            <div class="bu-container">
+                <div class="bu-perfil-header">
+                    <span class="bu-pill-soft">
+                        <i class="fas fa-user-graduate"></i> Perfil de Ingreso
+                    </span>
+                    <h2>¿A quién está dirigido?</h2>
+                    <p>
+                        A personas adultas que desean concluir su bachillerato en tiempo récord, continuar su formación
+                        académica o mejorar sus oportunidades laborales.
+                    </p>
+                    <div class="bu-perfil-tags">
+                        <span><i class="fas fa-briefcase"></i> Trabajadores activos</span>
+                        <span><i class="fas fa-clock"></i> Sin horario rígido</span>
+                        <span><i class="fas fa-certificate"></i> Validez oficial SEP</span>
+                    </div>
+                </div>
 
-            <div class="info-card">
-                <h2 class="card-title">
-                    <span class="card-title-icon"><i class="fas fa-file-alt"></i></span>
-                    Documentación
-                </h2>
-                <div class="docs-grid">
-                    <div class="doc-item">
-                        <i class="fas fa-check-circle"></i>
-                        <span>Acta de nacimiento</span>
+                <div class="bu-req-grid">
+                    <!-- Tarjeta Guinda: Requisitos -->
+                    <div class="bu-req-card-dark">
+                        <div class="bu-req-card-head">
+                            <div class="bu-req-icon-gold">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div>
+                                <span class="bu-req-kicker-gold">Paso previo</span>
+                                <h3>Requisitos de ingreso</h3>
+                            </div>
+                        </div>
+
+                        <ul class="bu-req-list-dark">
+                            <li>
+                                <div class="bu-check-gold"><i class="fas fa-check"></i></div>
+                                <div>
+                                    <strong>Mayoría de edad</strong>
+                                    <span>Tener 18 años cumplidos o más al momento de la evaluación.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="bu-check-gold"><i class="fas fa-check"></i></div>
+                                <div>
+                                    <strong>Secundaria concluida</strong>
+                                    <span>Contar con certificado oficial de estudios de nivel secundaria.</span>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <div class="bu-req-footer-note">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Acreditación respaldada bajo el Acuerdo 286 de la SEP.</span>
+                        </div>
                     </div>
-                    <div class="doc-item">
-                        <i class="fas fa-check-circle"></i>
-                        <span>Identificación oficial</span>
-                    </div>
-                    <div class="doc-item">
-                        <i class="fas fa-check-circle"></i>
-                        <span>CURP</span>
-                    </div>
-                    <div class="doc-item">
-                        <i class="fas fa-check-circle"></i>
-                        <span>Certificado de secundaria</span>
+
+                    <!-- Tarjeta Blanca: Documentación -->
+                    <div class="bu-req-card-light">
+                        <div class="bu-req-card-head">
+                            <div class="bu-req-icon-guinda">
+                                <i class="fas fa-folder-open"></i>
+                            </div>
+                            <div>
+                                <span class="bu-req-kicker-guinda">Expediente digital</span>
+                                <h3>Documentación requerida</h3>
+                            </div>
+                        </div>
+
+                        <div class="bu-docs-grid">
+                            <div class="bu-doc-item">
+                                <i class="far fa-file-alt"></i>
+                                <div>
+                                    <strong>Acta de nacimiento</strong>
+                                    <span>Formato actualizado</span>
+                                </div>
+                            </div>
+
+                            <div class="bu-doc-item">
+                                <i class="far fa-id-card"></i>
+                                <div>
+                                    <strong>Identificación oficial</strong>
+                                    <span>INE o pasaporte vigente</span>
+                                </div>
+                            </div>
+
+                            <div class="bu-doc-item">
+                                <i class="fas fa-fingerprint"></i>
+                                <div>
+                                    <strong>CURP</strong>
+                                    <span>Impresión reciente</span>
+                                </div>
+                            </div>
+
+                            <div class="bu-doc-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <div>
+                                    <strong>Certificado de secundaria</strong>
+                                    <span>Legible por ambos lados</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bu-docs-cta">
+                            <span>¿Te falta algún documento?</span>
+                            <a href="contacto.html">Te orientamos sin costo <i class="fas fa-arrow-right"></i></a>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="target-card">
-            <span class="section-kicker">Perfil de ingreso</span>
-            <h2 style="font-size: 1.65rem; font-weight: 800; color: var(--vino-dark); margin-bottom: 0.6rem;">
-                ¿A quién está dirigido?
-            </h2>
-            <p>Personas adultas que desean concluir su bachillerato, continuar su formación académica o ampliar sus
-                oportunidades profesionales.</p>
-        </section>
-        </div>
         <!-- =====================================================
-         3. TU RUTA EDUCATIVA (¿CÓMO FUNCIONA?)
-         ===================================================== -->
+             3. TU RUTA EDUCATIVA (¿CÓMO FUNCIONA?)
+             ===================================================== -->
         <section class="bu-ruta-section reveal-sheet">
             <div class="bu-container">
                 <div class="bu-ruta-header">
-                    <span class="bu-eyebrow center">TU RUTA EDUCATIVA</span>
+                    <span class="bu-eyebrow">TU RUTA EDUCATIVA</span>
                     <h2>¿Cómo funciona?</h2>
                     <div class="bu-gold-divider"></div>
                 </div>
@@ -139,41 +200,68 @@
                 </div>
             </div>
         </section>
-        <section class="section-block modelo-section">
-            <div class="section-header" style="margin-bottom: 1rem;">
-                <span class="section-kicker">Modelo académico</span>
-                <h2>Preparación y evaluación</h2>
-                <p>Fortalece tus conocimientos mediante sesiones académicas y recursos educativos orientados a tu examen de acreditación.</p>
-            </div>
 
-            <div class="modelo-grid">
-                <div class="modelo-item">
-                    <div class="modelo-icon"><i class="fas fa-video"></i></div>
-                    <h3>Sesiones en vivo</h3>
+        <!-- =====================================================
+             4. MODELO ACADÉMICO (PREPARACIÓN Y EVALUACIÓN)
+             ===================================================== -->
+        <section class="bu-modelo-pro reveal-sheet">
+            <div class="bu-modelo-glow"></div>
+            <div class="bu-container">
+                <div class="bu-modelo-pro-header">
+                    <span class="bu-pill-gold">
+                        <i class="fas fa-layer-group"></i> Modelo Académico
+                    </span>
+                    <h2>Preparación y evaluación</h2>
+                    <p>
+                        Fortalece tus conocimientos mediante sesiones académicas y recursos educativos orientados a tu
+                        examen de acreditación.
+                    </p>
                 </div>
 
-                <div class="modelo-item">
-                    <div class="modelo-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-                    <h3>Acompañamiento docente</h3>
-                </div>
+                <div class="bu-modelo-pro-grid">
+                    <div class="bu-modelo-pro-card">
+                        <div class="bu-modelo-pro-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3>Sesiones en vivo</h3>
+                        <p>Clases interactivas en tiempo real enfocadas en los temas clave del examen único.</p>
+                        <span class="bu-modelo-tag">100% En línea</span>
+                    </div>
 
-                <div class="modelo-item">
-                    <div class="modelo-icon"><i class="fas fa-book-open"></i></div>
-                    <h3>Materiales de estudio</h3>
+                    <div class="bu-modelo-pro-card">
+                        <div class="bu-modelo-pro-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3>Acompañamiento docente</h3>
+                        <p>Asesoría personalizada para resolver dudas y reforzar tus áreas de oportunidad.</p>
+                        <span class="bu-modelo-tag">Seguimiento continuo</span>
+                    </div>
+
+                    <div class="bu-modelo-pro-card">
+                        <div class="bu-modelo-pro-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3>Materiales de estudio</h3>
+                        <p>Guías actualizadas, lecturas y simulacros prácticos disponibles las 24 horas.</p>
+                        <span class="bu-modelo-tag">Acceso ilimitado</span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Llamado a la acción final -->
-        <section class="cta-banner">
-            <h2>Concluye tu bachillerato hoy</h2>
-            <p>Inicia tu proceso de inscripción o solicita orientación educativa personalizada con nuestro equipo.</p>
-            <a href="contacto.html" class="btn-cta">
-                <i class="fas fa-paper-plane"></i> Iniciar mi registro
-            </a>
-        </section>
+        <!-- =====================================================
+             5. LLAMADO A LA ACCIÓN FINAL
+             ===================================================== -->
+        <div class="container">
+            <section class="cta-banner reveal-sheet">
+                <h2>Concluye tu bachillerato hoy</h2>
+                <p>Inicia tu proceso de inscripción o solicita orientación educativa personalizada con nuestro equipo.</p>
+                <a href="contacto.html" class="btn-cta">
+                    <i class="fas fa-paper-plane"></i> Iniciar mi registro
+                </a>
+            </section>
+        </div>
     </main>
-
 
     <div id="footer-container"></div>
 
