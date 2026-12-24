@@ -1,6 +1,4 @@
 <?php
-// api/usuarios.php
-// Ya recibe $ruta, $metodo, $datos y $conn desde api/index.php
 $ruta = $ruta ?? "";
 $metodo = $metodo ?? $_SERVER["REQUEST_METHOD"];
 $datos = $datos ?? [];

@@ -19,6 +19,10 @@ switch ($modulo) {
         require_once "noticias.php";
         break;
 
+    case "contacto":
+        require_once "contacto.php";
+        break;
+
     default:
         http_response_code(404);
         echo json_encode(["ok" => false, "mensaje" => "Ruta no encontrada: " . $ruta]);
