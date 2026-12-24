@@ -1,20 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <title>Fundacion Red Educativa México - Educación con Validez Oficial</title> <!-- Font Awesome 6 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundación Red Educativa México - Bachillerato en 2 años</title>
+    <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <link rel='stylesheet' href='/assets/css/bachillerato_2_anios.css'>
     <link rel='stylesheet' href='/assets/css/global.css'>
+    <link rel='stylesheet' href='/assets/css/bachillerato_2_anios.css'>
 </head>
+
 <body>
     <div id="header-container"></div>
+
     <header class="page-hero">
         <div class="hero-container">
             <div class="hero-content">
@@ -22,138 +25,188 @@
                     Educación Media Superior • Menores de 18 años
                 </span>
                 <h1>Bachillerato <span>en 2 años</span></h1>
-                <p>Programa incluyente para menores de 18 años, con especialidades tecnológicas de alta demanda y modalidad flexible.</p>
+                <p>Programa incluyente para menores de 18 años, con especialidades tecnológicas de alta demanda y
+                    modalidad flexible.</p>
 
                 <div class="hero-actions">
                     <a href="contacto.html" class="btn-hero-primary">Iniciar mi registro</a>
-                    <a href="contacto.html" class="link-hero-secondary">
-                        <i class="far fa-comments"></i> Solicitar orientación educativa
-                    </a>
                 </div>
             </div>
 
             <div class="hero-media">
                 <div class="hero-image-card">
-                    <!-- Reemplaza el src por tu imagen real en assets/img/... -->
-                    <img src="../assets/img/Reduccion/IMG_0146.jpg">
+                    <img src="../assets/img/Reduccion/IMG_0146.jpg" alt="Bachillerato en 2 años">
                 </div>
             </div>
         </div>
     </header>
 
-    <main class="container">
-        <!-- Modalidades -->
-        <section class="modalidades-grid">
-            <div class="modalidad-card">
-                <div class="modalidad-header">
-                    <div class="modalidad-icon"><i class="fas fa-laptop"></i></div>
-                    <div>
-                        <span class="modalidad-tag">Modalidad</span>
-                        <h3>100% Virtual</h3>
+    <main>
+        <!-- Bloque 1: Modalidades (centrado en .container) -->
+        <div class="container container-top">
+            <section class="modalidades-grid">
+                <div class="modalidad-card">
+                    <div class="modalidad-header">
+                        <div class="modalidad-icon"><i class="fas fa-laptop"></i></div>
+                        <div>
+                            <span class="modalidad-tag">Modalidad</span>
+                            <h3>100% Virtual</h3>
+                        </div>
                     </div>
+                    <p>Sesiones en vivo lunes y martes. Acompañamiento constante. Duración: 8 semanas, 5 módulos
+                        (comunicación, humanidades, ciencias sociales, matemáticas, ciencias experimentales).</p>
                 </div>
-                <p>Sesiones en vivo lunes y martes. Acompañamiento constante. Duración: 8 semanas, 5 módulos (comunicación, humanidades, ciencias sociales, matemáticas, ciencias experimentales).</p>
+
+                <div class="modalidad-card">
+                    <div class="modalidad-header">
+                        <div class="modalidad-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <div>
+                            <span class="modalidad-tag">Modalidad</span>
+                            <h3>Híbrida</h3>
+                        </div>
+                    </div>
+                    <p>Modelo centrado en el estudiante, con flexibilidad académica y uso estratégico de TIC. Incluye
+                        sesiones docentes, fortalecimiento en Facebook Live, guías de estudio y cuestionarios "Hoy Aprendí".
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Bloque 2: Carrusel a ANCHO COMPLETO (fuera de .container) -->
+        <section class="esp-carousel-section reveal-sheet">
+            <div class="esp-container">
+                <div class="esp-header">
+                    <span class="esp-eyebrow">Especialidades tecnológicas</span>
+                    <h2>Formación en áreas tecnológicas</h2>
+                    <p>
+                        Formación en áreas tecnológicas de alta demanda para tu futuro académico y profesional.
+                    </p>
+                    <div class="esp-gold-divider"></div>
+                </div>
             </div>
 
-            <div class="modalidad-card">
-                <div class="modalidad-header">
-                    <div class="modalidad-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-                    <div>
-                        <span class="modalidad-tag">Modalidad</span>
-                        <h3>Híbrida</h3>
+            <div class="esp-carousel-wrapper">
+                <div class="esp-carousel-track">
+                    <!-- Grupo 1 (Originales) -->
+                    <div class="esp-card">
+                        <div class="esp-card-icon"><i class="fas fa-brain"></i></div>
+                        <h3>Inteligencia Artificial</h3>
+                        <p>Desarrollo de soluciones automatizadas y modelos inteligentes aplicados.</p>
+                    </div>
+
+                    <div class="esp-card">
+                        <div class="esp-card-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Ciberseguridad</h3>
+                        <p>Protección de sistemas, redes y datos ante amenazas digitales.</p>
+                    </div>
+
+                    <div class="esp-card">
+                        <div class="esp-card-icon"><i class="fas fa-code"></i></div>
+                        <h3>Programación</h3>
+                        <p>Creación de software, aplicaciones web y sistemas funcionales.</p>
+                    </div>
+
+                    <div class="esp-card">
+                        <div class="esp-card-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>Análisis y Manejo de Datos</h3>
+                        <p>Gestión, interpretación y visualización de información para tomar decisiones.</p>
+                    </div>
+
+                    <!-- Grupo 2 (Duplicado para efecto infinito sin saltos) -->
+                    <div class="esp-card" aria-hidden="true">
+                        <div class="esp-card-icon"><i class="fas fa-brain"></i></div>
+                        <h3>Inteligencia Artificial</h3>
+                        <p>Desarrollo de soluciones automatizadas y modelos inteligentes aplicados.</p>
+                    </div>
+
+                    <div class="esp-card" aria-hidden="true">
+                        <div class="esp-card-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Ciberseguridad</h3>
+                        <p>Protección de sistemas, redes y datos ante amenazas digitales.</p>
+                    </div>
+
+                    <div class="esp-card" aria-hidden="true">
+                        <div class="esp-card-icon"><i class="fas fa-code"></i></div>
+                        <h3>Programación</h3>
+                        <p>Creación de software, aplicaciones web y sistemas funcionales.</p>
+                    </div>
+
+                    <div class="esp-card" aria-hidden="true">
+                        <div class="esp-card-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>Análisis y Manejo de Datos</h3>
+                        <p>Gestión, interpretación y visualización de información para tomar decisiones.</p>
                     </div>
                 </div>
-                <p>Modelo centrado en el estudiante, con flexibilidad académica y uso estratégico de TIC. Incluye sesiones docentes, fortalecimiento en Facebook Live, guías de estudio y cuestionarios "Hoy Aprendí".</p>
             </div>
         </section>
 
-        <!-- Especialidades tecnológicas -->
-        <section class="especialidades-section">
-            <h2>Especialidades tecnológicas</h2>
-            <p class="especialidades-subtitle">Formación en áreas tecnológicas de alta demanda para tu futuro académico y profesional.</p>
+        <!-- Bloque 3: Evaluación, Documentos y CTA (centrado en .container) -->
+        <div class="container container-bottom">
+            <section class="two-col-grid">
+                <div class="info-card">
+                    <h2 class="card-title"><i class="fas fa-clipboard-check"></i> Evaluación</h2>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">
+                        La evaluación final consta de 50 preguntas por módulo, con un tiempo máximo de 5 horas. Se requiere
+                        asistencia mínima del 80%.
+                    </p>
+                    <div class="eval-stats">
+                        <div class="eval-stat-box">
+                            <strong>50</strong>
+                            <span>Preguntas / módulo</span>
+                        </div>
+                        <div class="eval-stat-box">
+                            <strong>5 hrs</strong>
+                            <span>Tiempo máximo</span>
+                        </div>
+                        <div class="eval-stat-box">
+                            <strong>80%</strong>
+                            <span>Asistencia mínima</span>
+                        </div>
+                    </div>
+                </div>
 
-            <div class="especialidades-grid">
-                <div class="esp-card">
-                    <div class="esp-icon"><i class="fas fa-robot"></i></div>
-                    <span>Inteligencia Artificial</span>
+                <div class="info-card">
+                    <h2 class="card-title"><i class="fas fa-file-alt"></i> Documentos para inscripción</h2>
+                    <div class="docs-grid">
+                        <div class="doc-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Acta de nacimiento</span>
+                        </div>
+                        <div class="doc-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>CURP</span>
+                        </div>
+                        <div class="doc-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Identificación oficial</span>
+                        </div>
+                        <div class="doc-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Certificado de Secundaria</span>
+                        </div>
+                        <div class="doc-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Fotografía</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="esp-card">
-                    <div class="esp-icon"><i class="fas fa-shield-alt"></i></div>
-                    <span>Ciberseguridad</span>
-                </div>
-                <div class="esp-card">
-                    <div class="esp-icon"><i class="fas fa-code"></i></div>
-                    <span>Programación</span>
-                </div>
-                <div class="esp-card">
-                    <div class="esp-icon"><i class="fas fa-chart-pie"></i></div>
-                    <span>Análisis y Manejo de Datos</span>
-                </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Evaluación + Documentos para inscripción -->
-        <section class="two-col-grid">
-            <div class="info-card">
-                <h2 class="card-title"><i class="fas fa-clipboard-check"></i> Evaluación</h2>
-                <p style="font-size: 0.95rem; color: var(--text-muted);">
-                    La evaluación final consta de 50 preguntas por módulo, con un tiempo máximo de 5 horas. Se requiere asistencia mínima del 80%.
+            <section class="cta-banner">
+                <h2>Comienza tu Bachillerato en 2 años</h2>
+                <p>Prepárate con especialidades tecnológicas de alta demanda y una modalidad flexible adaptada a tu ritmo.
                 </p>
-                <div class="eval-stats">
-                    <div class="eval-stat-box">
-                        <strong>50</strong>
-                        <span>Preguntas / módulo</span>
-                    </div>
-                    <div class="eval-stat-box">
-                        <strong>5 hrs</strong>
-                        <span>Tiempo máximo</span>
-                    </div>
-                    <div class="eval-stat-box">
-                        <strong>80%</strong>
-                        <span>Asistencia mínima</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="info-card">
-                <h2 class="card-title"><i class="fas fa-file-alt"></i> Documentos para inscripción</h2>
-                <div class="docs-grid">
-                    <div class="doc-item">
-                        <i class="fas fa-check-circle"></i>
-                        <span>Acta de nacimiento</span>
-                    </div>
-                    <div class="doc-item">
-                        <i class="fas fa-check-circle"></i>
-                        <span>CURP</span>
-                    </div>
-                    <div class="doc-item">
-                        <i class="fas fa-check-circle"></i>
-                        <span>Identificación oficial</span>
-                    </div>
-                    <div class="doc-item">
-                        <i class="fas fa-check-circle"></i>
-                        <span>Certificado de Secundaria</span>
-                    </div>
-                    <div class="doc-item">
-                        <i class="fas fa-check-circle"></i>
-                        <span>Fotografía</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Llamado a la acción final -->
-        <section class="cta-banner">
-            <h2>Comienza tu Bachillerato en 2 años</h2>
-            <p>Prepárate con especialidades tecnológicas de alta demanda y una modalidad flexible adaptada a tu ritmo.</p>
-            <a href="contacto.html" class="btn-cta">
-                <i class="fas fa-paper-plane"></i> Inscribirme
-            </a>
-        </section>
+                <a href="contacto.html" class="btn-cta">
+                    Solicitar Información
+                </a>
+            </section>
+        </div>
     </main>
+
     <div id="footer-container"></div>
-    
+
     <script src="/assets/js/main.js"></script>
     <script src="/assets/js/bachillerato_2_anios.js"></script>
 </body>
+
 </html>
