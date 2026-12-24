@@ -7,7 +7,7 @@
     --vino-dark: #4b0d22;
     --dorado: #d4af37;
     --dorado-light: #f3d67a;
-    --bg-body: #faf7f2;
+    --bg-body: #FEF5E8;
     --text-main: #1e293b;
     --radius: 16px;
 }
@@ -164,7 +164,7 @@ body {
 /* ========== 2. PERFIL, REQUISITOS Y DOCUMENTACIÓN ========== */
 .bu-requisitos-wrap {
     padding: 4.5rem 1.5rem 5rem;
-    background: linear-gradient(180deg, #FBF8F4 0%, #FFFFFF 100%);
+    Background-color: #FEF5E8;
     position: relative;
 }
 
@@ -472,8 +472,8 @@ body {
 
 /* ========== 3. TU RUTA EDUCATIVA ========== */
 .bu-ruta-section {
-    padding: 4.5rem 0 5rem;
-    background-color: #ffffff;
+    padding: 0.5rem 0 5rem;
+    Background-color: #FEF5E8;
 }
 
 .bu-eyebrow {
