@@ -40,7 +40,6 @@
                     <!-- Columna izquierda: información -->
                     <div>
                         <h2 class="section-title">
-                            <i class="fas fa-info-circle" style="color:#D4AF37;"></i>
                             Oferta Educativa
                         </h2>
                         <!-- Tarjeta Teléfono -->
@@ -88,7 +87,6 @@
                     <!-- Columna derecha: formulario -->
                     <div>
                         <h2 class="section-title">
-                            <i class="fas fa-paper-plane" style="color:#D4AF37;"></i>
                             Envíanos un Mensaje
                         </h2>
                         <div class="form-container">
@@ -109,17 +107,51 @@
                                         maxlength="10" required>
                                 </div>
                                 <div class="form-group">
-                                    <label>Motivo *</label>
+                                    <label for="comentario">Comentario *</label>
+                                    <textarea id="comentario" class="form-control" rows="4"
+                                        placeholder="Su comentario..." maxlength="500" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="motivo">Motivo *</label>
                                     <select id="motivo" class="form-control" required>
                                         <option value="">Selecciona el motivo de tu mensaje</option>
                                         <option value="Información general">Información general</option>
-                                        <option value="Información sobre servicios">Información sobre servicios</option>
-                                        <option value="Información sobre Ruta 286">Información sobre Ruta 286</option>
+                                        <option value="Información Programas Académicos">Información sobre programas
+                                            académicos</option>
+                                        <option value="Información Seguridad">Información sobre programas seguridad
+                                            pública</option>
+                                        <option value="Información Idiomas">Información sobre certificación de idiomas
+                                        </option>
                                         <option value="Soporte técnico">Soporte técnico</option>
                                         <option value="Sugerencias o comentarios">Sugerencias o comentarios</option>
-                                        <option value="Otros">Otros</option>
+                                        <option value="Becas">Becas</option>
                                     </select>
                                 </div>
+
+                                <!-- Select secundario 1: Programas Académicos -->
+                                <div class="form-group" id="grupo-programa" style="display: none;">
+                                    <label for="programa">Programa Académico *</label>
+                                    <select id="programa" class="form-control">
+                                        <option value="">Selecciona un programa académico</option>
+                                        <option value="Bachillerato Examen Único">Bachillerato Examen Único</option>
+                                        <option value="Bachillerato en 2 años">Bachillerato en 2 años</option>
+                                        <option value="Titulación por Experiencia Laboral">Titulación por Experiencia
+                                            Laboral</option>
+                                        <option value="Carreras Ejecutivas">Carreras Ejecutivas</option>
+                                    </select>
+                                </div>
+
+                                <!-- Select secundario 2: Seguridad Pública -->
+                                <div class="form-group" id="grupo-seguridad" style="display: none;">
+                                    <label for="seguridad">Programa de Seguridad Pública *</label>
+                                    <select id="seguridad" class="form-control">
+                                        <option value="">Selecciona un programa de seguridad</option>
+                                        <option value=" TSU Seguridad">TSU en Seguridad Pública</option>
+                                        <option value="Licenciatura Seguridad">Licenciatura en Seguridad Pública</option>
+                                        <option value="Ciberseguridad">Licenciatura en Ciberseguridad</option>
+                                    </select>
+                                </div>
+
                                 <div class="form-group" id="mensajeGroup" style="display: none;">
                                     <label>Mensaje *</label>
                                     <textarea id="mensaje" class="form-control" rows="5"
