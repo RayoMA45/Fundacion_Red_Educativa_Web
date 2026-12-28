@@ -9,15 +9,17 @@ if (!isset($_SESSION['usuario_id'])) {
 
 <!DOCTYPE html>
 <html lang='es'>
+
 <head>
-   <meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Panel Administrativo - Red Educativa México</title>
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="/assets/css/admin/panel.css">
 </head>
 
@@ -100,7 +102,8 @@ if (!isset($_SESSION['usuario_id'])) {
                         <span class="status-dot"></span>
                         Sesión activa
                     </span>
-                    <button onclick="cambiarVista('nueva-noticia', document.querySelectorAll('.nav-item')[2])" class="btn-primary">
+                    <button onclick="cambiarVista('nueva-noticia', document.querySelectorAll('.nav-item')[2])"
+                        class="btn-primary">
                         <i class="fas fa-plus"></i>
                         <span class="btn-text-desktop">Nueva Noticia</span>
                     </button>
@@ -137,9 +140,11 @@ if (!isset($_SESSION['usuario_id'])) {
                     <div class="welcome-banner">
                         <div>
                             <h3>Bienvenido al panel de administración</h3>
-                            <p>Desde aquí podrás crear, editar y eliminar las noticias que aparecen en la página principal de Red Educativa México.</p>
+                            <p>Desde aquí podrás crear, editar y eliminar las noticias que aparecen en la página
+                                principal de Red Educativa México.</p>
                         </div>
-                        <button onclick="cambiarVista('noticias', document.querySelectorAll('.nav-item')[1])" class="btn-gold">
+                        <button onclick="cambiarVista('noticias', document.querySelectorAll('.nav-item')[1])"
+                            class="btn-gold">
                             Administrar Noticias
                         </button>
                     </div>
@@ -150,7 +155,8 @@ if (!isset($_SESSION['usuario_id'])) {
                     <div class="panel-card">
                         <div class="panel-card-header">
                             <h3>Noticias actuales</h3>
-                            <input type="text" id="buscadorNoticias" onkeyup="filtrarNoticias()" placeholder="Buscar por título..." class="search-input">
+                            <input type="text" id="buscadorNoticias" onkeyup="filtrarNoticias()"
+                                placeholder="Buscar por título..." class="search-input">
                         </div>
                         <div class="table-wrap">
                             <table>
@@ -179,7 +185,8 @@ if (!isset($_SESSION['usuario_id'])) {
                         <form id="formNoticia">
                             <div class="form-group">
                                 <label for="noticiaTitulo">Título</label>
-                                <input type="text" id="noticiaTitulo" class="form-control" required placeholder="Ej. Inscripciones abiertas 2027">
+                                <input type="text" id="noticiaTitulo" class="form-control" required
+                                    placeholder="Ej. Inscripciones abiertas 2027">
                             </div>
 
                             <div class="form-row">
@@ -199,11 +206,13 @@ if (!isset($_SESSION['usuario_id'])) {
 
                             <div class="form-group">
                                 <label for="noticiaContenido">Contenido</label>
-                                <textarea id="noticiaContenido" rows="4" class="form-control" required placeholder="Escribe el cuerpo de la noticia..."></textarea>
+                                <textarea id="noticiaContenido" rows="4" class="form-control" required
+                                    placeholder="Escribe el cuerpo de la noticia..."></textarea>
                             </div>
 
                             <div class="form-actions">
-                                <button type="button" class="btn-secondary" onclick="cambiarVista('noticias', document.querySelectorAll('.nav-item')[1])">
+                                <button type="button" class="btn-secondary"
+                                    onclick="cambiarVista('noticias', document.querySelectorAll('.nav-item')[1])">
                                     Cancelar
                                 </button>
                                 <button type="submit" class="btn-primary">
@@ -227,19 +236,6 @@ if (!isset($_SESSION['usuario_id'])) {
         // Datos de demostración (luego los conectamos con fetch("/api/noticias/listar"))
         const btnLogout = document.getElementById("btnLogout"); // Ajusta el ID a tu botón
 
-        if (btnLogout) {
-            btnLogout.addEventListener("click", async () => {
-                try {
-                    await fetch("/api/usuarios/logout", {
-                        method: "POST",
-                        credentials: "include"
-                    });
-                } finally {
-                    localStorage.removeItem("usuario");
-                    window.location.replace("/pages/login.html"); // o "/index.html"
-                }
-            });
-        }
         let noticias = [
             { id: 1, titulo: "Apertura de inscripciones Bachillerato 2027", categoria: "Convocatoria", fecha: "2026-12-18" },
             { id: 2, titulo: "Nuevos horarios para English For Life School", categoria: "Comunicado", fecha: "2026-12-15" },
@@ -330,12 +326,22 @@ if (!isset($_SESSION['usuario_id'])) {
             setTimeout(() => toast.classList.add("hidden"), 2500);
         }
 
-        function cerrarSesion() {
-            // En tu proyecto real:
-            // await fetch("/api/usuarios/logout", { method: "POST" });
-            // window.location.href = "/pages/login.html";
-            mostrarToast("Sesión cerrada (demo)");
+        async function cerrarSesion() {
+            try {
+                await fetch("/api/usuarios/logout", {
+                    method: "POST",
+                    credentials: "include"
+                });
+            } finally {
+                localStorage.removeItem("usuario");
+                mostrarToast("Sesión cerrada", "exito");
+
+                setTimeout(() => {
+                    window.location.replace("/pages/login.html"); // o "/index.html"
+                }, 800);
+            }
         }
+
 
         document.getElementById("noticiaFecha").valueAsDate = new Date();
         renderNoticias();
