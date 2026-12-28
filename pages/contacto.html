@@ -94,7 +94,7 @@
                                 <div class="form-group">
                                     <label>Nombre Completo *</label>
                                     <input type="text" id="nombre" class="form-control"
-                                        placeholder="Ingresa tu nombre completo" required>
+                                        placeholder="Ingresa tu nombre completo" required maxlength="100">
                                 </div>
                                 <div class="form-group">
                                     <label>Correo Electrónico *</label>
@@ -102,14 +102,20 @@
                                         required>
                                 </div>
                                 <div class="form-group">
-                                    <label>Teléfono *</label>
+                                    <label for="telefono">Teléfono *</label>
                                     <input type="tel" id="telefono" class="form-control" placeholder="10 dígitos"
-                                        maxlength="10" required>
+                                        maxlength="10" inputmode="numeric" pattern="[0-9]{10}"
+                                        title="Ingresa exactamente 10 números (sin letras ni puntos)" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="comentario">Comentario *</label>
                                     <textarea id="comentario" class="form-control" rows="4"
-                                        placeholder="Su comentario..." maxlength="500" required></textarea>
+                                        placeholder="Su comentario..." minlength="10" maxlength="300"
+                                        required></textarea>
+                                    <small id="comentario-contador"
+                                        style="display: block; text-align: right; color: #6B7280; font-size: 0.8rem; margin-top: 0.25rem;">
+                                        0 / 300 caracteres
+                                    </small>
                                 </div>
                                 <div class="form-group">
                                     <label for="motivo">Motivo *</label>
@@ -147,7 +153,8 @@
                                     <select id="seguridad" class="form-control">
                                         <option value="">Selecciona un programa de seguridad</option>
                                         <option value=" TSU Seguridad">TSU en Seguridad Pública</option>
-                                        <option value="Licenciatura Seguridad">Licenciatura en Seguridad Pública</option>
+                                        <option value="Licenciatura Seguridad">Licenciatura en Seguridad Pública
+                                        </option>
                                         <option value="Ciberseguridad">Licenciatura en Ciberseguridad</option>
                                     </select>
                                 </div>

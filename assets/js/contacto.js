@@ -36,6 +36,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("contactForm");
     const submitBtn = document.getElementById("submitBtn");
 
+    const nombreInput = document.getElementById("nombre");
+    const correoInput = document.getElementById("email");
+    const telefonoInput = document.getElementById("telefono");
+    const comentarioInput = document.getElementById("comentario");
+    const contadorComentario = document.getElementById("comentario-contador");
+
     const motivoSelect = document.getElementById("motivo");
     const grupoPrograma = document.getElementById("grupo-programa");
     const programaSelect = document.getElementById("programa");
@@ -48,11 +54,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!form) return;
 
-    // Mostrar u ocultar selects secundarios según el motivo elegido
+    // ---------------------------------------------------------
+    // 1. VALIDACIONES EN TIEMPO REAL (Mientras el usuario escribe)
+    // ---------------------------------------------------------
+
+    // Teléfono: solo números
+    if (telefonoInput) {
+        telefonoInput.addEventListener("input", (e) => {
+            e.target.value = e.target.value.replace(/[^0-9]/g, "");
+        });
+    }
+
+    // Nombre: solo letras, acentos, ñ y espacios
+    if (nombreInput) {
+        nombreInput.addEventListener("input", (e) => {
+            e.target.value = e.target.value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]/g, "");
+        });
+    }
+
+    // Comentario: quitar < y > y actualizar contador
+    if (comentarioInput) {
+        comentarioInput.addEventListener("input", (e) => {
+            e.target.value = e.target.value.replace(/[<>]/g, "");
+            if (contadorComentario) {
+                contadorComentario.textContent = `${e.target.value.length} / 300 caracteres`;
+            }
+        });
+    }
+
+    // ---------------------------------------------------------
+    // 2. SELECTS DEPENDIENTES
+    // ---------------------------------------------------------
     motivoSelect.addEventListener("change", () => {
         const valor = motivoSelect.value;
 
-        // Resetear visibilidad y requeridos
         grupoPrograma.style.display = "none";
         programaSelect.required = false;
         programaSelect.value = "";
@@ -75,20 +110,65 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Enviar el formulario al endpoint
+    // ---------------------------------------------------------
+    // 3. VALIDACIÓN Y ENVÍO AL SERVIDOR
+    // ---------------------------------------------------------
     form.addEventListener("submit", async (e) => {
         e.preventDefault();
 
-        const nombre = document.getElementById("nombre").value.trim();
-        const correo = document.getElementById("email").value.trim();
-        const telefono = document.getElementById("telefono").value.trim();
-        const comentario = document.getElementById("comentario").value.trim();
+        const nombre = nombreInput.value.trim();
+        const correo = correoInput.value.trim();
+        const telefono = telefonoInput.value.trim();
+        const comentario = comentarioInput.value.trim();
+        const motivoBase = motivoSelect.value.trim();
 
-        // Armar el motivo completo incluyendo el sub-programa si aplica
-        let motivo = motivoSelect.value.trim();
-        if (motivo === "Información Programas Académicos" && programaSelect.value) {
+        // Validaciones previas al fetch
+        if (nombre.length < 3) {
+            alert("Por favor, ingresa tu nombre completo.");
+            nombreInput.focus();
+            return;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(correo)) {
+            alert("Por favor, ingresa un correo electrónico válido.");
+            correoInput.focus();
+            return;
+        }
+
+        if (!/^[0-9]{10}$/.test(telefono)) {
+            alert("El teléfono debe contener exactamente 10 dígitos numéricos.");
+            telefonoInput.focus();
+            return;
+        }
+
+        if (comentario.length < 10 || comentario.length > 300) {
+            alert("El comentario debe tener entre 10 y 300 caracteres.");
+            comentarioInput.focus();
+            return;
+        }
+
+        if (!motivoBase) {
+            alert("Por favor, selecciona el motivo de tu mensaje.");
+            motivoSelect.focus();
+            return;
+        }
+
+        // Armar motivo y validar sub-select si aplica
+        let motivo = motivoBase;
+        if (motivoBase === "Información Programas Académicos") {
+            if (!programaSelect.value) {
+                alert("Por favor, selecciona un programa académico.");
+                programaSelect.focus();
+                return;
+            }
             motivo += " - " + programaSelect.value.trim();
-        } else if (motivo === "Información Seguridad" && seguridadSelect.value) {
+        } else if (motivoBase === "Información Seguridad") {
+            if (!seguridadSelect.value) {
+                alert("Por favor, selecciona un programa de seguridad pública.");
+                seguridadSelect.focus();
+                return;
+            }
             motivo += " - " + seguridadSelect.value.trim();
         }
 
@@ -111,11 +191,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const data = await res.json();
 
-            if (data.ok) {
+            if (res.ok && data.ok) {
                 alert(data.mensaje || "¡Tu mensaje fue enviado correctamente!");
                 form.reset();
                 grupoPrograma.style.display = "none";
+                programaSelect.required = false;
                 grupoSeguridad.style.display = "none";
+                seguridadSelect.required = false;
+                if (contadorComentario) {
+                    contadorComentario.textContent = "0 / 300 caracteres";
+                }
             } else {
                 alert(data.mensaje || "Ocurrió un error al enviar el mensaje.");
             }
@@ -127,4 +212,32 @@ document.addEventListener("DOMContentLoaded", () => {
             submitBtn.innerHTML = textoOriginalBtn;
         }
     });
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    const inputTelefono = document.getElementById('telefono');
+
+    if (inputTelefono) {
+        inputTelefono.addEventListener('input', (e) => {
+            // Elimina cualquier carácter que no sea un número (0-9)
+            e.target.value = e.target.value.replace(/[^0-9]/g, '');
+        });
+    }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    const inputComentario = document.getElementById('comentario');
+    const contadorComentario = document.getElementById('comentario-contador');
+
+    if (inputComentario) {
+        inputComentario.addEventListener('input', (e) => {
+            // Bloquea caracteres de etiquetas HTML (< y >)
+            e.target.value = e.target.value.replace(/[<>]/g, '');
+
+            // Actualiza el contador
+            if (contadorComentario) {
+                contadorComentario.textContent = `${e.target.value.length} / 300 caracteres`;
+            }
+        });
+    }
 });
