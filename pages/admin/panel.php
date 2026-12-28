@@ -1,3 +1,12 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['usuario_id'])) {
+    header("Location: /index.html"); // o /pages/login.html
+    exit();
+}
+?>
+
 <!DOCTYPE html>
 <html lang='es'>
 <head>
@@ -216,6 +225,21 @@
 
     <script>
         // Datos de demostración (luego los conectamos con fetch("/api/noticias/listar"))
+        const btnLogout = document.getElementById("btnLogout"); // Ajusta el ID a tu botón
+
+        if (btnLogout) {
+            btnLogout.addEventListener("click", async () => {
+                try {
+                    await fetch("/api/usuarios/logout", {
+                        method: "POST",
+                        credentials: "include"
+                    });
+                } finally {
+                    localStorage.removeItem("usuario");
+                    window.location.replace("/pages/login.html"); // o "/index.html"
+                }
+            });
+        }
         let noticias = [
             { id: 1, titulo: "Apertura de inscripciones Bachillerato 2027", categoria: "Convocatoria", fecha: "2026-12-18" },
             { id: 2, titulo: "Nuevos horarios para English For Life School", categoria: "Comunicado", fecha: "2026-12-15" },

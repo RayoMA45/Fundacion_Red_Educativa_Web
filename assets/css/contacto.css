@@ -304,3 +304,64 @@ textarea.form-control {
         height: 270px;
     }
 }
+
+.toast-notificacion {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.4rem;
+    border-radius: 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+    max-width: 380px;
+    
+    /* Estado oculto por defecto */
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.toast-notificacion.mostrar {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Variante de éxito (Guinda + borde dorado) */
+.toast-notificacion.exito {
+    background: linear-gradient(135deg, #5A0C28 0%, #3E071B 100%);
+    border-left: 5px solid #D4AF37;
+}
+
+.toast-notificacion.exito i {
+    color: #E6C875;
+    font-size: 1.25rem;
+}
+
+/* Variante de error */
+.toast-notificacion.error {
+    background: #991B1B;
+    border-left: 5px solid #FCA5A5;
+}
+
+.toast-notificacion.error i {
+    color: #FECACA;
+    font-size: 1.25rem;
+}
+
+@media (max-width: 600px) {
+    .toast-notificacion {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        max-width: none;
+    }
+}

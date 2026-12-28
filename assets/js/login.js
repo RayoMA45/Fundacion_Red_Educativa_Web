@@ -9,6 +9,13 @@ if (formLogin) {
         const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value;
 
+        // Validación rápida antes de enviar
+        if (!email || !password) {
+            mensajeEl.style.color = "crimson";
+            mensajeEl.textContent = "Por favor, ingresa tu correo y contraseña.";
+            return;
+        }
+
         btnLogin.disabled = true;
         btnLogin.textContent = "Verificando...";
         mensajeEl.textContent = "";
@@ -17,17 +24,24 @@ if (formLogin) {
             const res = await fetch("/api/usuarios/login", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
+                credentials: "include", // Permite guardar la cookie de sesión
                 body: JSON.stringify({ email, password })
             });
 
             const data = await res.json();
 
-            if (data.ok) {
+            if (res.ok && data.ok) {
                 mensajeEl.style.color = "green";
-                mensajeEl.textContent = data.mensaje;
-                // Redirige al inicio o a tu panel cuando lo tengas listo
+                mensajeEl.textContent = data.mensaje || "Inicio de sesión exitoso.";
+
+                // Opcional: guardar datos no sensibles (ej. nombre) para mostrar en el panel
+                if (data.usuario) {
+                    localStorage.setItem("usuario", JSON.stringify(data.usuario));
+                }
+
                 setTimeout(() => {
-                    window.location.href = "/pages/admin/panel.html"; // Cambia esto a la ruta que desees
+                    // Usa replace() para que no pueda volver al login con el botón "Atrás"
+                    window.location.replace("/pages/admin/panel.php"); // o panel.html
                 }, 800);
             } else {
                 mensajeEl.style.color = "crimson";

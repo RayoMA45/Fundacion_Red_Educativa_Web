@@ -32,6 +32,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+// Variable para evitar que dos toasts rápidos se corten antes de tiempo
+let toastTimeout;
+
+function mostrarToast(mensaje, tipo = "exito") {
+    const toast = document.getElementById("toast-notificacion");
+    const toastIcono = document.getElementById("toast-icono");
+    const toastMensaje = document.getElementById("toast-mensaje");
+
+    if (!toast) return;
+
+    toastMensaje.textContent = mensaje;
+    toast.className = `toast-notificacion ${tipo} mostrar`;
+
+    toastIcono.className = tipo === "exito"
+        ? "fas fa-check-circle"
+        : "fas fa-exclamation-circle";
+
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+        toast.classList.remove("mostrar");
+    }, 4000); // Se oculta solo a los 4 segundos
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("contactForm");
     const submitBtn = document.getElementById("submitBtn");
@@ -124,32 +147,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Validaciones previas al fetch
         if (nombre.length < 3) {
-            alert("Por favor, ingresa tu nombre completo.");
+            mostrarToast("Por favor, ingresa tu nombre completo.", "error");
             nombreInput.focus();
             return;
         }
 
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(correo)) {
-            alert("Por favor, ingresa un correo electrónico válido.");
+            mostrarToast("Por favor, ingresa un correo electrónico válido.", "error");
             correoInput.focus();
             return;
         }
 
         if (!/^[0-9]{10}$/.test(telefono)) {
-            alert("El teléfono debe contener exactamente 10 dígitos numéricos.");
+            mostrarToast("El teléfono debe contener exactamente 10 dígitos numéricos.", "error");
             telefonoInput.focus();
             return;
         }
 
-        if (comentario.length < 10 || comentario.length > 300) {
-            alert("El comentario debe tener entre 10 y 300 caracteres.");
+        if (comentario.length > 300) {
+            mostrarToast("El comentario debe tener 300 caracteres máximo.", "error");
             comentarioInput.focus();
             return;
         }
 
         if (!motivoBase) {
-            alert("Por favor, selecciona el motivo de tu mensaje.");
+            mostrarToast("Por favor, selecciona el motivo de tu mensaje.", "error");
             motivoSelect.focus();
             return;
         }
@@ -158,14 +181,14 @@ document.addEventListener("DOMContentLoaded", () => {
         let motivo = motivoBase;
         if (motivoBase === "Información Programas Académicos") {
             if (!programaSelect.value) {
-                alert("Por favor, selecciona un programa académico.");
+                mostrarToast("Por favor, selecciona un programa académico.", "error");
                 programaSelect.focus();
                 return;
             }
             motivo += " - " + programaSelect.value.trim();
         } else if (motivoBase === "Información Seguridad") {
             if (!seguridadSelect.value) {
-                alert("Por favor, selecciona un programa de seguridad pública.");
+                mostrarToast("Por favor, selecciona un programa de seguridad pública.", "error");
                 seguridadSelect.focus();
                 return;
             }
@@ -192,7 +215,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const data = await res.json();
 
             if (res.ok && data.ok) {
-                alert(data.mensaje || "¡Tu mensaje fue enviado correctamente!");
+                mostrarToast(data.mensaje || "¡Tu mensaje fue enviado correctamente!", "exito");
                 form.reset();
                 grupoPrograma.style.display = "none";
                 programaSelect.required = false;
@@ -202,11 +225,11 @@ document.addEventListener("DOMContentLoaded", () => {
                     contadorComentario.textContent = "0 / 300 caracteres";
                 }
             } else {
-                alert(data.mensaje || "Ocurrió un error al enviar el mensaje.");
+               mostrarToast(data.mensaje || "Ocurrió un error al enviar el mensaje.", "error");
             }
         } catch (error) {
             console.error("Error al enviar contacto:", error);
-            alert("No se pudo conectar con el servidor. Intenta de nuevo.");
+            mostrarToast("No se pudo conectar con el servidor. Intenta de nuevo.", "error");
         } finally {
             submitBtn.disabled = false;
             submitBtn.innerHTML = textoOriginalBtn;

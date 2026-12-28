@@ -110,8 +110,7 @@
                                 <div class="form-group">
                                     <label for="comentario">Comentario *</label>
                                     <textarea id="comentario" class="form-control" rows="4"
-                                        placeholder="Su comentario..." minlength="10" maxlength="300"
-                                        required></textarea>
+                                        placeholder="Su comentario..." maxlength="300" required></textarea>
                                     <small id="comentario-contador"
                                         style="display: block; text-align: right; color: #6B7280; font-size: 0.8rem; margin-top: 0.25rem;">
                                         0 / 300 caracteres
@@ -183,8 +182,11 @@
         </section>
     </main>
 
-    <div id="notificationToast" class="toast-modal"><i id="toastIcon" class="fas fa-check-circle"></i><span
-            id="toastMessage">Mensaje</span></div>
+    <!-- Contenedor de notificación Toast -->
+    <div id="toast-notificacion" class="toast-notificacion" role="alert" aria-live="polite">
+        <i id="toast-icono" class="fas fa-check-circle"></i>
+        <span id="toast-mensaje"></span>
+    </div>
 
     <div id="footer-container"></div>
 
