@@ -787,3 +787,48 @@ tbody tr:hover {
     color: #0f172a;
     line-height: 1.5;
 }
+
+#vista-contactos .table-wrap {
+    overflow-x: auto;
+}
+
+#vista-contactos table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+#vista-contactos th,
+#vista-contactos td {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    vertical-align: top;
+}
+
+/* Anchos proporcionados para 6 columnas */
+#vista-contactos th:nth-child(1),
+#vista-contactos td:nth-child(1) { width: 16%; } /* Nombre */
+
+#vista-contactos th:nth-child(2),
+#vista-contactos td:nth-child(2) { width: 20%; } /* Contacto */
+
+#vista-contactos th:nth-child(3),
+#vista-contactos td:nth-child(3) { width: 28%; } /* Motivo / comentario */
+
+#vista-contactos th:nth-child(4),
+#vista-contactos td:nth-child(4) { width: 14%; white-space: nowrap; } /* Fecha */
+
+#vista-contactos th:nth-child(5),
+#vista-contactos td:nth-child(5) { width: 10%; } /* Estado */
+
+#vista-contactos th:nth-child(6),
+#vista-contactos td:nth-child(6) { width: 12%; text-align: right; white-space: nowrap; } /* Acciones */
+
+.comentario-preview {
+    display: block;
+    margin-top: 0.25rem;
+    color: #64748b;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

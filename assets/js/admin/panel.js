@@ -1,5 +1,13 @@
 let graficaFormularios = null;
 
+const CONTACTOS_POR_PAGINA = 15;
+let paginaContactos = 1;
+
+function cambiarPaginaContactos(delta) {
+    paginaContactos += delta;
+    renderContactos();
+}
+
 // Datos estáticos iniciales (reemplazables por tu endpoint en servidor)
 const datosFormulariosDemo = {
     labels: ["Sem 1", "Sem 2", "Sem 3", "Sem 4", "Sem 5", "Sem 6"],
@@ -74,6 +82,7 @@ async function cargarGraficaFormularios() {
         const data = await res.json();
 
         if (res.ok && data.ok && Array.isArray(data.labels) && Array.isArray(data.valores)) {
+            console.log(data);
             renderGraficaFormularios({ labels: data.labels, valores: data.valores });
             return;
         }
@@ -308,18 +317,38 @@ function renderContactos() {
         ? contactos
         : contactos.filter(c => c.estado === filtro);
 
+    const totalPaginas = Math.max(1, Math.ceil(lista.length / CONTACTOS_POR_PAGINA));
+    if (paginaContactos > totalPaginas) paginaContactos = totalPaginas;
+    if (paginaContactos < 1) paginaContactos = 1;
+
+    const inicio = (paginaContactos - 1) * CONTACTOS_POR_PAGINA;
+    const paginaItems = lista.slice(inicio, inicio + CONTACTOS_POR_PAGINA);
+
+    const info = document.getElementById("infoPaginacionContactos");
+    const indicador = document.getElementById("paginaActualContactos");
+    const btnPrev = document.getElementById("btnPrevContactos");
+    const btnNext = document.getElementById("btnNextContactos");
+
+    if (info) {
+        info.textContent = lista.length === 0
+            ? "Mostrando 0 de 0"
+            : `Mostrando ${inicio + 1}–${inicio + paginaItems.length} de ${lista.length}`;
+    }
+    if (indicador) indicador.textContent = `${paginaContactos} / ${totalPaginas}`;
+    if (btnPrev) btnPrev.disabled = paginaContactos <= 1;
+    if (btnNext) btnNext.disabled = paginaContactos >= totalPaginas;
+
     if (lista.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 2rem; color:#94a3b8;">No hay mensajes en este filtro.</td></tr>`;
         return;
     }
 
-    tbody.innerHTML = lista.map(c => {
+    tbody.innerHTML = paginaItems.map(c => {
         const fechaCorta = escaparHTML((c.fecha_registro || "").slice(0, 16).replace("T", " "));
         const esNuevo = c.estado === "nuevo";
         const previewComentario = c.comentario
-            ? `<small style="color:#64748b; display:block; margin-top:0.2rem;">${escaparHTML(recortarTexto(c.comentario, 70))}</small>`
+            ? `<small class="comentario-preview">${escaparHTML(recortarTexto(c.comentario, 36))}</small>`
             : "";
-
         return `
             <tr>
                 <td style="font-weight: 500;">${escaparHTML(c.nombre)}</td>

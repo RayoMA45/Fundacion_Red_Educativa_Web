@@ -315,6 +315,19 @@ if (!isset($_SESSION['usuario_id'])) {
                                 <tbody id="tablaContactos"></tbody>
                             </table>
                         </div>
+
+                        <div class="pagination-bar" style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+                            <small id="infoPaginacionContactos" style="color:#64748b;">Mostrando 0 de 0</small>
+                            <div style="display:flex; gap:0.5rem; align-items:center;">
+                                <button type="button" id="btnPrevContactos" class="btn-secondary" onclick="cambiarPaginaContactos(-1)">
+                                    <i class="fas fa-chevron-left"></i> Anterior
+                                </button>
+                                <span id="paginaActualContactos" style="font-weight:600; min-width:70px; text-align:center;">1 / 1</span>
+                                <button type="button" id="btnNextContactos" class="btn-secondary" onclick="cambiarPaginaContactos(1)">
+                                    Siguiente <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
