@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
         comentarioInput.addEventListener("input", (e) => {
             e.target.value = e.target.value.replace(/[<>]/g, "");
             if (contadorComentario) {
-                contadorComentario.textContent = `${e.target.value.length} / 300 caracteres`;
+                contadorComentario.textContent = `${e.target.value.length} / 250 caracteres`;
             }
         });
     }
@@ -165,8 +165,8 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        if (comentario.length > 300) {
-            mostrarToast("El comentario debe tener 300 caracteres máximo.", "error");
+        if (comentario.length > 250) {
+            mostrarToast("El comentario debe tener 250 caracteres máximo.", "error");
             comentarioInput.focus();
             return;
         }
@@ -222,7 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 grupoSeguridad.style.display = "none";
                 seguridadSelect.required = false;
                 if (contadorComentario) {
-                    contadorComentario.textContent = "0 / 300 caracteres";
+                    contadorComentario.textContent = "0 / 250 caracteres";
                 }
             } else {
                mostrarToast(data.mensaje || "Ocurrió un error al enviar el mensaje.", "error");
@@ -259,7 +259,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Actualiza el contador
             if (contadorComentario) {
-                contadorComentario.textContent = `${e.target.value.length} / 300 caracteres`;
+                contadorComentario.textContent = `${e.target.value.length} / 250 caracteres`;
             }
         });
     }

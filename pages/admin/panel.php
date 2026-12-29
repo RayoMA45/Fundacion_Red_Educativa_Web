@@ -367,10 +367,28 @@ if (!isset($_SESSION['usuario_id'])) {
             </div>
 
             <div class="modal-footer">
-                <button type="button" id="btnModalEstado" class="btn-secondary"></button>
-                <button type="button" id="btnModalEliminar" class="btn-delete">
-                    <i class="fas fa-trash"></i> Eliminar
-                </button>
+                <!-- Vista normal -->
+                <div id="modalAccionesNormales" style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+                    <button type="button" id="btnModalEstado" class="btn-secondary"></button>
+                    <button type="button" id="btnModalEliminar" class="btn-delete" onclick="pedirConfirmacionEliminarContacto()">
+                        <i class="fas fa-trash"></i> Eliminar
+                    </button>
+                </div>
+
+                <!-- Confirmación integrada (sin alert/confirm del navegador) -->
+                <div id="modalConfirmarEliminar" class="hidden" style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap; width:100%; justify-content:space-between;">
+                    <span style="font-size:0.9rem; color:#5A0C28; font-weight:600;">
+                        ¿Eliminar este mensaje? No se puede deshacer.
+                    </span>
+                    <div style="display:flex; gap:0.5rem;">
+                        <button type="button" class="btn-secondary" onclick="cancelarConfirmacionEliminarContacto()">
+                            Cancelar
+                        </button>
+                        <button type="button" id="btnConfirmarEliminarDefinitivo" class="btn-delete">
+                            <i class="fas fa-trash"></i> Sí, eliminar
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

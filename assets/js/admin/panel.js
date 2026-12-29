@@ -286,7 +286,28 @@ async function cargarContactos() {
     }
 }
 
+function pedirConfirmacionEliminarContacto() {
+    document.getElementById("modalAccionesNormales")?.classList.add("hidden");
+    document.getElementById("modalConfirmarEliminar")?.classList.remove("hidden");
+
+    const btnConfirmar = document.getElementById("btnConfirmarEliminarDefinitivo");
+    if (btnConfirmar) {
+        btnConfirmar.onclick = async () => {
+            if (!contactoSeleccionadoId) return;
+            await eliminarContacto(contactoSeleccionadoId);
+            cerrarModalContacto();
+        };
+    }
+}
+
+function cancelarConfirmacionEliminarContacto() {
+    document.getElementById("modalConfirmarEliminar")?.classList.add("hidden");
+    document.getElementById("modalAccionesNormales")?.classList.remove("hidden");
+}
+
 function abrirModalContacto(id) {
+    document.getElementById("modalAccionesNormales")?.classList.remove("hidden");
+    document.getElementById("modalConfirmarEliminar")?.classList.add("hidden");
     const contacto = contactos.find(c => Number(c.id) === Number(id));
     if (!contacto) return;
 
