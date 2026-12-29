@@ -55,13 +55,14 @@
         <!-- Oferta Educativa -->
         <section class="frem-oferta" id="oferta-educativa" aria-labelledby="frem-oferta-titulo">
             <div class="frem-oferta__contenido">
-                <h2 class="section-title" id="frem-oferta-titulo">Oferta educativa</h2>
+                <h2 class="" id="frem-oferta-titulo">Oferta educativa</h2>
                 <div class="frem-oferta__franjas">
 
                     <a class="frem-oferta__franja es-abierta" href="./pages/programas_academicos.html"
                         style="--frem-encuadre: 91% 50%">
                         <picture>
-                            <source media="(max-width: 900px)" srcset="/assets/img/ejemplo/programas-academicos-celular.jpg">
+                            <source media="(max-width: 900px)"
+                                srcset="/assets/img/ejemplo/programas-academicos-celular.jpg">
                             <img class="frem-oferta__foto" src="/assets/img/ejemplo/programas-academicos.jpg"
                                 alt="Personas adultas concentradas mientras responden una evaluación">
                         </picture>
@@ -122,29 +123,125 @@
         </section>
 
         <!-- Beca -->
-        <section class="beca-section scroll-scale">
-            <div class="beca-container">
-                <!-- Columna izquierda: Título y texto -->
-                <div class="beca-content">
-                    <span class="beca-tag">
-                        <i class="fas fa-award"></i> Convocatoria Abierta
-                    </span>
-                    <h2>¡Oportunidad de Beca Académica!</h2>
-                    <p>Apoyos económicos para estudiantes destacados. Completa tus datos y uno de nuestros asesores
-                        educativos te contactará.</p>
-
-                    <div class="beca-highlights">
-                        <span><i class="fas fa-check-circle"></i> Validez oficial SEP</span>
+        <section class="frem-becas" id="becas" aria-labelledby="frem-becas-titulo">
+            <!-- Ilustración para computadora -->
+            <svg class="frem-becas__arte frem-becas__arte--compu" viewBox="0 40 600 400"
+                preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+                <rect x="0" y="360" width="151" height="80" fill="#64132c" class="frem-becas__escalon"
+                    style="animation-delay: 0.15s"></rect>
+                <rect x="150" y="290" width="151" height="150" fill="#701733" class="frem-becas__escalon"
+                    style="animation-delay: 0.31s"></rect>
+                <rect x="300" y="220" width="151" height="220" fill="#841f3e" class="frem-becas__escalon"
+                    style="animation-delay: 0.47s"></rect>
+                <rect x="450" y="150" width="151" height="290" fill="#99294a" class="frem-becas__escalon"
+                    style="animation-delay: 0.63s"></rect>
+                <rect x="0" y="360" width="150" height="80" fill="#e9a3b6" class="frem-becas__luz"
+                    style="animation-name: frem-becas-luz0"></rect>
+                <rect x="150" y="290" width="150" height="150" fill="#e9a3b6" class="frem-becas__luz"
+                    style="animation-name: frem-becas-luz1"></rect>
+                <rect x="300" y="220" width="150" height="220" fill="#e9a3b6" class="frem-becas__luz"
+                    style="animation-name: frem-becas-luz2"></rect>
+                <rect x="450" y="150" width="150" height="290" fill="#e9a3b6" class="frem-becas__luz"
+                    style="animation-name: frem-becas-luz3"></rect>
+                <rect x="521" y="84" width="7" height="12" fill="#e9c354" class="frem-becas__papel"
+                    style="animation-name: frem-becas-papel0"></rect>
+                <rect x="521" y="84" width="9" height="6" fill="#ffffff" class="frem-becas__papel"
+                    style="animation-name: frem-becas-papel1"></rect>
+                <rect x="521" y="84" width="7" height="12" fill="#d9617f" class="frem-becas__papel"
+                    style="animation-name: frem-becas-papel2"></rect>
+                <rect x="521" y="84" width="9" height="6" fill="#ffffff" class="frem-becas__papel"
+                    style="animation-name: frem-becas-papel3"></rect>
+                <rect x="521" y="84" width="7" height="12" fill="#e9c354" class="frem-becas__papel"
+                    style="animation-name: frem-becas-papel4"></rect>
+                <rect x="521" y="84" width="9" height="6" fill="#d9617f" class="frem-becas__papel"
+                    style="animation-name: frem-becas-papel5"></rect>
+                <rect x="521" y="84" width="7" height="12" fill="#ffffff" class="frem-becas__papel"
+                    style="animation-name: frem-becas-papel6"></rect>
+                <rect x="521" y="84" width="9" height="6" fill="#e9c354" class="frem-becas__papel"
+                    style="animation-name: frem-becas-papel7"></rect>
+                <rect x="521" y="84" width="7" height="12" fill="#d9617f" class="frem-becas__papel"
+                    style="animation-name: frem-becas-papel8"></rect>
+                <rect x="521" y="84" width="9" height="6" fill="#d9617f" class="frem-becas__papel"
+                    style="animation-name: frem-becas-papel9"></rect>
+                <rect x="521" y="84" width="7" height="12" fill="#ffffff" class="frem-becas__papel"
+                    style="animation-name: frem-becas-papel10"></rect>
+                <rect x="521" y="84" width="9" height="6" fill="#ffffff" class="frem-becas__papel"
+                    style="animation-name: frem-becas-papel11"></rect>
+                <g transform="translate(525 150)">
+                    <g class="frem-becas__birrete">
+                        <path d="M-34 -46V-14C-34 4 34 4 34 -14V-46Z" fill="#c9982a"></path>
+                        <path d="M-70 -58 0 -88 70 -58 0 -28Z" fill="#e9c354"></path>
+                        <g class="frem-becas__borla">
+                            <path d="M0 -58 50 -52V-20" fill="none" stroke="#fff3cf" stroke-width="4"
+                                stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M44 -20H56L58 0H42Z" fill="#fff3cf"></path>
+                        </g>
+                    </g>
+                </g>
+            </svg>
+            <!-- Ilustración para celular -->
+            <span class="frem-becas__columna"
+                style="left: 0%; margin-top: 38.462%; background: #560d25; animation-delay: 0.00s"><span
+                    class="frem-becas__luz" style="animation-name: frem-becas-m-luz0"></span></span>
+            <span class="frem-becas__columna"
+                style="left: 25%; margin-top: 32.821%; background: #5f1029; animation-delay: 0.14s"><span
+                    class="frem-becas__luz" style="animation-name: frem-becas-m-luz1"></span></span>
+            <span class="frem-becas__columna"
+                style="left: 50%; margin-top: 27.179%; background: #69132e; animation-delay: 0.28s"><span
+                    class="frem-becas__luz" style="animation-name: frem-becas-m-luz2"></span></span>
+            <span class="frem-becas__columna"
+                style="left: 75%; margin-top: 21.538%; background: #741733; animation-delay: 0.42s"><span
+                    class="frem-becas__luz" style="animation-name: frem-becas-m-luz3"></span></span>
+            <svg class="frem-becas__arte frem-becas__arte--celular" viewBox="0 0 390 150"
+                preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+                <rect x="338" y="44" width="5" height="8" fill="#e9c354" class="frem-becas__papel"
+                    style="animation-name: frem-becas-m-papel0"></rect>
+                <rect x="338" y="44" width="6" height="4" fill="#ffffff" class="frem-becas__papel"
+                    style="animation-name: frem-becas-m-papel1"></rect>
+                <rect x="338" y="44" width="5" height="8" fill="#d9617f" class="frem-becas__papel"
+                    style="animation-name: frem-becas-m-papel2"></rect>
+                <rect x="338" y="44" width="6" height="4" fill="#ffffff" class="frem-becas__papel"
+                    style="animation-name: frem-becas-m-papel3"></rect>
+                <rect x="338" y="44" width="5" height="8" fill="#e9c354" class="frem-becas__papel"
+                    style="animation-name: frem-becas-m-papel4"></rect>
+                <rect x="338" y="44" width="6" height="4" fill="#d9617f" class="frem-becas__papel"
+                    style="animation-name: frem-becas-m-papel5"></rect>
+                <rect x="338" y="44" width="5" height="8" fill="#ffffff" class="frem-becas__papel"
+                    style="animation-name: frem-becas-m-papel6"></rect>
+                <rect x="338" y="44" width="6" height="4" fill="#e9c354" class="frem-becas__papel"
+                    style="animation-name: frem-becas-m-papel7"></rect>
+                <rect x="338" y="44" width="5" height="8" fill="#d9617f" class="frem-becas__papel"
+                    style="animation-name: frem-becas-m-papel8"></rect>
+                <rect x="338" y="44" width="6" height="4" fill="#d9617f" class="frem-becas__papel"
+                    style="animation-name: frem-becas-m-papel9"></rect>
+                <rect x="338" y="44" width="5" height="8" fill="#ffffff" class="frem-becas__papel"
+                    style="animation-name: frem-becas-m-papel10"></rect>
+                <rect x="338" y="44" width="6" height="4" fill="#ffffff" class="frem-becas__papel"
+                    style="animation-name: frem-becas-m-papel11"></rect>
+                <g transform="translate(341 84)">
+                    <g class="frem-becas__birrete">
+                        <g transform="scale(0.62)">
+                            <path d="M-34 -46V-14C-34 4 34 4 34 -14V-46Z" fill="#c9982a"></path>
+                            <path d="M-70 -58 0 -88 70 -58 0 -28Z" fill="#e9c354"></path>
+                            <g class="frem-becas__borla">
+                                <path d="M0 -58 50 -52V-20" fill="none" stroke="#fff3cf" stroke-width="4"
+                                    stroke-linecap="round" stroke-linejoin="round"></path>
+                                <path d="M44 -20H56L58 0H42Z" fill="#fff3cf"></path>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </svg>
+            <div class="frem-becas__contenido">
+                <div class="frem-becas__interior">
+                    <div class="frem-becas__textos">
+                        <h2 class="frem-becas__titulo" id="frem-becas-titulo">Creemos en tu formación. <span>Por eso la
+                                impulsamos.</span></h2>
+                        <p class="frem-becas__descripcion">Nuestras becas favorecen el acceso, la permanencia y la
+                            conclusión de los estudios.</p>
+                        <!-- PENDIENTE: conectar este botón con el formulario "Solicitar Beca" que ya tiene el sitio -->
+                        <a class="frem-becas__boton" href="#solicitar-beca">Solicitar beca</a>
                     </div>
-                </div>
-
-                <!-- Columna derecha: Botón de acción -->
-                <div class="beca-action">
-                    <button id="openModalBtn" class="btn-beca" type="button">
-                        <i class="fas fa-graduation-cap"></i>
-                        <span>Solicitar beca</span>
-                        <i class="fas fa-arrow-right arrow-icon"></i>
-                    </button>
                 </div>
             </div>
         </section>

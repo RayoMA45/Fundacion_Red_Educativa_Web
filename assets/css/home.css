@@ -1558,3 +1558,220 @@
     transition: none !important;
   }
 }
+
+.frem-becas,
+.frem-becas * { box-sizing: border-box; }
+
+.frem-becas {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 460px;
+  overflow: hidden;
+  background: #4d0a20;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.frem-becas__contenido {
+  position: relative;
+  width: 100%;
+  padding: 88px 5.5%;
+}
+
+.frem-becas__interior {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.frem-becas__textos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 680px;
+}
+
+.frem-becas__titulo {
+  margin: 0;
+  color: #ffffff;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-align: left;
+  animation: frem-becas-entrar 0.8s cubic-bezier(0.22, 0.8, 0.24, 1) backwards;
+}
+
+.frem-becas__titulo span {
+  display: block;
+  color: #e6bf4a;
+}
+
+.frem-becas__descripcion {
+  order: 2; /* En computadora el botón va antes. Para ponerlo al final, borrar esta línea */
+  max-width: 560px;
+  margin: 0;
+  color: #f6e9ec;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  animation: frem-becas-entrar 0.8s cubic-bezier(0.22, 0.8, 0.24, 1) 0.3s backwards;
+}
+
+.frem-becas__boton {
+  display: block;
+  min-height: 56px;
+  margin-top: 8px;
+  padding: 16px 32px;
+  border-radius: 28px;
+  background: #e0b43a;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+  transition: background-color 0.2s;
+  animation: frem-becas-entrar 0.8s cubic-bezier(0.22, 0.8, 0.24, 1) 0.15s backwards;
+}
+
+.frem-becas__boton,
+.frem-becas__boton:hover {
+  color: #3f0719;
+  text-decoration: none;
+}
+
+.frem-becas__boton:hover { background: #efc856; }
+
+.frem-becas__boton:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* Ilustración */
+.frem-becas__arte { overflow: visible; }
+
+.frem-becas__arte--compu {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 42%;
+  height: 94%;
+}
+
+.frem-becas__arte--celular,
+.frem-becas__columna { display: none; }
+
+.frem-becas__escalon {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: frem-becas-crecer 0.7s cubic-bezier(0.22, 0.8, 0.24, 1) backwards;
+}
+
+.frem-becas__luz {
+  opacity: 0;
+  animation: 11s linear 0.9s infinite;
+}
+
+.frem-becas__papel {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: 11s linear 0.9s infinite;
+}
+
+.frem-becas__birrete { animation: frem-becas-subir 11s linear 0.9s infinite backwards; }
+
+.frem-becas__borla {
+  transform-origin: 50px -52px;
+  animation: frem-becas-mecer 3.2s ease-in-out 1.9s infinite;
+}
+
+/* Pantallas medianas */
+@media (max-width: 1100px) {
+  .frem-becas__textos { max-width: 54%; }
+  .frem-becas__titulo { font-size: clamp(25px, 3.9vw, 38px); }
+  .frem-becas__descripcion { font-size: 19px; }
+}
+
+/* Celular: los escalones ocupan todo el fondo */
+@media (max-width: 640px) {
+  .frem-becas { display: block; min-height: 0; }
+  .frem-becas__arte--compu { display: none; }
+
+  .frem-becas__arte--celular {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .frem-becas__columna {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: block;
+    width: 25.2%;
+    animation: frem-becas-columna 0.7s cubic-bezier(0.22, 0.8, 0.24, 1) backwards;
+  }
+
+  .frem-becas__columna .frem-becas__luz { position: absolute; inset: 0; background: #e9a3b6; }
+  .frem-becas__birrete { animation-name: frem-becas-m-subir; }
+
+  .frem-becas__contenido { padding: 28px 24px 36px; }
+  .frem-becas__textos { align-items: stretch; gap: 14px; max-width: none; }
+  .frem-becas__titulo { font-size: clamp(22px, 7.18vw, 34px); line-height: 1.15; }
+  .frem-becas__descripcion { order: 0; max-width: none; font-size: 16px; }
+  .frem-becas__boton { font-size: 18px; }
+}
+
+/* La animación espera a que la sección esté en pantalla */
+.frem-becas.es-pausa,
+.frem-becas.es-pausa * { animation-play-state: paused !important; }
+
+/* Sin movimiento para quien lo pide en su dispositivo */
+@media (prefers-reduced-motion: reduce) {
+  .frem-becas * { animation: none !important; }
+}
+
+@keyframes frem-becas-entrar { from { transform: translateY(32px); opacity: 0; } }
+@keyframes frem-becas-crecer { from { transform: scaleY(0); } }
+@keyframes frem-becas-columna { from { transform: translateY(100%); } }
+@keyframes frem-becas-mecer { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(9deg); } 70% { transform: rotate(-7deg); } }
+
+/* Recorrido del birrete, luces y confeti en computadora */
+@keyframes frem-becas-subir{0%{transform:translate(-450px,120px);opacity:0;animation-timing-function:ease-in}4%,7%{transform:translate(-450px,210px);opacity:1;animation-timing-function:ease-out}10%{transform:translate(-375px,78px) rotate(9deg);animation-timing-function:ease-in}13%,16%{transform:translate(-300px,140px);animation-timing-function:ease-out}19%{transform:translate(-225px,8px) rotate(9deg);animation-timing-function:ease-in}22%,25%{transform:translate(-150px,70px);animation-timing-function:ease-out}28%{transform:translate(-75px,-56px) rotate(9deg);animation-timing-function:ease-in}31%,94%{transform:none;opacity:1;animation-timing-function:ease-in}97%{transform:translateY(-40px);opacity:0}100%{transform:translate(-450px,120px);opacity:0}}
+@keyframes frem-becas-luz0{0%,3%{opacity:0}4%{opacity:.38}11%,100%{opacity:0}}
+@keyframes frem-becas-luz1{0%,12%{opacity:0}13%{opacity:.38}20%,100%{opacity:0}}
+@keyframes frem-becas-luz2{0%,21%{opacity:0}22%{opacity:.38}29%,100%{opacity:0}}
+@keyframes frem-becas-luz3{0%,30%{opacity:0}31%{opacity:.38}38%,100%{opacity:0}}
+@keyframes frem-becas-papel0{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}36%{transform:translate(-150px,-20px) rotate(200deg);opacity:1;animation-timing-function:ease-in}46%,100%{transform:translate(-168px,110px) rotate(400deg);opacity:0}}
+@keyframes frem-becas-papel1{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}36%{transform:translate(-118px,-62px) rotate(-160deg);opacity:1;animation-timing-function:ease-in}46%,100%{transform:translate(-132px,68px) rotate(-320deg);opacity:0}}
+@keyframes frem-becas-papel2{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}36%{transform:translate(-84px,-30px) rotate(240deg);opacity:1;animation-timing-function:ease-in}46%,100%{transform:translate(-94px,100px) rotate(480deg);opacity:0}}
+@keyframes frem-becas-papel3{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}36%{transform:translate(-60px,-84px) rotate(120deg);opacity:1;animation-timing-function:ease-in}46%,100%{transform:translate(-67px,46px) rotate(240deg);opacity:0}}
+@keyframes frem-becas-papel4{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}36%{transform:translate(-34px,-52px) rotate(-220deg);opacity:1;animation-timing-function:ease-in}46%,100%{transform:translate(-38px,78px) rotate(-440deg);opacity:0}}
+@keyframes frem-becas-papel5{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}36%{transform:translate(-8px,-96px) rotate(180deg);opacity:1;animation-timing-function:ease-in}46%,100%{transform:translate(-9px,34px) rotate(360deg);opacity:0}}
+@keyframes frem-becas-papel6{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}36%{transform:translate(18px,-60px) rotate(-140deg);opacity:1;animation-timing-function:ease-in}46%,100%{transform:translate(20px,70px) rotate(-280deg);opacity:0}}
+@keyframes frem-becas-papel7{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}36%{transform:translate(40px,-88px) rotate(260deg);opacity:1;animation-timing-function:ease-in}46%,100%{transform:translate(45px,42px) rotate(520deg);opacity:0}}
+@keyframes frem-becas-papel8{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}36%{transform:translate(60px,-34px) rotate(-200deg);opacity:1;animation-timing-function:ease-in}46%,100%{transform:translate(67px,96px) rotate(-400deg);opacity:0}}
+@keyframes frem-becas-papel9{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}36%{transform:translate(-104px,20px) rotate(150deg);opacity:1;animation-timing-function:ease-in}46%,100%{transform:translate(-116px,150px) rotate(300deg);opacity:0}}
+@keyframes frem-becas-papel10{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}36%{transform:translate(-46px,-8px) rotate(-240deg);opacity:1;animation-timing-function:ease-in}46%,100%{transform:translate(-52px,122px) rotate(-480deg);opacity:0}}
+@keyframes frem-becas-papel11{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}36%{transform:translate(58px,16px) rotate(190deg);opacity:1;animation-timing-function:ease-in}46%,100%{transform:translate(65px,146px) rotate(380deg);opacity:0}}
+
+/* Recorrido del birrete, luces y confeti en celular */
+@keyframes frem-becas-m-subir{0%{transform:translate(-292px,20px);opacity:0;animation-timing-function:ease-in}4%,7%{transform:translate(-292px,66px);opacity:1;animation-timing-function:ease-out}10%{transform:translate(-244px,14px) rotate(9deg);animation-timing-function:ease-in}13%,16%{transform:translate(-195px,44px);animation-timing-function:ease-out}19%{transform:translate(-146px,-6px) rotate(9deg);animation-timing-function:ease-in}22%,25%{transform:translate(-97px,22px);animation-timing-function:ease-out}28%{transform:translate(-48px,-26px) rotate(9deg);animation-timing-function:ease-in}31%,94%{transform:none;opacity:1;animation-timing-function:ease-in}97%{transform:translateY(-24px);opacity:0}100%{transform:translate(-292px,20px);opacity:0}}
+@keyframes frem-becas-m-luz0{0%,3%{opacity:0}4%{opacity:.3}11%,100%{opacity:0}}
+@keyframes frem-becas-m-luz1{0%,12%{opacity:0}13%{opacity:.3}20%,100%{opacity:0}}
+@keyframes frem-becas-m-luz2{0%,21%{opacity:0}22%{opacity:.3}29%,100%{opacity:0}}
+@keyframes frem-becas-m-luz3{0%,30%{opacity:0}31%{opacity:.3}38%,100%{opacity:0}}
+@keyframes frem-becas-m-papel0{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}37%{transform:translate(-72px,-4px) rotate(200deg);opacity:1;animation-timing-function:ease-in}51%,100%{transform:translate(-81px,56px) rotate(400deg);opacity:0}}
+@keyframes frem-becas-m-papel1{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}37%{transform:translate(-58px,-20px) rotate(-160deg);opacity:1;animation-timing-function:ease-in}51%,100%{transform:translate(-65px,40px) rotate(-320deg);opacity:0}}
+@keyframes frem-becas-m-papel2{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}37%{transform:translate(-40px,-13px) rotate(240deg);opacity:1;animation-timing-function:ease-in}51%,100%{transform:translate(-44px,47px) rotate(480deg);opacity:0}}
+@keyframes frem-becas-m-papel3{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}37%{transform:translate(-29px,-31px) rotate(120deg);opacity:1;animation-timing-function:ease-in}51%,100%{transform:translate(-32px,29px) rotate(240deg);opacity:0}}
+@keyframes frem-becas-m-papel4{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}37%{transform:translate(-14px,-20px) rotate(-220deg);opacity:1;animation-timing-function:ease-in}51%,100%{transform:translate(-16px,40px) rotate(-440deg);opacity:0}}
+@keyframes frem-becas-m-papel5{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}37%{transform:translate(-2px,-36px) rotate(180deg);opacity:1;animation-timing-function:ease-in}51%,100%{transform:translate(-3px,24px) rotate(360deg);opacity:0}}
+@keyframes frem-becas-m-papel6{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}37%{transform:translate(13px,-23px) rotate(-140deg);opacity:1;animation-timing-function:ease-in}51%,100%{transform:translate(15px,37px) rotate(-280deg);opacity:0}}
+@keyframes frem-becas-m-papel7{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}37%{transform:translate(28px,-32px) rotate(260deg);opacity:1;animation-timing-function:ease-in}51%,100%{transform:translate(31px,28px) rotate(520deg);opacity:0}}
+@keyframes frem-becas-m-papel8{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}37%{transform:translate(42px,-14px) rotate(-200deg);opacity:1;animation-timing-function:ease-in}51%,100%{transform:translate(47px,46px) rotate(-400deg);opacity:0}}
+@keyframes frem-becas-m-papel9{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}37%{transform:translate(56px,-22px) rotate(150deg);opacity:1;animation-timing-function:ease-in}51%,100%{transform:translate(63px,38px) rotate(300deg);opacity:0}}
+@keyframes frem-becas-m-papel10{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}37%{transform:translate(71px,-2px) rotate(-240deg);opacity:1;animation-timing-function:ease-in}51%,100%{transform:translate(79px,58px) rotate(-480deg);opacity:0}}
+@keyframes frem-becas-m-papel11{0%,31%{transform:none;opacity:0}31.5%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}37%{transform:translate(36px,2px) rotate(190deg);opacity:1;animation-timing-function:ease-in}51%,100%{transform:translate(40px,62px) rotate(380deg);opacity:0}}

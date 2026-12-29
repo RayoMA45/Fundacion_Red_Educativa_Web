@@ -388,3 +388,13 @@ document.addEventListener('DOMContentLoaded', () => {
     observador.observe(seccion);
   }
 })();
+
+(function () {
+  var seccion = document.querySelector('.frem-becas');
+  if (!seccion || !('IntersectionObserver' in window)) return;
+  // La animación empieza al llegar a la sección y se detiene al salir de ella
+  seccion.classList.add('es-pausa');
+  new IntersectionObserver(function (entradas) {
+    seccion.classList.toggle('es-pausa', !entradas[entradas.length - 1].isIntersecting);
+  }, { threshold: 0.25 }).observe(seccion);
+})();
