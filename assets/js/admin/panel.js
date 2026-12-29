@@ -14,6 +14,17 @@ const datosFormulariosDemo = {
     valores: [18, 24, 19, 31, 27, 29]
 };
 
+const btnEliminar = document.getElementById("btnModalEliminar");
+btnEliminar.onclick = async () => {
+    const seguro = window.confirm(
+        `¿Estás seguro de eliminar el mensaje de "${contacto.nombre}"? Esta acción no se puede deshacer.`
+    );
+    if (!seguro) return;
+
+    await eliminarContacto(contacto.id);
+    cerrarModalContacto();
+};
+
 function renderGraficaFormularios({ labels, valores }) {
     const canvas = document.getElementById("graficaFormulariosSemana");
     if (!canvas || typeof Chart === "undefined") return;
@@ -80,9 +91,8 @@ async function cargarGraficaFormularios() {
             credentials: "include"
         });
         const data = await res.json();
-
+        console.log(data);
         if (res.ok && data.ok && Array.isArray(data.labels) && Array.isArray(data.valores)) {
-            console.log(data);
             renderGraficaFormularios({ labels: data.labels, valores: data.valores });
             return;
         }
@@ -344,40 +354,40 @@ function renderContactos() {
     }
 
     tbody.innerHTML = paginaItems.map(c => {
-        const fechaCorta = escaparHTML((c.fecha_registro || "").slice(0, 16).replace("T", " "));
-        const esNuevo = c.estado === "nuevo";
-        const previewComentario = c.comentario
-            ? `<small class="comentario-preview">${escaparHTML(recortarTexto(c.comentario, 36))}</small>`
-            : "";
-        return `
-            <tr>
-                <td style="font-weight: 500;">${escaparHTML(c.nombre)}</td>
-                <td style="color: #64748b; font-size: 0.9rem;">
-                    ${escaparHTML(c.telefono)}<br>${escaparHTML(c.correo)}
-                </td>
-                <td>
-                    <div>${escaparHTML(c.motivo)}</div>
-                    ${previewComentario}
-                </td>
-                <td style="color: #64748b; white-space: nowrap;">${fechaCorta}</td>
-                <td>
+    const fechaCorta = escaparHTML((c.fecha_registro || "").slice(0, 16).replace("T", " "));
+    const esNuevo = c.estado === "nuevo";
+    const previewComentario = c.comentario
+        ? `<small class="comentario-preview">${escaparHTML(recortarTexto(c.comentario, 45))}</small>`
+        : "";
+
+    return `
+        <tr>
+            <td style="font-weight: 500;">${escaparHTML(c.nombre)}</td>
+            <td style="color: #64748b; font-size: 0.9rem;">
+                ${escaparHTML(c.telefono)}<br>${escaparHTML(c.correo)}
+            </td>
+            <td>
+                <div>${escaparHTML(c.motivo)}</div>
+                ${previewComentario}
+            </td>
+            <td>
+                <div class="fecha-estado-stack">
+                    <small>${fechaCorta}</small>
                     <span class="tag-categoria">${esNuevo ? "Nuevo" : "Atendido"}</span>
-                </td>
-                <td class="text-right" style="white-space: nowrap;">
-                    <button class="btn-secondary" onclick="abrirModalContacto(${c.id})" title="Ver mensaje completo">
-                        <i class="fas fa-eye"></i>
-                    </button>
-                    <button class="btn-secondary" onclick="alternarEstadoContacto(${c.id}, '${c.estado}')"
-                        title="${esNuevo ? "Marcar como atendido" : "Reabrir como nuevo"}">
-                        <i class="fas ${esNuevo ? "fa-check" : "fa-undo"}"></i>
-                    </button>
-                    <button class="btn-delete" onclick="eliminarContacto(${c.id})" title="Eliminar">
-                        <i class="fas fa-trash"></i>
-                    </button>
-                </td>
-            </tr>
-        `;
-    }).join("");
+                </div>
+            </td>
+            <td class="text-right" style="white-space: nowrap;">
+                <button class="btn-secondary" onclick="abrirModalContacto(${c.id})" title="Ver mensaje completo">
+                    <i class="fas fa-eye"></i>
+                </button>
+                <button class="btn-secondary" onclick="alternarEstadoContacto(${c.id}, '${c.estado}')"
+                    title="${esNuevo ? "Marcar como atendido" : "Reabrir como nuevo"}">
+                    <i class="fas ${esNuevo ? "fa-check" : "fa-undo"}"></i>
+                </button>
+            </td>
+        </tr>
+    `;
+}).join("");
 }
 
 function abrirModalContacto(id) {

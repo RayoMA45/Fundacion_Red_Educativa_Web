@@ -17,9 +17,6 @@ if (!isset($_SESSION['usuario_id'])) {
     <title>Panel Administrativo - Red Educativa México</title>
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
     <link rel="stylesheet" href="/assets/css/admin/panel.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
@@ -307,8 +304,7 @@ if (!isset($_SESSION['usuario_id'])) {
                                         <th>Nombre</th>
                                         <th>Contacto</th>
                                         <th>Motivo / Programa</th>
-                                        <th>Fecha</th>
-                                        <th>Estado</th>
+                                        <th>Fecha / Estado</th>
                                         <th class="text-right">Acciones</th>
                                     </tr>
                                 </thead>

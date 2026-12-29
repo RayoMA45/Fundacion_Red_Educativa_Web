@@ -789,7 +789,7 @@ tbody tr:hover {
 }
 
 #vista-contactos .table-wrap {
-    overflow-x: auto;
+    overflow-x: hidden;
 }
 
 #vista-contactos table {
@@ -805,24 +805,32 @@ tbody tr:hover {
     vertical-align: top;
 }
 
-/* Anchos proporcionados para 6 columnas */
 #vista-contactos th:nth-child(1),
-#vista-contactos td:nth-child(1) { width: 16%; } /* Nombre */
+#vista-contactos td:nth-child(1) { width: 17%; } /* Nombre */
 
 #vista-contactos th:nth-child(2),
-#vista-contactos td:nth-child(2) { width: 20%; } /* Contacto */
+#vista-contactos td:nth-child(2) { width: 22%; } /* Contacto */
 
 #vista-contactos th:nth-child(3),
-#vista-contactos td:nth-child(3) { width: 28%; } /* Motivo / comentario */
+#vista-contactos td:nth-child(3) { width: 33%; } /* Motivo / comentario */
 
 #vista-contactos th:nth-child(4),
-#vista-contactos td:nth-child(4) { width: 14%; white-space: nowrap; } /* Fecha */
+#vista-contactos td:nth-child(4) { width: 16%; } /* Fecha / Estado */
 
 #vista-contactos th:nth-child(5),
-#vista-contactos td:nth-child(5) { width: 10%; } /* Estado */
+#vista-contactos td:nth-child(5) { width: 12%; text-align: right; white-space: nowrap; }
 
-#vista-contactos th:nth-child(6),
-#vista-contactos td:nth-child(6) { width: 12%; text-align: right; white-space: nowrap; } /* Acciones */
+.fecha-estado-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+}
+
+.fecha-estado-stack small {
+    color: #64748b;
+    white-space: nowrap;
+}
 
 .comentario-preview {
     display: block;
