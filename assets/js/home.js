@@ -289,3 +289,102 @@ document.addEventListener('DOMContentLoaded', () => {
             }, { passive: true });
         }
     }
+
+    (function () {
+  var SEGUNDOS = 6; // tiempo que se muestra cada foto
+  var portada = document.querySelector('.frem-portada');
+  if (!portada) return;
+  var fotos = portada.querySelectorAll('.frem-portada__foto');
+  var controles = portada.querySelector('.frem-portada__controles');
+  if (fotos.length < 2 || !controles) return;
+
+  var actual = 0;
+  var reloj = null;
+  var puntos = [];
+  var movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var enPausa = !movimientoReducido.matches;
+
+  var pausa = document.createElement('button');
+  pausa.type = 'button';
+  pausa.className = 'frem-portada__pausa';
+  controles.appendChild(pausa);
+
+  function mostrar(n) {
+    actual = (n + fotos.length) % fotos.length;
+    fotos.forEach(function (foto, i) {
+      foto.classList.toggle('es-activa', i === actual);
+      puntos[i].setAttribute('aria-current', i === actual ? 'true' : 'false');
+    });
+  }
+
+  function programar() {
+    clearInterval(reloj);
+    if (!enPausa) reloj = setInterval(function () { mostrar(actual + 1); }, SEGUNDOS * 1000);
+    pausa.setAttribute('aria-label', enPausa ? 'Reproducir carrusel' : 'Pausar carrusel');
+    pausa.innerHTML = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="' +
+      (enPausa ? 'M4 2l12 7-12 7z' : 'M3 2h4v14H3zM11 2h4v14h-4z') + '"/></svg>';
+  }
+
+  fotos.forEach(function (foto, i) {
+    var punto = document.createElement('button');
+    punto.type = 'button';
+    punto.className = 'frem-portada__punto';
+    punto.setAttribute('aria-label', 'Mostrar foto ' + (i + 1) + ' de ' + fotos.length);
+    punto.appendChild(document.createElement('span'));
+    punto.addEventListener('click', function () { mostrar(i); programar(); });
+    controles.appendChild(punto);
+    puntos.push(punto);
+  });
+
+  pausa.addEventListener('click', function () { enPausa = !enPausa; programar(); });
+  movimientoReducido.addEventListener('change', function (e) {
+    if (e.matches) { enPausa = true; programar(); }
+  });
+
+  controles.hidden = false;
+  mostrar(0);
+  programar();
+})();
+
+(function () {
+  var seccion = document.querySelector('.frem-oferta');
+  if (!seccion) return;
+  var franjas = seccion.querySelectorAll('.frem-oferta__franja');
+  var enFila = window.matchMedia('(min-width: 901px)');
+  var tactil = false;
+
+  function abrir(elegida) {
+    franjas.forEach(function (f) { f.classList.toggle('es-abierta', f === elegida); });
+  }
+
+  franjas.forEach(function (f) {
+    f.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'mouse') abrir(f);
+    });
+    f.addEventListener('pointerdown', function (e) { tactil = e.pointerType !== 'mouse'; });
+    f.addEventListener('focus', function () {
+      if (f.matches(':focus-visible')) abrir(f);
+    });
+    // En pantallas táctiles anchas: el primer toque abre la franja, el segundo entra a la página
+    f.addEventListener('click', function (e) {
+      if (tactil && enFila.matches && !f.classList.contains('es-abierta')) {
+        e.preventDefault();
+        abrir(f);
+      }
+      tactil = false;
+    });
+  });
+
+  // Entrada animada al llegar a la sección
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    seccion.classList.add('es-espera');
+    var observador = new IntersectionObserver(function (entradas) {
+      if (entradas.some(function (x) { return x.isIntersecting; })) {
+        seccion.classList.remove('es-espera');
+        seccion.classList.add('es-visible');
+        observador.disconnect();
+      }
+    }, { threshold: 0.15 });
+    observador.observe(seccion);
+  }
+})();

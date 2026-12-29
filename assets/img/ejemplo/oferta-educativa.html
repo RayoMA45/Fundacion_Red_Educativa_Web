@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oferta educativa - Fundación Red Educativa México</title>
+
+<!-- Si el sitio ya carga la fuente Inter, omitir esta línea -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+
+<!-- ========== INICIO CSS: copiar a la hoja de estilos del sitio ========== -->
+<style>
+.frem-oferta,
+.frem-oferta * {
+  box-sizing: border-box;
+}
+
+.frem-oferta {
+  --frem-vino: #3f0719;
+  --frem-boton: #e0b43a;
+  --frem-curva: cubic-bezier(0.22, 0.8, 0.24, 1);
+  padding: 80px 5.5%;
+  background: #fbf7ec;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.frem-oferta__contenido {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.frem-oferta__titulo {
+  margin: 0 0 32px;
+  color: var(--frem-vino);
+  font-size: 50px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-align: left;
+}
+
+.frem-oferta__franjas {
+  display: flex;
+  gap: 16px;
+}
+
+.frem-oferta__franja,
+.frem-oferta__franja:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.frem-oferta__franja {
+  position: relative;
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 500px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #4d0a20;
+  transition: flex-grow 0.7s var(--frem-curva);
+}
+
+.frem-oferta__franja.es-abierta { flex-grow: 2.3; }
+
+.frem-oferta__franja:focus-visible {
+  outline: 3px solid var(--frem-vino);
+  outline-offset: 4px;
+}
+
+.frem-oferta__foto {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--frem-encuadre, 50% 50%);
+  transition: transform 1.2s var(--frem-curva);
+}
+
+.frem-oferta__franja.es-abierta .frem-oferta__foto { transform: scale(1.06); }
+
+/* Degradado para leer el texto y velo de las franjas cerradas */
+.frem-oferta__franja::before,
+.frem-oferta__franja::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.frem-oferta__franja::before {
+  background: linear-gradient(0deg, rgba(63, 7, 25, 0.95) 0%, rgba(63, 7, 25, 0.72) 30%, rgba(63, 7, 25, 0) 68%);
+}
+
+.frem-oferta__franja::after {
+  background: #4d0a20;
+  opacity: 0.28;
+  transition: opacity 0.6s ease;
+}
+
+.frem-oferta__franja.es-abierta::after { opacity: 0; }
+
+.frem-oferta__texto {
+  position: absolute;
+  z-index: 2;
+  right: 32px;
+  bottom: 32px;
+  left: 32px;
+}
+
+.frem-oferta__nombre {
+  display: block;
+  max-width: 230px;
+  margin: 0;
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.frem-oferta__descripcion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.6s var(--frem-curva), opacity 0.5s ease 0.1s;
+}
+
+.frem-oferta__descripcion > span {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.frem-oferta__descripcion > span > span {
+  display: block;
+  width: 400px;
+  padding-top: 12px;
+  color: #f6e9ec;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.frem-oferta__franja.es-abierta .frem-oferta__descripcion {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.frem-oferta__flecha {
+  position: absolute;
+  z-index: 2;
+  right: 28px;
+  bottom: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--frem-boton);
+  color: var(--frem-vino);
+  transform: scale(0);
+  transition: transform 0.5s var(--frem-curva) 0.15s;
+}
+
+.frem-oferta__linea {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+  background: var(--frem-boton);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--frem-curva);
+}
+
+.frem-oferta__franja.es-abierta .frem-oferta__flecha { transform: scale(1); }
+.frem-oferta__franja.es-abierta .frem-oferta__linea { transform: scaleX(1); }
+
+/* Entrada: las franjas suben cuando la sección aparece en pantalla */
+.frem-oferta.es-espera .frem-oferta__franja { opacity: 0; }
+
+.frem-oferta.es-visible .frem-oferta__franja {
+  animation: frem-oferta-subir 0.8s var(--frem-curva) backwards;
+}
+
+.frem-oferta.es-visible .frem-oferta__franja:nth-child(2) { animation-delay: 0.13s; }
+.frem-oferta.es-visible .frem-oferta__franja:nth-child(3) { animation-delay: 0.26s; }
+
+@keyframes frem-oferta-subir {
+  from { opacity: 0; transform: translateY(56px); }
+}
+
+/* Pantallas medianas */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .frem-oferta__franja { height: 440px; }
+  .frem-oferta__texto { right: 24px; bottom: 28px; left: 24px; }
+  .frem-oferta__nombre { font-size: 26px; }
+  .frem-oferta__descripcion > span > span { width: 300px; font-size: 16px; }
+  .frem-oferta__flecha { right: 24px; bottom: 28px; width: 48px; height: 48px; }
+}
+
+/* Tabletas y celulares: franjas apiladas con todo el texto visible */
+@media (max-width: 900px) {
+  .frem-oferta { padding: 56px 24px; }
+  .frem-oferta__titulo { margin-bottom: 24px; font-size: 34px; }
+  .frem-oferta__franjas { flex-direction: column; gap: 12px; }
+  .frem-oferta__franja,
+  .frem-oferta__franja.es-abierta {
+    flex: none;
+    height: 236px;
+    border-radius: 20px;
+  }
+  .frem-oferta__foto { object-position: 50% 50%; }
+  .frem-oferta__franja.es-abierta .frem-oferta__foto { transform: none; }
+  .frem-oferta__franja::before {
+    background: linear-gradient(0deg, rgba(63, 7, 25, 0.96) 0%, rgba(63, 7, 25, 0.8) 38%, rgba(63, 7, 25, 0) 78%);
+  }
+  .frem-oferta__franja::after,
+  .frem-oferta__linea { display: none; }
+  .frem-oferta__texto { right: 80px; bottom: 20px; left: 20px; }
+  .frem-oferta__nombre { max-width: none; font-size: 22px; line-height: 1.2; letter-spacing: -0.015em; }
+  .frem-oferta__descripcion { display: block; opacity: 1; }
+  .frem-oferta__descripcion > span > span { width: auto; max-width: 440px; padding-top: 4px; font-size: 16px; line-height: 1.4; }
+  .frem-oferta__flecha { right: 18px; bottom: 20px; width: 44px; height: 44px; transform: none; }
+  .frem-oferta__flecha svg { width: 20px; height: 20px; }
+}
+
+@media (min-width: 560px) and (max-width: 900px) {
+  .frem-oferta__franja,
+  .frem-oferta__franja.es-abierta { height: 300px; }
+  .frem-oferta__foto { object-position: 50% 25%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frem-oferta *,
+  .frem-oferta *::before,
+  .frem-oferta *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+<!-- ========== FIN CSS ========== -->
+
+<style>body { margin: 0; }</style>
+</head>
+<body>
+
+<!-- ========== INICIO HTML: reemplaza la sección "Oferta Educativa" de index.html ========== -->
+<section class="frem-oferta" id="oferta-educativa" aria-labelledby="frem-oferta-titulo">
+  <div class="frem-oferta__contenido">
+    <h2 class="frem-oferta__titulo" id="frem-oferta-titulo">Oferta educativa</h2>
+    <div class="frem-oferta__franjas">
+
+      <a class="frem-oferta__franja es-abierta" href="./pages/programas_academicos.html" style="--frem-encuadre: 91% 50%">
+        <picture>
+          <source media="(max-width: 900px)" srcset="programas-academicos-celular.jpg">
+          <img class="frem-oferta__foto" src="programas-academicos.jpg" alt="Personas adultas concentradas mientras responden una evaluación">
+        </picture>
+        <span class="frem-oferta__texto">
+          <strong class="frem-oferta__nombre">Programas académicos</strong>
+          <span class="frem-oferta__descripcion"><span><span>Alternativas para concluir tus estudios, desde educación media superior hasta superior.</span></span></span>
+        </span>
+        <span class="frem-oferta__flecha"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="frem-oferta__linea"></span>
+      </a>
+
+      <a class="frem-oferta__franja" href="./pages/carreras_policiales.html" style="--frem-encuadre: 73% 50%">
+        <picture>
+          <source media="(max-width: 900px)" srcset="seguridad-celular.jpg">
+          <img class="frem-oferta__foto" src="seguridad.jpg" alt="Elementos de la policía estatal saludan formados durante una ceremonia">
+        </picture>
+        <span class="frem-oferta__texto">
+          <strong class="frem-oferta__nombre">Seguridad pública</strong>
+          <span class="frem-oferta__descripcion"><span><span>Formación especializada para quienes cuidan de la comunidad.</span></span></span>
+        </span>
+        <span class="frem-oferta__flecha"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="frem-oferta__linea"></span>
+      </a>
+
+      <a class="frem-oferta__franja" href="./pages/ingles.html" style="--frem-encuadre: 44% 40%">
+        <picture>
+          <source media="(max-width: 900px)" srcset="idiomas-celular.jpg">
+          <img class="frem-oferta__foto" src="idiomas.jpg" alt="Graduada con toga y birrete firma su certificado">
+        </picture>
+        <span class="frem-oferta__texto">
+          <strong class="frem-oferta__nombre">Certificación de idiomas</strong>
+          <span class="frem-oferta__descripcion"><span><span>Una segunda lengua que abre oportunidades académicas y laborales.</span></span></span>
+        </span>
+        <span class="frem-oferta__flecha"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="frem-oferta__linea"></span>
+      </a>
+
+    </div>
+  </div>
+</section>
+<!-- ========== FIN HTML ========== -->
+
+<!-- ========== INICIO JS: colocar antes de </body> ========== -->
+<script>
+(function () {
+  var seccion = document.querySelector('.frem-oferta');
+  if (!seccion) return;
+  var franjas = seccion.querySelectorAll('.frem-oferta__franja');
+  var enFila = window.matchMedia('(min-width: 901px)');
+  var tactil = false;
+
+  function abrir(elegida) {
+    franjas.forEach(function (f) { f.classList.toggle('es-abierta', f === elegida); });
+  }
+
+  franjas.forEach(function (f) {
+    f.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'mouse') abrir(f);
+    });
+    f.addEventListener('pointerdown', function (e) { tactil = e.pointerType !== 'mouse'; });
+    f.addEventListener('focus', function () {
+      if (f.matches(':focus-visible')) abrir(f);
+    });
+    // En pantallas táctiles anchas: el primer toque abre la franja, el segundo entra a la página
+    f.addEventListener('click', function (e) {
+      if (tactil && enFila.matches && !f.classList.contains('es-abierta')) {
+        e.preventDefault();
+        abrir(f);
+      }
+      tactil = false;
+    });
+  });
+
+  // Entrada animada al llegar a la sección
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    seccion.classList.add('es-espera');
+    var observador = new IntersectionObserver(function (entradas) {
+      if (entradas.some(function (x) { return x.isIntersecting; })) {
+        seccion.classList.remove('es-espera');
+        seccion.classList.add('es-visible');
+        observador.disconnect();
+      }
+    }, { threshold: 0.15 });
+    observador.observe(seccion);
+  }
+})();
+</script>
+<!-- ========== FIN JS ========== -->
+
+</body>
+</html>

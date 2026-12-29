@@ -80,7 +80,7 @@ if (!isset($_SESSION['usuario_id'])) {
                             <?= htmlspecialchars($_SESSION['usuario_nombre'] ?? 'Administrador', ENT_QUOTES, 'UTF-8') ?>
                         </p>
                         <p class="admin-email">
-                            <?= htmlspecialchars($_SESSION['usuario_email'] ?? 'administrador@gmail.com', ENT_QUOTES, 'UTF-8') ?>
+                            <?= htmlspecialchars($_SESSION['email'] ?? 'administrador@gmail.com', ENT_QUOTES, 'UTF-8') ?>
                         </p>
                     </div>
                 </div>

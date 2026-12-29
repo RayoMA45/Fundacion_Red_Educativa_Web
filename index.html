@@ -17,51 +17,106 @@
 
     <main>
         <!-- Carousel -->
-        <div class="hero-carousel">
-            <div class="carousel-slides-container">
-                <div class="carousel-slide-full active" style="background-image: url('./assets/img/Reduccion/Inicio1.jpg');">
+        <section class="frem-portada" aria-labelledby="frem-portada-titulo">
+            <div class="frem-portada__fotos">
+                <!-- Ajustar las rutas de las fotos. "graduada.jpg" debe cambiarse por la original en alta calidad -->
+                <div class="frem-portada__foto es-activa">
+                    <img src="assets/img/ejemplo/graduada.jpg"
+                        alt="Graduada con toga, birrete y borla dorada sostiene su certificado">
                 </div>
-                <div class="carousel-slide-full active" style="background-image: url('./assets/img/Reduccion/Inicio2.jpg');">
+                <div class="frem-portada__foto frem-portada__foto--derecha">
+                    <img src="assets/img/ejemplo/IMG_7210.jpg"
+                        alt="Generación de graduados con toga, birrete y estola vino formados en una escalinata">
                 </div>
-                <div class="carousel-slide-full" style="background-image: url('./assets/img/Reduccion/Inicio3.jpg');">
+                <div class="frem-portada__foto frem-portada__foto--derecha">
+                    <img src="assets/img/ejemplo/seguridad-publica.jpg"
+                        alt="Elementos de seguridad pública en un auditorio; uno de ellos lee un folleto de Red Educativa México">
                 </div>
+                <div class="frem-portada__foto frem-portada__foto--derecha">
+                    <img src="assets/img/ejemplo/graduada-oficina.jpg"
+                        alt="Graduada con toga, birrete y estola vino muestra su certificado junto a la bandera de México">
+                </div>
+                <!-- Para agregar otra foto, copiar uno de los bloques anteriores (sin "es-activa").
+         Los puntos del carrusel se crean solos. -->
             </div>
-            <div class="hero-overlay">
-                <div class="hero-content">
-                    <h1 class="hero-title">Inserte texto llamativo</h1>
-                    <p class="hero-subtitle">Descubre nuestros programas con validez SEP. Modalidades presencial, en
-                        línea e híbrida. Acompañamiento personalizado.</p>
-                </div>
+            <div class="frem-portada__texto">
+                <p class="frem-portada__nombre">Fundación Red Educativa México</p>
+                <h1 class="frem-portada__titulo" id="frem-portada-titulo">Somos el movimiento de profesionalización
+                    <span>más grande de México.</span>
+                </h1>
+                <p class="frem-portada__descripcion">Promovemos el acceso a la educación para que más personas concluyan
+                    sus estudios y fortalezcan su desarrollo profesional.</p>
+                <!-- La sección "Oferta Educativa" debe tener id="oferta-educativa" -->
+                <a class="frem-portada__boton" href="#oferta-educativa">Conoce los programas</a>
             </div>
-            <button class="carousel-btn-full carousel-prev-full"><i class="fas fa-chevron-left"></i></button>
-            <button class="carousel-btn-full carousel-next-full"><i class="fas fa-chevron-right"></i></button>
-            <div class="carousel-dots">
-                <button class="dot-full active" data-index="0"></button>
-                <button class="dot-full" data-index="1"></button>
-                <button class="dot-full" data-index="2"></button>
-            </div>
-        </div>
+            <div class="frem-portada__controles" hidden></div>
+        </section>
 
         <!-- Oferta Educativa -->
-        <section class="oferta-destacada color-background-low reveal-sheet">
-            <div class="section-container">
-                <h2 class="section-title">Oferta Educativa</h2>
-                <div class="oferta-grid">
-                    <div class="oferta-card stagger-drop">
-                        <div class="oferta-icon"><i class="fas fa-graduation-cap"></i></div>
-                        <h3>Programas Académicos</h3>
-                        <p>Bachillerato, Titulación por experiencia laboral y carreras ejecutivas.</p>
-                    </div>
-                    <div class="oferta-card stagger-drop">
-                        <div class="oferta-icon"><i class="fas fa-shield-alt"></i></div>
-                        <h3>Seguridad Pública</h3>
-                        <p>Especialización para profesionales de la seguridad.</p>
-                    </div>
-                    <div class="oferta-card stagger-drop">
-                        <div class="oferta-icon"><i class="fas fa-language"></i></div>
-                        <h3>Certificación de Idiomas</h3>
-                        <p>Inglés con validez internacional.</p>
-                    </div>
+        <section class="frem-oferta" id="oferta-educativa" aria-labelledby="frem-oferta-titulo">
+            <div class="frem-oferta__contenido">
+                <h2 class="section-title" id="frem-oferta-titulo">Oferta educativa</h2>
+                <div class="frem-oferta__franjas">
+
+                    <a class="frem-oferta__franja es-abierta" href="./pages/programas_academicos.html"
+                        style="--frem-encuadre: 91% 50%">
+                        <picture>
+                            <source media="(max-width: 900px)" srcset="/assets/img/ejemplo/programas-academicos-celular.jpg">
+                            <img class="frem-oferta__foto" src="/assets/img/ejemplo/programas-academicos.jpg"
+                                alt="Personas adultas concentradas mientras responden una evaluación">
+                        </picture>
+                        <span class="frem-oferta__texto">
+                            <strong class="frem-oferta__nombre">Programas académicos</strong>
+                            <span class="frem-oferta__descripcion"><span><span>Alternativas para concluir tus estudios,
+                                        desde educación media superior hasta superior.</span></span></span>
+                        </span>
+                        <span class="frem-oferta__flecha"><svg aria-hidden="true" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg></span>
+                        <span class="frem-oferta__linea"></span>
+                    </a>
+
+                    <a class="frem-oferta__franja" href="./pages/carreras_policiales.html"
+                        style="--frem-encuadre: 73% 50%">
+                        <picture>
+                            <source media="(max-width: 900px)" srcset="/assets/img/ejemplo/seguridad-celular.jpg">
+                            <img class="frem-oferta__foto" src="/assets/img/ejemplo/seguridad.jpg"
+                                alt="Elementos de la policía estatal saludan formados durante una ceremonia">
+                        </picture>
+                        <span class="frem-oferta__texto">
+                            <strong class="frem-oferta__nombre">Seguridad pública</strong>
+                            <span class="frem-oferta__descripcion"><span><span>Formación especializada para quienes
+                                        cuidan de la comunidad.</span></span></span>
+                        </span>
+                        <span class="frem-oferta__flecha"><svg aria-hidden="true" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg></span>
+                        <span class="frem-oferta__linea"></span>
+                    </a>
+
+                    <a class="frem-oferta__franja" href="./pages/ingles.html" style="--frem-encuadre: 44% 40%">
+                        <picture>
+                            <source media="(max-width: 900px)" srcset="/assets/img/ejemplo/idiomas-celular.jpg">
+                            <img class="frem-oferta__foto" src="/assets/img/ejemplo/idiomas.jpg"
+                                alt="Graduada con toga y birrete firma su certificado">
+                        </picture>
+                        <span class="frem-oferta__texto">
+                            <strong class="frem-oferta__nombre">Certificación de idiomas</strong>
+                            <span class="frem-oferta__descripcion"><span><span>Una segunda lengua que abre oportunidades
+                                        académicas y laborales.</span></span></span>
+                        </span>
+                        <span class="frem-oferta__flecha"><svg aria-hidden="true" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg></span>
+                        <span class="frem-oferta__linea"></span>
+                    </a>
+
                 </div>
             </div>
         </section>
@@ -182,7 +237,8 @@
                                         profesionalización.</li>
                                 </ul>
                                 <div class="panel-actions">
-                                    <a id="openBecaModalBtn" class="btn-ventaja-cta" type="button" onclick="document.getElementById('becaModal').classList.add('active')">
+                                    <a id="openBecaModalBtn" class="btn-ventaja-cta" type="button"
+                                        onclick="document.getElementById('becaModal').classList.add('active')">
                                         <i class="fa-solid fa-award"></i> Solicitar mi beca
                                     </a>
                                 </div>
@@ -248,7 +304,8 @@
                                         crecimiento y profesionalización.</li>
                                 </ul>
                                 <div class="panel-actions">
-                                    <button class="btn-ventaja-cta" onclick="window.location.href='./pages/programas_academicos.html'">
+                                    <button class="btn-ventaja-cta"
+                                        onclick="window.location.href='./pages/programas_academicos.html'">
                                         <i class="fas fa-hands-helping"></i> Quiero integrarme
                                     </button>
                                 </div>
@@ -322,42 +379,43 @@
             </div>
         </section>
 
-    <div id="footer-container"></div>
+        <div id="footer-container"></div>
 
-    <!-- MODAL DE BECA -->
-    <div id="becaModal" class="modal-overlay">
-        <div class="modal-container">
-            <span class="modal-close" id="closeModalBtn">&times;</span>
-            <h3>Solicitar Beca</h3>
-            <form class="form-beca" id="becaForm">
-                <input type="text" name="nombre" placeholder="Nombre completo *" required>
-                <input type="email" name="email" placeholder="Correo electrónico *" required>
-                <input type="tel" name="telefono" placeholder="Teléfono / WhatsApp *" required>
-                <select name="programa" required>
-                    <option value="">Selecciona programa de interés</option>
-                    <option>Programas Formativos (Bachillerato/Ejecutivas)</option>
-                    <option>Ruta SEP-286</option>
-                    <option>Seguridad Pública</option>
-                    <option>Certificación de Idiomas</option>
-                </select>
-                <button type="submit">Enviar solicitud <i class="fas fa-paper-plane"></i></button>
-            </form>
-            <p style="font-size: 0.75rem; margin-top: 1rem; text-align: center; color: gray;">Tus datos serán tratados
-                confidencialmente.</p>
+        <!-- MODAL DE BECA -->
+        <div id="becaModal" class="modal-overlay">
+            <div class="modal-container">
+                <span class="modal-close" id="closeModalBtn">&times;</span>
+                <h3>Solicitar Beca</h3>
+                <form class="form-beca" id="becaForm">
+                    <input type="text" name="nombre" placeholder="Nombre completo *" required>
+                    <input type="email" name="email" placeholder="Correo electrónico *" required>
+                    <input type="tel" name="telefono" placeholder="Teléfono / WhatsApp *" required>
+                    <select name="programa" required>
+                        <option value="">Selecciona programa de interés</option>
+                        <option>Programas Formativos (Bachillerato/Ejecutivas)</option>
+                        <option>Ruta SEP-286</option>
+                        <option>Seguridad Pública</option>
+                        <option>Certificación de Idiomas</option>
+                    </select>
+                    <button type="submit">Enviar solicitud <i class="fas fa-paper-plane"></i></button>
+                </form>
+                <p style="font-size: 0.75rem; margin-top: 1rem; text-align: center; color: gray;">Tus datos serán
+                    tratados
+                    confidencialmente.</p>
+            </div>
         </div>
-    </div>
 
-    <!-- TOAST NOTIFICACIÓN -->
-    <div id="notificationToast" class="toast-modal">
-        <i id="toastIcon" class="fas fa-check-circle"></i>
-        <span id="toastMessage">Mensaje</span>
-    </div>
+        <!-- TOAST NOTIFICACIÓN -->
+        <div id="notificationToast" class="toast-modal">
+            <i id="toastIcon" class="fas fa-check-circle"></i>
+            <span id="toastMessage">Mensaje</span>
+        </div>
 
-    <!-- Contenedor para el chatbot flotante -->
-    <div id="chatbot-root"></div>
+        <!-- Contenedor para el chatbot flotante -->
+        <div id="chatbot-root"></div>
 
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/home.js"></script>
+        <script src="assets/js/main.js"></script>
+        <script src="assets/js/home.js"></script>
 </body>
 
 </html>
