@@ -1,13 +1,5 @@
 let graficaFormularios = null;
 
-const CONTACTOS_POR_PAGINA = 15;
-let paginaContactos = 1;
-
-function cambiarPaginaContactos(delta) {
-    paginaContactos += delta;
-    renderContactos();
-}
-
 // Datos estáticos iniciales (reemplazables por tu endpoint en servidor)
 const datosFormulariosDemo = {
     labels: ["Sem 1", "Sem 2", "Sem 3", "Sem 4", "Sem 5", "Sem 6"],
@@ -72,7 +64,6 @@ function renderGraficaFormularios({ labels, valores }) {
     });
 }
 
-// Dinámica: al subir al servidor, llama a esta función en lugar de usar solo el demo
 async function cargarGraficaFormularios() {
     try {
         const res = await fetch("/api/contacto/estadisticas-semanales", {
@@ -80,7 +71,7 @@ async function cargarGraficaFormularios() {
             credentials: "include"
         });
         const data = await res.json();
-        console.log(data);
+
         if (res.ok && data.ok && Array.isArray(data.labels) && Array.isArray(data.valores)) {
             renderGraficaFormularios({ labels: data.labels, valores: data.valores });
             return;
@@ -161,9 +152,9 @@ function renderNoticias(lista = noticias) {
     lista.forEach(n => {
         const tr = document.createElement("tr");
         tr.innerHTML = `
-            <td style="font-weight: 500;">${n.titulo}</td>
-            <td><span class="tag-categoria">${n.categoria}</span></td>
-            <td style="color: #64748b;">${n.fecha}</td>
+            <td style="font-weight: 500;">${escaparHTML(n.titulo)}</td>
+            <td><span class="tag-categoria">${escaparHTML(n.categoria)}</span></td>
+            <td style="color: #64748b;">${escaparHTML(n.fecha)}</td>
             <td class="text-right">
                 <button class="btn-delete" onclick="eliminarNoticia(${n.id})" title="Eliminar">
                     <i class="fas fa-trash"></i>
@@ -212,7 +203,7 @@ function sincronizarSelectCategorias() {
     const select = document.getElementById("noticiaCategoria");
     if (!select) return;
     select.innerHTML = categorias
-        .map(c => `<option value="${c.nombre}">${c.nombre}</option>`)
+        .map(c => `<option value="${escaparHTML(c.nombre)}">${escaparHTML(c.nombre)}</option>`)
         .join("");
 }
 
@@ -222,8 +213,8 @@ function renderCategorias() {
 
     tbody.innerHTML = categorias.map(c => `
         <tr>
-            <td style="font-weight: 500;">${c.nombre}</td>
-            <td style="color: #64748b;">${c.slug}</td>
+            <td style="font-weight: 500;">${escaparHTML(c.nombre)}</td>
+            <td style="color: #64748b;">${escaparHTML(c.slug)}</td>
             <td class="text-right">
                 <button class="btn-delete" onclick="eliminarCategoria(${c.id})" title="Eliminar">
                     <i class="fas fa-trash"></i>
@@ -257,104 +248,8 @@ document.getElementById("formCategoria")?.addEventListener("submit", (e) => {
 
 // --- CONTACTOS (API REAL) ---
 let contactos = [];
-
-async function cargarContactos() {
-    const tbody = document.getElementById("tablaContactos");
-    if (tbody) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 1.5rem; color:#64748b;">Cargando mensajes...</td></tr>`;
-    }
-
-    try {
-        const res = await fetch("/api/contacto/listar", {
-            method: "GET",
-            credentials: "include"
-        });
-        const data = await res.json();
-
-        if (res.ok && data.ok && Array.isArray(data.datos)) {
-            contactos = data.datos;
-            renderContactos();
-            actualizarStatHoy();
-        } else {
-            mostrarToast(data.mensaje || "No se pudieron cargar los contactos.");
-        }
-    } catch (error) {
-        console.error("Error al cargar contactos:", error);
-        if (tbody) {
-            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 1.5rem; color:crimson;">Error al conectar con el servidor.</td></tr>`;
-        }
-    }
-}
-
-function pedirConfirmacionEliminarContacto() {
-    document.getElementById("modalAccionesNormales")?.classList.add("hidden");
-    document.getElementById("modalConfirmarEliminar")?.classList.remove("hidden");
-
-    const btnConfirmar = document.getElementById("btnConfirmarEliminarDefinitivo");
-    if (btnConfirmar) {
-        btnConfirmar.onclick = async () => {
-            if (!contactoSeleccionadoId) return;
-            await eliminarContacto(contactoSeleccionadoId);
-            cerrarModalContacto();
-        };
-    }
-}
-
-function cancelarConfirmacionEliminarContacto() {
-    document.getElementById("modalConfirmarEliminar")?.classList.add("hidden");
-    document.getElementById("modalAccionesNormales")?.classList.remove("hidden");
-}
-
-function abrirModalContacto(id) {
-    document.getElementById("modalAccionesNormales")?.classList.remove("hidden");
-    document.getElementById("modalConfirmarEliminar")?.classList.add("hidden");
-    const contacto = contactos.find(c => Number(c.id) === Number(id));
-    if (!contacto) return;
-
-    contactoSeleccionadoId = contacto.id;
-    const esNuevo = contacto.estado === "nuevo";
-
-    document.getElementById("modalContactoNombre").textContent = contacto.nombre;
-    document.getElementById("modalContactoFecha").textContent =
-        `Recibido: ${(contacto.fecha_registro || "").slice(0, 16).replace("T", " ")}`;
-    document.getElementById("modalContactoCorreo").textContent = contacto.correo;
-    document.getElementById("modalContactoTelefono").textContent = contacto.telefono;
-    document.getElementById("modalContactoMotivo").textContent = contacto.motivo;
-
-    const badgeEstado = document.getElementById("modalContactoEstado");
-    if (badgeEstado) badgeEstado.textContent = esNuevo ? "Nuevo" : "Atendido";
-
-    document.getElementById("modalContactoComentario").textContent =
-        contacto.comentario && contacto.comentario.trim() !== ""
-            ? contacto.comentario
-            : "Sin comentario adicional.";
-
-    const btnEstado = document.getElementById("btnModalEstado");
-    if (btnEstado) {
-        btnEstado.innerHTML = `<i class="fas ${esNuevo ? "fa-check" : "fa-undo"}"></i> ${esNuevo ? "Marcar atendido" : "Reabrir como nuevo"}`;
-        btnEstado.onclick = async () => {
-            await alternarEstadoContacto(contacto.id, contacto.estado);
-            const actualizado = contactos.find(c => Number(c.id) === Number(contacto.id));
-            if (actualizado) abrirModalContacto(actualizado.id);
-        };
-    }
-
-    const btnEliminar = document.getElementById("btnModalEliminar");
-    if (btnEliminar) {
-        btnEliminar.onclick = async () => {
-            const seguro = window.confirm(
-                `¿Estás seguro de eliminar el mensaje de "${contacto.nombre}"? Esta acción no se puede deshacer.`
-            );
-            if (!seguro) return;
-
-            await eliminarContacto(contacto.id);
-            cerrarModalContacto();
-        };
-    }
-
-    document.getElementById("modalContacto")?.classList.remove("hidden");
-}
-
+const CONTACTOS_POR_PAGINA = 15;
+let paginaContactos = 1;
 let contactoSeleccionadoId = null;
 
 function escaparHTML(texto = "") {
@@ -366,10 +261,44 @@ function escaparHTML(texto = "") {
         .replace(/'/g, "&#39;");
 }
 
-function recortarTexto(texto = "", max = 70) {
+function recortarTexto(texto = "", max = 45) {
     const limpio = String(texto).trim();
     if (limpio.length <= max) return limpio;
     return limpio.slice(0, max).trimEnd() + "…";
+}
+
+function cambiarPaginaContactos(delta) {
+    paginaContactos += delta;
+    renderContactos();
+}
+
+async function cargarContactos() {
+    const tbody = document.getElementById("tablaContactos");
+    if (tbody) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: 1.5rem; color:#64748b;">Cargando mensajes...</td></tr>`;
+    }
+
+    try {
+        const res = await fetch("/api/contacto/listar", {
+            method: "GET",
+            credentials: "include"
+        });
+        const data = await res.json();
+
+        if (res.ok && data.ok && Array.isArray(data.datos)) {
+            contactos = data.datos;
+            paginaContactos = 1;
+            renderContactos();
+            actualizarStatHoy();
+        } else {
+            mostrarToast(data.mensaje || "No se pudieron cargar los contactos.");
+        }
+    } catch (error) {
+        console.error("Error al cargar contactos:", error);
+        if (tbody) {
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: 1.5rem; color:crimson;">Error al conectar con el servidor.</td></tr>`;
+        }
+    }
 }
 
 function renderContactos() {
@@ -407,45 +336,45 @@ function renderContactos() {
     if (btnNext) btnNext.disabled = paginaContactos >= totalPaginas;
 
     if (lista.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 2rem; color:#94a3b8;">No hay mensajes en este filtro.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: 2rem; color:#94a3b8;">No hay mensajes en este filtro.</td></tr>`;
         return;
     }
 
     tbody.innerHTML = paginaItems.map(c => {
-    const fechaCorta = escaparHTML((c.fecha_registro || "").slice(0, 16).replace("T", " "));
-    const esNuevo = c.estado === "nuevo";
-    const previewComentario = c.comentario
-        ? `<small class="comentario-preview">${escaparHTML(recortarTexto(c.comentario, 45))}</small>`
-        : "";
+        const fechaCorta = escaparHTML((c.fecha_registro || "").slice(0, 16).replace("T", " "));
+        const esNuevo = c.estado === "nuevo";
+        const previewComentario = c.comentario
+            ? `<small class="comentario-preview">${escaparHTML(recortarTexto(c.comentario, 45))}</small>`
+            : "";
 
-    return `
-        <tr>
-            <td style="font-weight: 500;">${escaparHTML(c.nombre)}</td>
-            <td style="color: #64748b; font-size: 0.9rem;">
-                ${escaparHTML(c.telefono)}<br>${escaparHTML(c.correo)}
-            </td>
-            <td>
-                <div>${escaparHTML(c.motivo)}</div>
-                ${previewComentario}
-            </td>
-            <td>
-                <div class="fecha-estado-stack">
-                    <small>${fechaCorta}</small>
-                    <span class="tag-categoria">${esNuevo ? "Nuevo" : "Atendido"}</span>
-                </div>
-            </td>
-            <td class="text-right" style="white-space: nowrap;">
-                <button class="btn-secondary" onclick="abrirModalContacto(${c.id})" title="Ver mensaje completo">
-                    <i class="fas fa-eye"></i>
-                </button>
-                <button class="btn-secondary" onclick="alternarEstadoContacto(${c.id}, '${c.estado}')"
-                    title="${esNuevo ? "Marcar como atendido" : "Reabrir como nuevo"}">
-                    <i class="fas ${esNuevo ? "fa-check" : "fa-undo"}"></i>
-                </button>
-            </td>
-        </tr>
-    `;
-}).join("");
+        return `
+            <tr>
+                <td style="font-weight: 500;">${escaparHTML(c.nombre)}</td>
+                <td style="color: #64748b; font-size: 0.9rem;">
+                    ${escaparHTML(c.telefono)}<br>${escaparHTML(c.correo)}
+                </td>
+                <td>
+                    <div>${escaparHTML(c.motivo)}</div>
+                    ${previewComentario}
+                </td>
+                <td>
+                    <div class="fecha-estado-stack">
+                        <small>${fechaCorta}</small>
+                        <span class="tag-categoria">${esNuevo ? "Nuevo" : "Atendido"}</span>
+                    </div>
+                </td>
+                <td class="text-right" style="white-space: nowrap;">
+                    <button class="btn-secondary" onclick="abrirModalContacto(${c.id})" title="Ver mensaje completo">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn-secondary" onclick="alternarEstadoContacto(${c.id}, '${c.estado}')"
+                        title="${esNuevo ? "Marcar como atendido" : "Reabrir como nuevo"}">
+                        <i class="fas ${esNuevo ? "fa-check" : "fa-undo"}"></i>
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join("");
 }
 
 function abrirModalContacto(id) {
@@ -456,13 +385,14 @@ function abrirModalContacto(id) {
     const esNuevo = contacto.estado === "nuevo";
 
     document.getElementById("modalContactoNombre").textContent = contacto.nombre;
-    document.getElementById("modalContactoFecha").textContent = `Recibido: ${(contacto.fecha_registro || "").slice(0, 16).replace("T", " ")}`;
+    document.getElementById("modalContactoFecha").textContent =
+        `Recibido: ${(contacto.fecha_registro || "").slice(0, 16).replace("T", " ")}`;
     document.getElementById("modalContactoCorreo").textContent = contacto.correo;
     document.getElementById("modalContactoTelefono").textContent = contacto.telefono;
     document.getElementById("modalContactoMotivo").textContent = contacto.motivo;
 
     const badgeEstado = document.getElementById("modalContactoEstado");
-    badgeEstado.textContent = esNuevo ? "Nuevo" : "Atendido";
+    if (badgeEstado) badgeEstado.textContent = esNuevo ? "Nuevo" : "Atendido";
 
     document.getElementById("modalContactoComentario").textContent =
         contacto.comentario && contacto.comentario.trim() !== ""
@@ -470,32 +400,42 @@ function abrirModalContacto(id) {
             : "Sin comentario adicional.";
 
     const btnEstado = document.getElementById("btnModalEstado");
-    btnEstado.innerHTML = `<i class="fas ${esNuevo ? "fa-check" : "fa-undo"}"></i> ${esNuevo ? "Marcar atendido" : "Reabrir como nuevo"}`;
-    btnEstado.onclick = async () => {
-        await alternarEstadoContacto(contacto.id, contacto.estado);
-        const actualizado = contactos.find(c => Number(c.id) === Number(contacto.id));
-        if (actualizado) abrirModalContacto(actualizado.id);
-    };
-
-    const btnEliminar = document.getElementById("btnModalEliminar");
-    if (btnEliminar) {
-        btnEliminar.onclick = async () => {
-            const seguro = window.confirm(
-                `¿Estás seguro de eliminar el mensaje de "${contacto.nombre}"? Esta acción no se puede deshacer.`
-            );
-            if (!seguro) return;
-
-            await eliminarContacto(contacto.id);
-            cerrarModalContacto();
+    if (btnEstado) {
+        btnEstado.innerHTML = `<i class="fas ${esNuevo ? "fa-check" : "fa-undo"}"></i> ${esNuevo ? "Marcar atendido" : "Reabrir como nuevo"}`;
+        btnEstado.onclick = async () => {
+            await alternarEstadoContacto(contacto.id, contacto.estado);
+            const actualizado = contactos.find(c => Number(c.id) === Number(contacto.id));
+            if (actualizado) abrirModalContacto(actualizado.id);
         };
     }
 
-    document.getElementById("modalContacto").classList.remove("hidden");
+    cancelarConfirmacionEliminarContacto();
+    document.getElementById("modalContacto")?.classList.remove("hidden");
+}
+
+function pedirConfirmacionEliminarContacto() {
+    document.getElementById("modalAccionesNormales")?.classList.add("hidden");
+    document.getElementById("modalConfirmarEliminar")?.classList.remove("hidden");
+
+    const btnConfirmar = document.getElementById("btnConfirmarEliminarDefinitivo");
+    if (btnConfirmar) {
+        btnConfirmar.onclick = async () => {
+            if (!contactoSeleccionadoId) return;
+            await eliminarContacto(contactoSeleccionadoId);
+            cerrarModalContacto();
+        };
+    }
+}
+
+function cancelarConfirmacionEliminarContacto() {
+    document.getElementById("modalConfirmarEliminar")?.classList.add("hidden");
+    document.getElementById("modalAccionesNormales")?.classList.remove("hidden");
 }
 
 function cerrarModalContacto(event) {
     if (event && event.target.id !== "modalContacto") return;
     contactoSeleccionadoId = null;
+    cancelarConfirmacionEliminarContacto();
     document.getElementById("modalContacto")?.classList.add("hidden");
 }
 
@@ -580,7 +520,7 @@ async function cerrarSesion() {
         mostrarToast("Sesión cerrada");
 
         setTimeout(() => {
-            window.location.replace("/pages/login.html"); // o "/index.html"
+            window.location.replace("/index.html");
         }, 800);
     }
 }
@@ -594,4 +534,4 @@ renderCategorias();
 renderGraficaFormularios(datosFormulariosDemo);
 cargarContactos();
 // Cuando tengas el endpoint listo en servidor, descomenta:
-cargarGraficaFormularios();
+// cargarGraficaFormularios();

@@ -2,13 +2,12 @@
 session_start();
 
 if (!isset($_SESSION['usuario_id'])) {
-    header("Location: /index.html"); // o /pages/login.html
+    header("Location: /index.html");
     exit();
 }
 ?>
-
 <!DOCTYPE html>
-<html lang='es'>
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -17,6 +16,9 @@ if (!isset($_SESSION['usuario_id'])) {
     <title>Panel Administrativo - Red Educativa México</title>
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="/assets/css/admin/panel.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
@@ -66,7 +68,7 @@ if (!isset($_SESSION['usuario_id'])) {
                 <button onclick="cambiarVista('contactos', this)" class="nav-item">
                     <i class="fas fa-inbox"></i>
                     <span>Contactos</span>
-                    <span id="badgeContactos" class="nav-badge">2</span>
+                    <span id="badgeContactos" class="nav-badge">0</span>
                 </button>
             </nav>
 
@@ -77,7 +79,9 @@ if (!isset($_SESSION['usuario_id'])) {
                         <p id="nombreAdmin" class="admin-name">
                             <?= htmlspecialchars($_SESSION['usuario_nombre'] ?? 'Administrador', ENT_QUOTES, 'UTF-8') ?>
                         </p>
-                        <p class="admin-email">admin@rededucativamexico.org</p>
+                        <p class="admin-email">
+                            <?= htmlspecialchars($_SESSION['usuario_email'] ?? 'administrador@gmail.com', ENT_QUOTES, 'UTF-8') ?>
+                        </p>
                     </div>
                 </div>
                 <button onclick="cerrarSesion()" class="btn-logout">
@@ -119,14 +123,14 @@ if (!isset($_SESSION['usuario_id'])) {
                             <div class="stat-icon gold"><i class="fa-solid fa-layer-group"></i></div>
                             <div>
                                 <p class="stat-label">Categorias</p>
-                                <p class="stat-value online">4</p>
+                                <p class="stat-value online">3</p>
                             </div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-icon blue"><i class="fa-solid fa-file-contract"></i></div>
                             <div>
                                 <p class="stat-label">Formularios recibidos hoy</p>
-                                <p class="stat-value small">12</p>
+                                <p class="stat-value small">0</p>
                             </div>
                         </div>
                     </div>
@@ -157,14 +161,13 @@ if (!isset($_SESSION['usuario_id'])) {
                     </div>
                 </section>
 
-                <!-- VISTA 2: NOTICIAS (incluye formulario adjunto) -->
+                <!-- VISTA 2: NOTICIAS -->
                 <section id="vista-noticias" class="vista hidden">
                     <div id="cajaFormNoticia" class="panel-card form-card hidden" style="margin-bottom: 1.5rem;">
                         <div class="panel-card-header">
                             <div>
                                 <h3>Publicar nueva noticia</h3>
-                                <p class="form-subtitle">Completa los campos para agregar una publicación al sitio web.
-                                </p>
+                                <p class="form-subtitle">Completa los campos para agregar una publicación al sitio web.</p>
                             </div>
                             <button type="button" class="btn-secondary" onclick="toggleFormNoticia(false)">
                                 <i class="fas fa-times"></i> Cerrar
@@ -290,7 +293,7 @@ if (!isset($_SESSION['usuario_id'])) {
                                 <p class="form-subtitle">Solicitudes enviadas desde el formulario público.</p>
                             </div>
                             <select id="filtroEstadoContacto" class="form-control" style="max-width: 190px;"
-                                onchange="renderContactos()">
+                                onchange="paginaContactos = 1; renderContactos();">
                                 <option value="todos">Todos</option>
                                 <option value="nuevo">Nuevos</option>
                                 <option value="atendido">Atendidos</option>
@@ -312,26 +315,28 @@ if (!isset($_SESSION['usuario_id'])) {
                             </table>
                         </div>
 
-                        <div class="pagination-bar" style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+                        <div class="pagination-bar">
                             <small id="infoPaginacionContactos" style="color:#64748b;">Mostrando 0 de 0</small>
                             <div style="display:flex; gap:0.5rem; align-items:center;">
-                                <button type="button" id="btnPrevContactos" class="btn-secondary" onclick="cambiarPaginaContactos(-1)">
+                                <button type="button" id="btnPrevContactos" class="btn-secondary"
+                                    onclick="cambiarPaginaContactos(-1)">
                                     <i class="fas fa-chevron-left"></i> Anterior
                                 </button>
-                                <span id="paginaActualContactos" style="font-weight:600; min-width:70px; text-align:center;">1 / 1</span>
-                                <button type="button" id="btnNextContactos" class="btn-secondary" onclick="cambiarPaginaContactos(1)">
+                                <span id="paginaActualContactos"
+                                    style="font-weight:600; min-width:70px; text-align:center;">1 / 1</span>
+                                <button type="button" id="btnNextContactos" class="btn-secondary"
+                                    onclick="cambiarPaginaContactos(1)">
                                     Siguiente <i class="fas fa-chevron-right"></i>
                                 </button>
                             </div>
                         </div>
                     </div>
                 </section>
-
             </main>
         </div>
     </div>
 
-   <script src="/assets/js/admin/panel.js"></script>
+    <script src="/assets/js/admin/panel.js"></script>
 
     <!-- Notificación Toast -->
     <div id="toast" class="toast hidden">
@@ -367,21 +372,19 @@ if (!isset($_SESSION['usuario_id'])) {
             </div>
 
             <div class="modal-footer">
-                <!-- Vista normal -->
-                <div id="modalAccionesNormales" style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+                <div id="modalAccionesNormales" class="modal-actions-row">
                     <button type="button" id="btnModalEstado" class="btn-secondary"></button>
-                    <button type="button" id="btnModalEliminar" class="btn-delete" onclick="pedirConfirmacionEliminarContacto()">
+                    <button type="button" id="btnModalEliminar" class="btn-delete"
+                        onclick="pedirConfirmacionEliminarContacto()">
                         <i class="fas fa-trash"></i> Eliminar
                     </button>
                 </div>
 
-                <!-- Confirmación integrada (sin alert/confirm del navegador) -->
-                <div id="modalConfirmarEliminar" class="hidden" style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap; width:100%; justify-content:space-between;">
-                    <span style="font-size:0.9rem; color:#5A0C28; font-weight:600;">
-                        ¿Eliminar este mensaje? No se puede deshacer.
-                    </span>
-                    <div style="display:flex; gap:0.5rem;">
-                        <button type="button" class="btn-secondary" onclick="cancelarConfirmacionEliminarContacto()">
+                <div id="modalConfirmarEliminar" class="modal-confirm-row hidden">
+                    <span class="modal-confirm-text">¿Eliminar este mensaje? No se puede deshacer.</span>
+                    <div class="modal-confirm-buttons">
+                        <button type="button" class="btn-secondary"
+                            onclick="cancelarConfirmacionEliminarContacto()">
                             Cancelar
                         </button>
                         <button type="button" id="btnConfirmarEliminarDefinitivo" class="btn-delete">
