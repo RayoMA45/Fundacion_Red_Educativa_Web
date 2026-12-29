@@ -329,6 +329,42 @@ if (!isset($_SESSION['usuario_id'])) {
         <i class="fas fa-check-circle"></i>
         <span id="toastMsg">Acción completada</span>
     </div>
+
+    <!-- Modal Detalle de Contacto -->
+    <div id="modalContacto" class="modal-overlay hidden" onclick="cerrarModalContacto(event)">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalContactoNombre">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modalContactoNombre">Detalle del mensaje</h3>
+                    <p id="modalContactoFecha" class="form-subtitle"></p>
+                </div>
+                <button type="button" class="btn-secondary" onclick="cerrarModalContacto()" aria-label="Cerrar modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-meta">
+                    <p><strong>Correo:</strong> <span id="modalContactoCorreo"></span></p>
+                    <p><strong>Teléfono:</strong> <span id="modalContactoTelefono"></span></p>
+                    <p><strong>Motivo:</strong> <span id="modalContactoMotivo"></span></p>
+                    <p><strong>Estado:</strong> <span id="modalContactoEstado" class="tag-categoria"></span></p>
+                </div>
+
+                <div class="modal-comentario">
+                    <strong>Comentario completo</strong>
+                    <p id="modalContactoComentario"></p>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" id="btnModalEstado" class="btn-secondary"></button>
+                <button type="button" id="btnModalEliminar" class="btn-delete">
+                    <i class="fas fa-trash"></i> Eliminar
+                </button>
+            </div>
+        </div>
+    </div>
 </body>
 
 </html>

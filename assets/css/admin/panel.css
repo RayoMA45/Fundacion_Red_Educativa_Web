@@ -721,3 +721,69 @@ tbody tr:hover {
     width: 100%;
     padding-top: 0.75rem;
 }
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 1200;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal-card {
+    background: #fff;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 560px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+    overflow: hidden;
+}
+
+.modal-header,
+.modal-footer {
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-footer {
+    border-bottom: 0;
+    border-top: 1px solid #e2e8f0;
+    justify-content: flex-end;
+}
+
+.modal-body {
+    padding: 1.25rem;
+    display: grid;
+    gap: 1rem;
+}
+
+.modal-meta p {
+    margin: 0.25rem 0;
+    color: #334155;
+}
+
+.modal-comentario {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+}
+
+.modal-comentario p {
+    margin: 0.5rem 0 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #0f172a;
+    line-height: 1.5;
+}

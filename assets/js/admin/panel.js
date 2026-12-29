@@ -278,6 +278,23 @@ async function cargarContactos() {
     }
 }
 
+let contactoSeleccionadoId = null;
+
+function escaparHTML(texto = "") {
+    return String(texto)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function recortarTexto(texto = "", max = 70) {
+    const limpio = String(texto).trim();
+    if (limpio.length <= max) return limpio;
+    return limpio.slice(0, max).trimEnd() + "…";
+}
+
 function renderContactos() {
     const tbody = document.getElementById("tablaContactos");
     const filtro = document.getElementById("filtroEstadoContacto")?.value || "todos";
@@ -297,24 +314,30 @@ function renderContactos() {
     }
 
     tbody.innerHTML = lista.map(c => {
-        const fechaCorta = (c.fecha_registro || "").slice(0, 16).replace("T", " ");
+        const fechaCorta = escaparHTML((c.fecha_registro || "").slice(0, 16).replace("T", " "));
         const esNuevo = c.estado === "nuevo";
+        const previewComentario = c.comentario
+            ? `<small style="color:#64748b; display:block; margin-top:0.2rem;">${escaparHTML(recortarTexto(c.comentario, 70))}</small>`
+            : "";
 
         return `
             <tr>
-                <td style="font-weight: 500;">${c.nombre}</td>
+                <td style="font-weight: 500;">${escaparHTML(c.nombre)}</td>
                 <td style="color: #64748b; font-size: 0.9rem;">
-                    ${c.telefono}<br>${c.correo}
+                    ${escaparHTML(c.telefono)}<br>${escaparHTML(c.correo)}
                 </td>
                 <td>
-                    <div>${c.motivo}</div>
-                    ${c.comentario ? `<small style="color:#64748b;">${c.comentario}</small>` : ""}
+                    <div>${escaparHTML(c.motivo)}</div>
+                    ${previewComentario}
                 </td>
                 <td style="color: #64748b; white-space: nowrap;">${fechaCorta}</td>
                 <td>
                     <span class="tag-categoria">${esNuevo ? "Nuevo" : "Atendido"}</span>
                 </td>
                 <td class="text-right" style="white-space: nowrap;">
+                    <button class="btn-secondary" onclick="abrirModalContacto(${c.id})" title="Ver mensaje completo">
+                        <i class="fas fa-eye"></i>
+                    </button>
                     <button class="btn-secondary" onclick="alternarEstadoContacto(${c.id}, '${c.estado}')"
                         title="${esNuevo ? "Marcar como atendido" : "Reabrir como nuevo"}">
                         <i class="fas ${esNuevo ? "fa-check" : "fa-undo"}"></i>
@@ -327,6 +350,54 @@ function renderContactos() {
         `;
     }).join("");
 }
+
+function abrirModalContacto(id) {
+    const contacto = contactos.find(c => Number(c.id) === Number(id));
+    if (!contacto) return;
+
+    contactoSeleccionadoId = contacto.id;
+    const esNuevo = contacto.estado === "nuevo";
+
+    document.getElementById("modalContactoNombre").textContent = contacto.nombre;
+    document.getElementById("modalContactoFecha").textContent = `Recibido: ${(contacto.fecha_registro || "").slice(0, 16).replace("T", " ")}`;
+    document.getElementById("modalContactoCorreo").textContent = contacto.correo;
+    document.getElementById("modalContactoTelefono").textContent = contacto.telefono;
+    document.getElementById("modalContactoMotivo").textContent = contacto.motivo;
+
+    const badgeEstado = document.getElementById("modalContactoEstado");
+    badgeEstado.textContent = esNuevo ? "Nuevo" : "Atendido";
+
+    document.getElementById("modalContactoComentario").textContent =
+        contacto.comentario && contacto.comentario.trim() !== ""
+            ? contacto.comentario
+            : "Sin comentario adicional.";
+
+    const btnEstado = document.getElementById("btnModalEstado");
+    btnEstado.innerHTML = `<i class="fas ${esNuevo ? "fa-check" : "fa-undo"}"></i> ${esNuevo ? "Marcar atendido" : "Reabrir como nuevo"}`;
+    btnEstado.onclick = async () => {
+        await alternarEstadoContacto(contacto.id, contacto.estado);
+        const actualizado = contactos.find(c => Number(c.id) === Number(contacto.id));
+        if (actualizado) abrirModalContacto(actualizado.id);
+    };
+
+    const btnEliminar = document.getElementById("btnModalEliminar");
+    btnEliminar.onclick = async () => {
+        await eliminarContacto(contacto.id);
+        cerrarModalContacto();
+    };
+
+    document.getElementById("modalContacto").classList.remove("hidden");
+}
+
+function cerrarModalContacto(event) {
+    if (event && event.target.id !== "modalContacto") return;
+    contactoSeleccionadoId = null;
+    document.getElementById("modalContacto")?.classList.add("hidden");
+}
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") cerrarModalContacto();
+});
 
 async function alternarEstadoContacto(id, estadoActual) {
     const nuevoEstado = estadoActual === "nuevo" ? "atendido" : "nuevo";
@@ -419,4 +490,4 @@ renderCategorias();
 renderGraficaFormularios(datosFormulariosDemo);
 cargarContactos();
 // Cuando tengas el endpoint listo en servidor, descomenta:
-// cargarGraficaFormularios();
+cargarGraficaFormularios();
