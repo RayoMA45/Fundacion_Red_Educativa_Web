@@ -457,10 +457,17 @@ function abrirModalContacto(id) {
     };
 
     const btnEliminar = document.getElementById("btnModalEliminar");
-    btnEliminar.onclick = async () => {
-        await eliminarContacto(contacto.id);
-        cerrarModalContacto();
-    };
+    if (btnEliminar) {
+        btnEliminar.onclick = async () => {
+            const seguro = window.confirm(
+                `¿Estás seguro de eliminar el mensaje de "${contacto.nombre}"? Esta acción no se puede deshacer.`
+            );
+            if (!seguro) return;
+
+            await eliminarContacto(contacto.id);
+            cerrarModalContacto();
+        };
+    }
 
     document.getElementById("modalContacto").classList.remove("hidden");
 }
