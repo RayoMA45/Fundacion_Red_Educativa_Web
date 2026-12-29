@@ -21,6 +21,7 @@ if (!isset($_SESSION['usuario_id'])) {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="/assets/css/admin/panel.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 
 <body>
@@ -60,24 +61,25 @@ if (!isset($_SESSION['usuario_id'])) {
                     <span id="badgeNoticias" class="nav-badge">3</span>
                 </button>
 
-                <button onclick="cambiarVista('nueva-noticia', this)" class="nav-item">
-                    <i class="fas fa-plus-circle"></i>
-                    <span>Publicar Noticia</span>
+                <button onclick="cambiarVista('categorias', this)" class="nav-item">
+                    <i class="fas fa-tags"></i>
+                    <span>Categorías</span>
                 </button>
 
-                <p class="nav-label spaced">Sitio Web</p>
-
-                <a href="../index.html" target="_blank" class="nav-item">
-                    <i class="fas fa-external-link-alt"></i>
-                    <span>Ver sitio público</span>
-                </a>
+                <button onclick="cambiarVista('contactos', this)" class="nav-item">
+                    <i class="fas fa-inbox"></i>
+                    <span>Contactos</span>
+                    <span id="badgeContactos" class="nav-badge">2</span>
+                </button>
             </nav>
 
             <div class="sidebar-footer">
                 <div class="admin-profile">
                     <div class="admin-avatar">A</div>
                     <div class="admin-info">
-                        <p id="nombreAdmin" class="admin-name">Administrador</p>
+                        <p id="nombreAdmin" class="admin-name">
+                            <?= htmlspecialchars($_SESSION['usuario_nombre'] ?? 'Administrador', ENT_QUOTES, 'UTF-8') ?>
+                        </p>
                         <p class="admin-email">admin@rededucativamexico.org</p>
                     </div>
                 </div>
@@ -98,12 +100,7 @@ if (!isset($_SESSION['usuario_id'])) {
                     <h2 id="tituloPagina">Resumen General</h2>
                 </div>
                 <div class="topbar-right">
-                    <span class="status-pill">
-                        <span class="status-dot"></span>
-                        Sesión activa
-                    </span>
-                    <button onclick="cambiarVista('nueva-noticia', document.querySelectorAll('.nav-item')[2])"
-                        class="btn-primary">
+                    <button onclick="abrirNuevaNoticiaDesdeTopbar()" class="btn-primary">
                         <i class="fas fa-plus"></i>
                         <span class="btn-text-desktop">Nueva Noticia</span>
                     </button>
@@ -122,17 +119,17 @@ if (!isset($_SESSION['usuario_id'])) {
                             </div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-icon gold"><i class="fas fa-eye"></i></div>
+                            <div class="stat-icon gold"><i class="fa-solid fa-layer-group"></i></div>
                             <div>
-                                <p class="stat-label">Estado del Portal</p>
-                                <p class="stat-value online">En línea</p>
+                                <p class="stat-label">Categorias</p>
+                                <p class="stat-value online">4</p>
                             </div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-icon blue"><i class="fas fa-calendar-check"></i></div>
+                            <div class="stat-icon blue"><i class="fa-solid fa-file-contract"></i></div>
                             <div>
-                                <p class="stat-label">Última actualización</p>
-                                <p class="stat-value small">Hoy</p>
+                                <p class="stat-label">Formularios recibidos hoy</p>
+                                <p class="stat-value small">12</p>
                             </div>
                         </div>
                     </div>
@@ -148,39 +145,34 @@ if (!isset($_SESSION['usuario_id'])) {
                             Administrar Noticias
                         </button>
                     </div>
-                </section>
 
-                <!-- VISTA 2: NOTICIAS -->
-                <section id="vista-noticias" class="vista hidden">
-                    <div class="panel-card">
+                    <div class="panel-card chart-card">
                         <div class="panel-card-header">
-                            <h3>Noticias actuales</h3>
-                            <input type="text" id="buscadorNoticias" onkeyup="filtrarNoticias()"
-                                placeholder="Buscar por título..." class="search-input">
+                            <div>
+                                <h3>Formularios recibidos por semana</h3>
+                                <p class="form-subtitle">Últimas 6 semanas (datos de prueba hasta conectar API)</p>
+                            </div>
+                            <span id="totalFormulariosSemana" class="tag-categoria">Total: 148</span>
                         </div>
-                        <div class="table-wrap">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Título</th>
-                                        <th>Categoría</th>
-                                        <th>Fecha</th>
-                                        <th class="text-right">Acciones</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="tablaNoticias">
-                                    <!-- Se llena con JS -->
-                                </tbody>
-                            </table>
+                        <div class="chart-container">
+                            <canvas id="graficaFormulariosSemana"></canvas>
                         </div>
                     </div>
                 </section>
 
-                <!-- VISTA 3: PUBLICAR NOTICIA -->
-                <section id="vista-nueva-noticia" class="vista hidden">
-                    <div class="panel-card form-card">
-                        <h3>Publicar nueva noticia</h3>
-                        <p class="form-subtitle">Completa los campos para agregar una publicación al sitio web.</p>
+                <!-- VISTA 2: NOTICIAS (incluye formulario adjunto) -->
+                <section id="vista-noticias" class="vista hidden">
+                    <div id="cajaFormNoticia" class="panel-card form-card hidden" style="margin-bottom: 1.5rem;">
+                        <div class="panel-card-header">
+                            <div>
+                                <h3>Publicar nueva noticia</h3>
+                                <p class="form-subtitle">Completa los campos para agregar una publicación al sitio web.
+                                </p>
+                            </div>
+                            <button type="button" class="btn-secondary" onclick="toggleFormNoticia(false)">
+                                <i class="fas fa-times"></i> Cerrar
+                            </button>
+                        </div>
 
                         <form id="formNoticia">
                             <div class="form-group">
@@ -211,8 +203,7 @@ if (!isset($_SESSION['usuario_id'])) {
                             </div>
 
                             <div class="form-actions">
-                                <button type="button" class="btn-secondary"
-                                    onclick="cambiarVista('noticias', document.querySelectorAll('.nav-item')[1])">
+                                <button type="button" class="btn-secondary" onclick="toggleFormNoticia(false)">
                                     Cancelar
                                 </button>
                                 <button type="submit" class="btn-primary">
@@ -221,131 +212,123 @@ if (!isset($_SESSION['usuario_id'])) {
                             </div>
                         </form>
                     </div>
+
+                    <div class="panel-card">
+                        <div class="panel-card-header">
+                            <h3>Noticias actuales</h3>
+                            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+                                <input type="text" id="buscadorNoticias" onkeyup="filtrarNoticias()"
+                                    placeholder="Buscar por título..." class="search-input">
+                                <button type="button" class="btn-primary" onclick="toggleFormNoticia(true)">
+                                    <i class="fas fa-plus"></i> Nueva noticia
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Título</th>
+                                        <th>Categoría</th>
+                                        <th>Fecha</th>
+                                        <th class="text-right">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaNoticias"></tbody>
+                            </table>
+                        </div>
+                    </div>
                 </section>
+
+                <!-- VISTA 3: CATEGORÍAS -->
+                <section id="vista-categorias" class="vista hidden">
+                    <div class="panel-card form-card" style="margin-bottom: 1.5rem;">
+                        <h3>Nueva categoría</h3>
+                        <p class="form-subtitle">Organiza las noticias y convocatorias del portal.</p>
+
+                        <form id="formCategoria" class="form-row">
+                            <div class="form-group">
+                                <label for="categoriaNombre">Nombre</label>
+                                <input type="text" id="categoriaNombre" class="form-control" required
+                                    placeholder="Ej. Becas">
+                            </div>
+                            <div class="form-group">
+                                <label for="categoriaSlug">Slug / Identificador</label>
+                                <input type="text" id="categoriaSlug" class="form-control" required
+                                    placeholder="Ej. becas">
+                            </div>
+                            <div class="form-actions" style="align-items: flex-end;">
+                                <button type="submit" class="btn-primary">
+                                    <i class="fas fa-plus"></i> Agregar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="panel-card">
+                        <div class="panel-card-header">
+                            <h3>Categorías registradas</h3>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Slug</th>
+                                        <th class="text-right">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaCategorias"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VISTA 4: CONTACTOS -->
+                <section id="vista-contactos" class="vista hidden">
+                    <div class="panel-card">
+                        <div class="panel-card-header">
+                            <div>
+                                <h3>Mensajes de contacto</h3>
+                                <p class="form-subtitle">Solicitudes enviadas desde el formulario público.</p>
+                            </div>
+                            <select id="filtroEstadoContacto" class="form-control" style="max-width: 190px;"
+                                onchange="renderContactos()">
+                                <option value="todos">Todos</option>
+                                <option value="nuevo">Nuevos</option>
+                                <option value="atendido">Atendidos</option>
+                            </select>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Contacto</th>
+                                        <th>Motivo / Programa</th>
+                                        <th>Fecha</th>
+                                        <th>Estado</th>
+                                        <th class="text-right">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaContactos"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
             </main>
         </div>
     </div>
+
+   <script src="/assets/js/admin/panel.js"></script>
 
     <!-- Notificación Toast -->
     <div id="toast" class="toast hidden">
         <i class="fas fa-check-circle"></i>
         <span id="toastMsg">Acción completada</span>
     </div>
-
-    <script>
-        // Datos de demostración (luego los conectamos con fetch("/api/noticias/listar"))
-        const btnLogout = document.getElementById("btnLogout"); // Ajusta el ID a tu botón
-
-        let noticias = [
-            { id: 1, titulo: "Apertura de inscripciones Bachillerato 2027", categoria: "Convocatoria", fecha: "2026-12-18" },
-            { id: 2, titulo: "Nuevos horarios para English For Life School", categoria: "Comunicado", fecha: "2026-12-15" },
-            { id: 3, titulo: "Ceremonia de entrega de certificados SEP", categoria: "Evento", fecha: "2026-12-10" }
-        ];
-
-        function toggleSidebar() {
-            document.getElementById("sidebar").classList.toggle("open");
-            document.getElementById("sidebarOverlay").classList.toggle("active");
-        }
-
-        function cambiarVista(vista, boton) {
-            document.querySelectorAll(".vista").forEach(el => el.classList.add("hidden"));
-            document.getElementById(`vista-${vista}`).classList.remove("hidden");
-
-            document.querySelectorAll(".nav-item").forEach(btn => btn.classList.remove("active"));
-            if (boton) boton.classList.add("active");
-
-            const titulos = {
-                "resumen": "Resumen General",
-                "noticias": "Gestión de Noticias",
-                "nueva-noticia": "Publicar Noticia"
-            };
-            document.getElementById("tituloPagina").textContent = titulos[vista] || "Panel Admin";
-
-            if (window.innerWidth <= 768) {
-                document.getElementById("sidebar").classList.remove("open");
-                document.getElementById("sidebarOverlay").classList.remove("active");
-            }
-        }
-
-        function renderNoticias(lista = noticias) {
-            const tbody = document.getElementById("tablaNoticias");
-            document.getElementById("statTotal").textContent = noticias.length;
-            document.getElementById("badgeNoticias").textContent = noticias.length;
-            tbody.innerHTML = "";
-
-            if (lista.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding: 2rem; color:#94a3b8;">No se encontraron noticias.</td></tr>`;
-                return;
-            }
-
-            lista.forEach(n => {
-                const tr = document.createElement("tr");
-                tr.innerHTML = `
-                    <td style="font-weight: 500;">${n.titulo}</td>
-                    <td><span class="tag-categoria">${n.categoria}</span></td>
-                    <td style="color: #64748b;">${n.fecha}</td>
-                    <td class="text-right">
-                        <button class="btn-delete" onclick="eliminarNoticia(${n.id})" title="Eliminar">
-                            <i class="fas fa-trash"></i>
-                        </button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function filtrarNoticias() {
-            const q = document.getElementById("buscadorNoticias").value.toLowerCase();
-            renderNoticias(noticias.filter(n => n.titulo.toLowerCase().includes(q)));
-        }
-
-        function eliminarNoticia(id) {
-            noticias = noticias.filter(n => n.id !== id);
-            renderNoticias();
-            mostrarToast("Noticia eliminada");
-        }
-
-        document.getElementById("formNoticia").addEventListener("submit", (e) => {
-            e.preventDefault();
-            noticias.unshift({
-                id: Date.now(),
-                titulo: document.getElementById("noticiaTitulo").value.trim(),
-                categoria: document.getElementById("noticiaCategoria").value,
-                fecha: document.getElementById("noticiaFecha").value
-            });
-            e.target.reset();
-            renderNoticias();
-            mostrarToast("Noticia publicada (demo)");
-            cambiarVista("noticias", document.querySelectorAll(".nav-item")[1]);
-        });
-
-        function mostrarToast(msg) {
-            const toast = document.getElementById("toast");
-            document.getElementById("toastMsg").textContent = msg;
-            toast.classList.remove("hidden");
-            setTimeout(() => toast.classList.add("hidden"), 2500);
-        }
-
-        async function cerrarSesion() {
-            try {
-                await fetch("/api/usuarios/logout", {
-                    method: "POST",
-                    credentials: "include"
-                });
-            } finally {
-                localStorage.removeItem("usuario");
-                mostrarToast("Sesión cerrada", "exito");
-
-                setTimeout(() => {
-                    window.location.replace("/pages/login.html"); // o "/index.html"
-                }, 800);
-            }
-        }
-
-
-        document.getElementById("noticiaFecha").valueAsDate = new Date();
-        renderNoticias();
-    </script>
 </body>
 
 </html>

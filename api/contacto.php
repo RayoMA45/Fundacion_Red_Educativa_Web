@@ -48,7 +48,7 @@ switch ($ruta) {
             exit;
         }
 
-        $res = $conn->query("SELECT id, nombre, correo, telefono, motivo, comentario, fecha_registro FROM contacto ORDER BY fecha_registro DESC");
+        $res = $conn->query("SELECT id, nombre, correo, telefono, motivo, comentario, fecha_registro, estado FROM contacto ORDER BY fecha_registro DESC");
         $mensajes = [];
         while ($row = $res->fetch_assoc()) {
             $mensajes[] = $row;
@@ -77,8 +77,37 @@ switch ($ruta) {
         echo json_encode(["ok" => $ok, "mensaje" => $ok ? "Mensaje eliminado." : "No se pudo eliminar."]);
         break;
 
-    default:
-        http_response_code(404);
-        echo json_encode(["ok" => false, "mensaje" => "Endpoint de contacto no encontrado: " . $ruta]);
+        case "contacto/estado":
+        if ($metodo !== "POST" && $metodo !== "PUT") {
+            http_response_code(405);
+            echo json_encode(["ok" => false, "mensaje" => "Usa POST o PUT para actualizar el estado."]);
+            exit;
+        }
+        if (!isset($_SESSION["usuario_id"])) {
+            http_response_code(401);
+            echo json_encode(["ok" => false, "mensaje" => "No autorizado."]);
+            exit;
+        }
+
+        $id = intval($datos["id"] ?? 0);
+        $estado = $datos["estado"] ?? "";
+
+        if ($id <= 0 || !in_array($estado, ["nuevo", "atendido"], true)) {
+            http_response_code(400);
+            echo json_encode(["ok" => false, "mensaje" => "ID o estado inválido."]);
+            exit;
+        }
+
+        $stmt = $conn->prepare("UPDATE contacto SET estado = ? WHERE id = ?");
+        $stmt->bind_param("si", $estado, $id);
+        $ok = $stmt->execute();
+        $stmt->close();
+
+        if ($ok) {
+            echo json_encode(["ok" => true, "mensaje" => "Estado actualizado."]);
+        } else {
+            http_response_code(500);
+            echo json_encode(["ok" => false, "mensaje" => "No se pudo actualizar el estado."]);
+        }
         break;
 }
