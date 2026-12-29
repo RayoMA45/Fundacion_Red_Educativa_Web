@@ -14,17 +14,6 @@ const datosFormulariosDemo = {
     valores: [18, 24, 19, 31, 27, 29]
 };
 
-const btnEliminar = document.getElementById("btnModalEliminar");
-btnEliminar.onclick = async () => {
-    const seguro = window.confirm(
-        `¿Estás seguro de eliminar el mensaje de "${contacto.nombre}"? Esta acción no se puede deshacer.`
-    );
-    if (!seguro) return;
-
-    await eliminarContacto(contacto.id);
-    cerrarModalContacto();
-};
-
 function renderGraficaFormularios({ labels, valores }) {
     const canvas = document.getElementById("graficaFormulariosSemana");
     if (!canvas || typeof Chart === "undefined") return;
@@ -295,6 +284,54 @@ async function cargarContactos() {
             tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 1.5rem; color:crimson;">Error al conectar con el servidor.</td></tr>`;
         }
     }
+}
+
+function abrirModalContacto(id) {
+    const contacto = contactos.find(c => Number(c.id) === Number(id));
+    if (!contacto) return;
+
+    contactoSeleccionadoId = contacto.id;
+    const esNuevo = contacto.estado === "nuevo";
+
+    document.getElementById("modalContactoNombre").textContent = contacto.nombre;
+    document.getElementById("modalContactoFecha").textContent =
+        `Recibido: ${(contacto.fecha_registro || "").slice(0, 16).replace("T", " ")}`;
+    document.getElementById("modalContactoCorreo").textContent = contacto.correo;
+    document.getElementById("modalContactoTelefono").textContent = contacto.telefono;
+    document.getElementById("modalContactoMotivo").textContent = contacto.motivo;
+
+    const badgeEstado = document.getElementById("modalContactoEstado");
+    if (badgeEstado) badgeEstado.textContent = esNuevo ? "Nuevo" : "Atendido";
+
+    document.getElementById("modalContactoComentario").textContent =
+        contacto.comentario && contacto.comentario.trim() !== ""
+            ? contacto.comentario
+            : "Sin comentario adicional.";
+
+    const btnEstado = document.getElementById("btnModalEstado");
+    if (btnEstado) {
+        btnEstado.innerHTML = `<i class="fas ${esNuevo ? "fa-check" : "fa-undo"}"></i> ${esNuevo ? "Marcar atendido" : "Reabrir como nuevo"}`;
+        btnEstado.onclick = async () => {
+            await alternarEstadoContacto(contacto.id, contacto.estado);
+            const actualizado = contactos.find(c => Number(c.id) === Number(contacto.id));
+            if (actualizado) abrirModalContacto(actualizado.id);
+        };
+    }
+
+    const btnEliminar = document.getElementById("btnModalEliminar");
+    if (btnEliminar) {
+        btnEliminar.onclick = async () => {
+            const seguro = window.confirm(
+                `¿Estás seguro de eliminar el mensaje de "${contacto.nombre}"? Esta acción no se puede deshacer.`
+            );
+            if (!seguro) return;
+
+            await eliminarContacto(contacto.id);
+            cerrarModalContacto();
+        };
+    }
+
+    document.getElementById("modalContacto")?.classList.remove("hidden");
 }
 
 let contactoSeleccionadoId = null;
