@@ -27,28 +27,40 @@ function renderGraficaFormularios({ labels, valores }) {
     }
 
 
-    function calcularEstadisticasSemanales(listaContactos, numSemanas = 6) {
-        const ahora = new Date();
-        const labels = [];
-        const valores = new Array(numSemanas).fill(0);
+    function parsearFechaLocal(valor) {
+        if (!valor) return null;
+        const match = String(valor).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (match) {
+            return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+        }
+        const d = new Date(valor);
+        return Number.isNaN(d.getTime()) ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    }
 
-        // Inicio de la semana actual (lunes 00:00)
-        const inicioSemanaActual = new Date(ahora);
-        const dia = (inicioSemanaActual.getDay() + 6) % 7;
-        inicioSemanaActual.setDate(inicioSemanaActual.getDate() - dia);
-        inicioSemanaActual.setHours(0, 0, 0, 0);
+    function calcularEstadisticasSemanales(listaContactos, numSemanas = 6) {
+        const hoy = new Date();
+        const hoyLocal = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+
+        // Lunes de la semana actual en hora local
+        const offsetLunes = (hoyLocal.getDay() + 6) % 7;
+        const inicioSemanaActual = new Date(hoyLocal);
+        inicioSemanaActual.setDate(hoyLocal.getDate() - offsetLunes);
 
         const msSemana = 7 * 24 * 60 * 60 * 1000;
         const inicioVentana = inicioSemanaActual.getTime() - (numSemanas - 1) * msSemana;
 
+        const labels = [];
+        const valores = new Array(numSemanas).fill(0);
+
         for (let i = 0; i < numSemanas; i++) {
-            labels.push(`Sem ${i + 1}`);
+            const d = new Date(inicioVentana + i * msSemana);
+            labels.push(d.toLocaleDateString("es-MX", { day: "2-digit", month: "short" }));
         }
 
         listaContactos.forEach((c) => {
-            if (!c.fecha_registro) return;
-            const fecha = new Date(String(c.fecha_registro).replace(" ", "T"));
-            if (Number.isNaN(fecha.getTime())) return;
+            const rawFecha = c.fecha_registro ?? c.fecha ?? c.created_at;
+            const fecha = parsearFechaLocal(rawFecha);
+            if (!fecha) return;
 
             const diff = fecha.getTime() - inicioVentana;
             if (diff < 0) return;
@@ -569,5 +581,6 @@ if (inputFechaNoticia) inputFechaNoticia.valueAsDate = new Date();
 
 renderNoticias();
 renderCategorias();
-renderGraficaFormularios({ labels: ["Sem 1", "Sem 2", "Sem 3", "Sem 4", "Sem 5", "Sem 6"], valores: [0, 0, 0, 0, 0, 0] });
+actualizarStatHoy();
+renderGraficaFormularios(calcularEstadisticasSemanales(contactos, 6));
 cargarContactos();
