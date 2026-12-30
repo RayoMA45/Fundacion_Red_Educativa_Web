@@ -244,7 +244,7 @@ if (!isset($_SESSION['usuario_id'])) {
                 <section id="vista-categorias" class="vista hidden">
                     <div class="panel-card form-card" style="margin-bottom: 1.5rem;">
                         <h3>Nueva categoría</h3>
-                        <p class="form-subtitle">Organiza las noticias y convocatorias del portal.</p>
+                        <p class="form-subtitle">Organiza las noticias y convocatorias del portal para mostrar en la página.</p>
 
                         <form id="formCategoria" class="form-row">
                             <div class="form-group">

@@ -26,6 +26,42 @@ function renderGraficaFormularios({ labels, valores }) {
         return;
     }
 
+
+    function calcularEstadisticasSemanales(listaContactos, numSemanas = 6) {
+        const ahora = new Date();
+        const labels = [];
+        const valores = new Array(numSemanas).fill(0);
+
+        // Inicio de la semana actual (lunes 00:00)
+        const inicioSemanaActual = new Date(ahora);
+        const dia = (inicioSemanaActual.getDay() + 6) % 7;
+        inicioSemanaActual.setDate(inicioSemanaActual.getDate() - dia);
+        inicioSemanaActual.setHours(0, 0, 0, 0);
+
+        const msSemana = 7 * 24 * 60 * 60 * 1000;
+        const inicioVentana = inicioSemanaActual.getTime() - (numSemanas - 1) * msSemana;
+
+        for (let i = 0; i < numSemanas; i++) {
+            labels.push(`Sem ${i + 1}`);
+        }
+
+        listaContactos.forEach((c) => {
+            if (!c.fecha_registro) return;
+            const fecha = new Date(String(c.fecha_registro).replace(" ", "T"));
+            if (Number.isNaN(fecha.getTime())) return;
+
+            const diff = fecha.getTime() - inicioVentana;
+            if (diff < 0) return;
+
+            const indice = Math.floor(diff / msSemana);
+            if (indice >= 0 && indice < numSemanas) {
+                valores[indice] += 1;
+            }
+        });
+
+        return { labels, valores };
+    }
+
     graficaFormularios = new Chart(ctx, {
         type: "line",
         data: {
@@ -290,6 +326,8 @@ async function cargarContactos() {
             paginaContactos = 1;
             renderContactos();
             actualizarStatHoy();
+            const serieSemanal = calcularEstadisticasSemanales(contactos, 6);
+            renderGraficaFormularios(serieSemanal);
         } else {
             mostrarToast(data.mensaje || "No se pudieron cargar los contactos.");
         }
@@ -531,7 +569,5 @@ if (inputFechaNoticia) inputFechaNoticia.valueAsDate = new Date();
 
 renderNoticias();
 renderCategorias();
-renderGraficaFormularios(datosFormulariosDemo);
+renderGraficaFormularios({ labels: ["Sem 1", "Sem 2", "Sem 3", "Sem 4", "Sem 5", "Sem 6"], valores: [0, 0, 0, 0, 0, 0] });
 cargarContactos();
-// Cuando tengas el endpoint listo en servidor, descomenta:
-// cargarGraficaFormularios();
