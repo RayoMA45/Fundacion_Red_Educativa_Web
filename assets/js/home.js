@@ -1,58 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     // ---------------------------------------------------------
-    // 1. CARRUSEL HERO FULL WIDTH
-    // ---------------------------------------------------------
-    const slidesFull = document.querySelectorAll('.carousel-slide-full');
-    const dotsFull = document.querySelectorAll('.dot-full');
-    const prevFull = document.querySelector('.carousel-prev-full');
-    const nextFull = document.querySelector('.carousel-next-full');
-
-    if (slidesFull.length > 0) {
-        let currentFull = 0;
-        let autoInterval;
-
-        function updateCarouselFull(index) {
-            slidesFull.forEach((slide, i) => slide.classList.toggle('active', i === index));
-            dotsFull.forEach((dot, i) => dot.classList.toggle('active', i === index));
-            currentFull = index;
-        }
-
-        function nextSlideFull() {
-            updateCarouselFull((currentFull + 1) % slidesFull.length);
-        }
-
-        function prevSlideFull() {
-            updateCarouselFull((currentFull - 1 + slidesFull.length) % slidesFull.length);
-        }
-
-        function resetAutoFull() {
-            clearInterval(autoInterval);
-            autoInterval = setInterval(nextSlideFull, 5500);
-        }
-
-        if (prevFull && nextFull) {
-            prevFull.addEventListener('click', () => {
-                prevSlideFull();
-                resetAutoFull();
-            });
-            nextFull.addEventListener('click', () => {
-                nextSlideFull();
-                resetAutoFull();
-            });
-        }
-
-        dotsFull.forEach((dot, idx) => {
-            dot.addEventListener('click', () => {
-                updateCarouselFull(idx);
-                resetAutoFull();
-            });
-        });
-
-        autoInterval = setInterval(nextSlideFull, 5500);
-    }
-
-    // ---------------------------------------------------------
-    // 2. NOTICIAS DINÁMICAS Y MODAL DE LECTURA
+    // 1. NOTICIAS DINÁMICAS Y MODAL DE LECTURA
     // ---------------------------------------------------------
     let noticiasHome = [];
     const container = document.getElementById('noticiasGridHome');
@@ -75,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function escapeHtml(str) {
         if (!str) return '';
-        return str.replace(/[&<>]/g, (m) => {
+        return String(str).replace(/[&<>]/g, (m) => {
             if (m === '&') return '&amp;';
             if (m === '<') return '&lt;';
             if (m === '>') return '&gt;';
@@ -116,15 +64,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         container.innerHTML = noticiasHome.map(noticia => `
-            <div class="noticia-card" data-id="${noticia.id}">
-                <div class="noticia-image" style="background-image: url('${noticia.imageUrl}');"></div>
+            <div class="noticia-card" data-id="${escapeHtml(noticia.id)}">
+                <div class="noticia-image" style="background-image: url('${escapeHtml(noticia.imageUrl)}');"></div>
                 <div class="noticia-content">
                     <h3>${escapeHtml(noticia.title)}</h3>
                     <p style="font-size:0.85rem; color:#8c1d40; margin-bottom:0.5rem;">
                         <i class="far fa-calendar-alt"></i> ${formatDate(noticia.date)}
                     </p>
                     <p class="noticia-description" style="color:#4B5563;">${escapeHtml(noticia.excerpt)}</p>
-                    <a href="#" class="noticia-link" data-id="${noticia.id}">Leer más <i class="fas fa-arrow-right"></i></a>
+                    <a href="#" class="noticia-link" data-id="${escapeHtml(noticia.id)}">Leer más <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
         `).join('');
@@ -132,15 +80,15 @@ document.addEventListener('DOMContentLoaded', () => {
         container.querySelectorAll('.noticia-link').forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
-                const noticia = noticiasHome.find(n => n.id === link.getAttribute('data-id'));
+                const noticia = noticiasHome.find(n => String(n.id) === link.getAttribute('data-id'));
                 if (noticia) abrirModalNoticia(noticia);
             });
         });
 
         container.querySelectorAll('.noticia-card').forEach(card => {
             card.addEventListener('click', (e) => {
-                if (e.target.tagName === 'A') return;
-                const noticia = noticiasHome.find(n => n.id === card.getAttribute('data-id'));
+                if (e.target.closest('a')) return;
+                const noticia = noticiasHome.find(n => String(n.id) === card.getAttribute('data-id'));
                 if (noticia) abrirModalNoticia(noticia);
             });
         });
@@ -190,211 +138,255 @@ document.addEventListener('DOMContentLoaded', () => {
     loadNewsHome();
 });
 
-document.addEventListener('DOMContentLoaded', () => {
-    const tabButtons = document.querySelectorAll('.ventaja-tab-btn');
-    const tabPanels = document.querySelectorAll('.ventaja-panel');
+// ---------------------------------------------------------
+// INTRO DE PORTADA (UNA VEZ POR VISITA)
+// ---------------------------------------------------------
+(function () {
+    var intro = document.querySelector('.frem-intro');
+    var portada = document.querySelector('.frem-portada');
+    if (!intro || !portada) return;
 
-    tabButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const targetId = btn.getAttribute('data-ventaja');
+    var vista = false;
+    try {
+        var tipo = (performance.getEntriesByType('navigation')[0] || {}).type;
+        vista = sessionStorage.getItem('frem-intro') === '1' && tipo !== 'reload';
+        sessionStorage.setItem('frem-intro', '1');
+    } catch (e) {}
 
-            // Quitar estado activo de todos los botones y paneles
-            tabButtons.forEach(b => {
-                b.classList.remove('active');
-                b.setAttribute('aria-selected', 'false');
-            });
-            tabPanels.forEach(panel => {
-                panel.classList.remove('active');
-            });
+    if (vista || location.hash || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        intro.remove();
+        return;
+    }
 
-            // Activar el botón seleccionado y su panel correspondiente
-            btn.classList.add('active');
-            btn.setAttribute('aria-selected', 'true');
-            const activePanel = document.getElementById(`panel-${targetId}`);
-            if (activePanel) {
-                activePanel.classList.add('active');
-            }
-        });
+    document.body.appendChild(intro);
+    intro.classList.add('es-activa', 'es-espera');
+    portada.classList.add('con-intro', 'es-espera');
+
+    var empezada = false, terminada = false;
+    function empezar() {
+        if (empezada) return;
+        empezada = true;
+        intro.classList.remove('es-espera');
+        portada.classList.remove('es-espera');
+    }
+    function terminar() {
+        if (terminada) return;
+        terminada = true;
+        empezar();
+        intro.remove();
+        ['wheel', 'touchmove', 'keydown'].forEach(function (t) { window.removeEventListener(t, saltar); });
+        portada.dispatchEvent(new Event('frem-intro-fin'));
+    }
+    function saltar() { portada.classList.remove('con-intro'); terminar(); }
+
+    var fotos = Array.prototype.map.call(intro.querySelectorAll('img'), function (f) {
+        return f.decode ? f.decode().catch(function () {}) : null;
     });
-});
+    Promise.all(fotos).then(empezar);
+    setTimeout(empezar, 1500);
+    intro.addEventListener('animationend', function (e) { if (e.target === intro) terminar(); });
+    intro.addEventListener('click', saltar);
+    ['wheel', 'touchmove', 'keydown'].forEach(function (t) { window.addEventListener(t, saltar, { passive: true }); });
+})();
 
 // ---------------------------------------------------------
-    // 3. PESTAÑAS INTERACTIVAS DE VENTAJAS + CARRUSEL MÓVIL
-    // ---------------------------------------------------------
-    const tabButtons = document.querySelectorAll('.ventaja-tab-btn');
-    const tabPanels = document.querySelectorAll('.ventaja-panel');
-    const ventajaDots = document.querySelectorAll('.ventaja-dot');
-    const ventajaPrevBtn = document.getElementById('ventajaPrevBtn');
-    const ventajaNextBtn = document.getElementById('ventajaNextBtn');
-    const ventajasWrapper = document.getElementById('ventajasWrapper');
+// CARRUSEL ÚNICO DE PORTADA (.frem-portada)
+// ---------------------------------------------------------
+(function () {
+    var SEGUNDOS = 6;
+    var portada = document.querySelector('.frem-portada');
+    if (!portada) return;
 
-    if (tabButtons.length > 0) {
-        let currentVentaja = 0;
+    var fotos = portada.querySelectorAll('.frem-portada__foto');
+    var controles = portada.querySelector('.frem-portada__controles');
+    if (fotos.length < 2 || !controles) return;
 
-        function setActiveVentaja(index) {
-            const total = tabButtons.length;
-            currentVentaja = (index + total) % total;
+    controles.innerHTML = '';
 
-            tabButtons.forEach((btn, i) => {
-                const isActive = i === currentVentaja;
-                btn.classList.toggle('active', isActive);
-                btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-            });
+    var actual = 0;
+    var reloj = null;
+    var puntos = [];
+    var movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var enPausa = movimientoReducido.matches;
 
-            ventajaDots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === currentVentaja);
-            });
-
-            const targetId = tabButtons[currentVentaja].getAttribute('data-ventaja');
-            tabPanels.forEach(panel => {
-                panel.classList.toggle('active', panel.id === `panel-${targetId}`);
-            });
-        }
-
-        // Clic directo en pestañas (PC)
-        tabButtons.forEach((btn, index) => {
-            btn.addEventListener('click', () => setActiveVentaja(index));
+    function mostrar(n) {
+        actual = (n + fotos.length) % fotos.length;
+        fotos.forEach(function (foto, i) {
+            foto.classList.toggle('es-activa', i === actual);
+            puntos[i].setAttribute('aria-current', i === actual ? 'true' : 'false');
         });
+    }
 
-        // Clic en puntitos (Móvil)
-        ventajaDots.forEach((dot, index) => {
-            dot.addEventListener('click', () => setActiveVentaja(index));
-        });
-
-        // Flechas anterior / siguiente (Móvil)
-        if (ventajaPrevBtn) {
-            ventajaPrevBtn.addEventListener('click', () => setActiveVentaja(currentVentaja - 1));
-        }
-        if (ventajaNextBtn) {
-            ventajaNextBtn.addEventListener('click', () => setActiveVentaja(currentVentaja + 1));
-        }
-
-        // Deslizamiento táctil con el dedo (Swipe en Móvil)
-        if (ventajasWrapper) {
-            let touchStartX = 0;
-            ventajasWrapper.addEventListener('touchstart', (e) => {
-                touchStartX = e.changedTouches[0].screenX;
-            }, { passive: true });
-
-            ventajasWrapper.addEventListener('touchend', (e) => {
-                const touchEndX = e.changedTouches[0].screenX;
-                const diff = touchStartX - touchEndX;
-                if (Math.abs(diff) > 45) {
-                    if (diff > 0) {
-                        setActiveVentaja(currentVentaja + 1); // Deslizó a la izquierda -> siguiente
-                    } else {
-                        setActiveVentaja(currentVentaja - 1); // Deslizó a la derecha -> anterior
-                    }
-                }
-            }, { passive: true });
+    function programar() {
+        clearInterval(reloj);
+        if (!enPausa) {
+            reloj = setInterval(function () { mostrar(actual + 1); }, SEGUNDOS * 1000);
         }
     }
 
-    (function () {
-  var SEGUNDOS = 6; // tiempo que se muestra cada foto
-  var portada = document.querySelector('.frem-portada');
-  if (!portada) return;
-  var fotos = portada.querySelectorAll('.frem-portada__foto');
-  var controles = portada.querySelector('.frem-portada__controles');
-  if (fotos.length < 2 || !controles) return;
-
-  var actual = 0;
-  var reloj = null;
-  var puntos = [];
-  var movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var enPausa = !movimientoReducido.matches;
-
-  var pausa = document.createElement('button');
-  pausa.type = 'button';
-  pausa.className = 'frem-portada__pausa';
-  controles.appendChild(pausa);
-
-  function mostrar(n) {
-    actual = (n + fotos.length) % fotos.length;
     fotos.forEach(function (foto, i) {
-      foto.classList.toggle('es-activa', i === actual);
-      puntos[i].setAttribute('aria-current', i === actual ? 'true' : 'false');
+        var punto = document.createElement('button');
+        punto.type = 'button';
+        punto.className = 'frem-portada__punto';
+        punto.setAttribute('aria-label', 'Mostrar foto ' + (i + 1) + ' de ' + fotos.length);
+        punto.appendChild(document.createElement('span'));
+        punto.addEventListener('click', function () {
+            enPausa = true;
+            mostrar(i);
+            programar();
+        });
+        controles.appendChild(punto);
+        puntos.push(punto);
     });
-  }
 
-  function programar() {
-    clearInterval(reloj);
-    if (!enPausa) reloj = setInterval(function () { mostrar(actual + 1); }, SEGUNDOS * 1000);
-    pausa.setAttribute('aria-label', enPausa ? 'Reproducir carrusel' : 'Pausar carrusel');
-    pausa.innerHTML = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="' +
-      (enPausa ? 'M4 2l12 7-12 7z' : 'M3 2h4v14H3zM11 2h4v14h-4z') + '"/></svg>';
-  }
+    movimientoReducido.addEventListener('change', function (e) {
+        if (e.matches) {
+            enPausa = true;
+            programar();
+        }
+    });
 
-  fotos.forEach(function (foto, i) {
-    var punto = document.createElement('button');
-    punto.type = 'button';
-    punto.className = 'frem-portada__punto';
-    punto.setAttribute('aria-label', 'Mostrar foto ' + (i + 1) + ' de ' + fotos.length);
-    punto.appendChild(document.createElement('span'));
-    punto.addEventListener('click', function () { mostrar(i); programar(); });
-    controles.appendChild(punto);
-    puntos.push(punto);
-  });
+    controles.hidden = false;
+    mostrar(0);
 
-  pausa.addEventListener('click', function () { enPausa = !enPausa; programar(); });
-  movimientoReducido.addEventListener('change', function (e) {
-    if (e.matches) { enPausa = true; programar(); }
-  });
-
-  controles.hidden = false;
-  mostrar(0);
-  programar();
+    if (portada.classList.contains('con-intro')) {
+        portada.addEventListener('frem-intro-fin', programar, { once: true });
+    } else {
+        programar();
+    }
 })();
 
+// ---------------------------------------------------------
+// OFERTA EDUCATIVA (.frem-oferta)
+// ---------------------------------------------------------
 (function () {
-  var seccion = document.querySelector('.frem-oferta');
-  if (!seccion) return;
-  var franjas = seccion.querySelectorAll('.frem-oferta__franja');
-  var enFila = window.matchMedia('(min-width: 901px)');
-  var tactil = false;
+    var seccion = document.querySelector('.frem-oferta');
+    if (!seccion) return;
+    var franjas = seccion.querySelectorAll('.frem-oferta__franja');
+    var enFila = window.matchMedia('(min-width: 901px)');
+    var tactil = false;
 
-  function abrir(elegida) {
-    franjas.forEach(function (f) { f.classList.toggle('es-abierta', f === elegida); });
-  }
+    function abrir(elegida) {
+        franjas.forEach(function (f) { f.classList.toggle('es-abierta', f === elegida); });
+    }
 
-  franjas.forEach(function (f) {
-    f.addEventListener('pointerenter', function (e) {
-      if (e.pointerType === 'mouse') abrir(f);
+    franjas.forEach(function (f) {
+        f.addEventListener('pointerenter', function (e) {
+            if (e.pointerType === 'mouse') abrir(f);
+        });
+        f.addEventListener('pointerdown', function (e) { tactil = e.pointerType !== 'mouse'; });
+        f.addEventListener('focus', function () {
+            if (f.matches(':focus-visible')) abrir(f);
+        });
+        f.addEventListener('click', function (e) {
+            if (tactil && enFila.matches && !f.classList.contains('es-abierta')) {
+                e.preventDefault();
+                abrir(f);
+            }
+            tactil = false;
+        });
     });
-    f.addEventListener('pointerdown', function (e) { tactil = e.pointerType !== 'mouse'; });
-    f.addEventListener('focus', function () {
-      if (f.matches(':focus-visible')) abrir(f);
-    });
-    // En pantallas táctiles anchas: el primer toque abre la franja, el segundo entra a la página
-    f.addEventListener('click', function (e) {
-      if (tactil && enFila.matches && !f.classList.contains('es-abierta')) {
-        e.preventDefault();
-        abrir(f);
-      }
-      tactil = false;
-    });
-  });
 
-  // Entrada animada al llegar a la sección
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    seccion.classList.add('es-espera');
-    var observador = new IntersectionObserver(function (entradas) {
-      if (entradas.some(function (x) { return x.isIntersecting; })) {
-        seccion.classList.remove('es-espera');
-        seccion.classList.add('es-visible');
-        observador.disconnect();
-      }
-    }, { threshold: 0.15 });
-    observador.observe(seccion);
-  }
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        seccion.classList.add('es-espera');
+        var observador = new IntersectionObserver(function (entradas) {
+            if (entradas.some(function (x) { return x.isIntersecting; })) {
+                seccion.classList.remove('es-espera');
+                seccion.classList.add('es-visible');
+                observador.disconnect();
+            }
+        }, { threshold: 0.15 });
+        observador.observe(seccion);
+    }
 })();
 
+// ---------------------------------------------------------
+// BECAS (.frem-becas)
+// ---------------------------------------------------------
 (function () {
-  var seccion = document.querySelector('.frem-becas');
-  if (!seccion || !('IntersectionObserver' in window)) return;
-  // La animación empieza al llegar a la sección y se detiene al salir de ella
-  seccion.classList.add('es-pausa');
-  new IntersectionObserver(function (entradas) {
-    seccion.classList.toggle('es-pausa', !entradas[entradas.length - 1].isIntersecting);
-  }, { threshold: 0.25 }).observe(seccion);
+    var seccion = document.querySelector('.frem-becas');
+    if (!seccion || !('IntersectionObserver' in window)) return;
+    seccion.classList.add('es-pausa');
+    new IntersectionObserver(function (entradas) {
+        seccion.classList.toggle('es-pausa', !entradas[entradas.length - 1].isIntersecting);
+    }, { threshold: 0.25 }).observe(seccion);
+})();
+
+// ---------------------------------------------------------
+// VENTAJAS (.frem-inst)
+// ---------------------------------------------------------
+(function () {
+    var seccion = document.querySelector('.frem-inst');
+    if (!seccion) return;
+    var temas = seccion.querySelectorAll('.frem-inst__tema');
+
+    temas.forEach(function (tema, n) {
+        tema.querySelector('.frem-inst__abrir').addEventListener('click', function () {
+            temas.forEach(function (t) {
+                t.classList.toggle('es-activo', t === tema);
+                t.querySelector('.frem-inst__abrir').setAttribute('aria-expanded', t === tema ? 'true' : 'false');
+            });
+            seccion.classList.remove('es-inicio');
+            seccion.style.setProperty('--activo', n);
+        });
+    });
+
+    if (!('IntersectionObserver' in window)) return;
+    seccion.classList.add('es-pausa');
+    new IntersectionObserver(function (entradas) {
+        seccion.classList.toggle('es-pausa', !entradas[entradas.length - 1].isIntersecting);
+    }, { threshold: 0.3 }).observe(seccion);
+})();
+
+// ---------------------------------------------------------
+// CONVENIOS / MAPA (.frem-convenios)
+// ---------------------------------------------------------
+(function () {
+    var seccion = document.querySelector('.frem-convenios');
+    if (!seccion) return;
+    var SEGUNDOS = 3;
+    var tarjetas = seccion.querySelectorAll('.frem-convenios__tarjeta');
+    var partes = seccion.querySelectorAll('[data-estado]');
+    var nombre = seccion.querySelector('.frem-convenios__detalle-estado');
+    var institucion = seccion.querySelector('.frem-convenios__detalle-institucion');
+    var quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var actual = 0, reloj = null, enPantalla = true, encima = false, elegido = false;
+
+    function mostrar(n) {
+        actual = n;
+        partes.forEach(function (p) { p.classList.toggle('es-activo', Number(p.getAttribute('data-estado')) === n); });
+        tarjetas.forEach(function (t, i) { t.setAttribute('aria-pressed', i === n ? 'true' : 'false'); });
+        nombre.textContent = tarjetas[n].querySelector('.frem-convenios__nombre').textContent;
+        institucion.textContent = Array.prototype.map.call(
+            tarjetas[n].querySelectorAll('.frem-convenios__institucion'), function (i) { return i.textContent; }).join('\n');
+    }
+
+    function avanzar() {
+        clearInterval(reloj);
+        if (!enPantalla || encima || elegido || quieto.matches) return;
+        reloj = setInterval(function () { mostrar((actual + 1) % tarjetas.length); }, SEGUNDOS * 1000);
+    }
+
+    tarjetas.forEach(function (t, n) {
+        t.addEventListener('pointerenter', function (e) {
+            if (e.pointerType === 'mouse') { encima = true; avanzar(); mostrar(n); }
+        });
+        t.addEventListener('pointerleave', function (e) {
+            if (e.pointerType === 'mouse') { encima = false; avanzar(); }
+        });
+        t.addEventListener('click', function () { elegido = true; avanzar(); mostrar(n); });
+    });
+
+    mostrar(0);
+    if ('IntersectionObserver' in window) {
+        enPantalla = false;
+        seccion.classList.add('es-pausa');
+        new IntersectionObserver(function (entradas) {
+            enPantalla = entradas[entradas.length - 1].isIntersecting;
+            seccion.classList.toggle('es-pausa', !enPantalla);
+            avanzar();
+        }, { threshold: 0.2 }).observe(seccion);
+    } else {
+        avanzar();
+    }
 })();
